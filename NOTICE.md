@@ -16,6 +16,10 @@ This release builds on and uses the following third-party work:
   https://huggingface.co/hexgrad/Kokoro-82M
 - **FastThaiG2P** — AWS Labs — Apache‑2.0 — Thai G2P/normalization.
   https://github.com/awslabs/FastThaiG2P
+- **misaki-js 0.2.0** — Crealika — Apache‑2.0 — English G2P used on demand by the
+  browser front-end for code-switch text. A JavaScript port of misaki (Apache‑2.0,
+  hexgrad). https://github.com/CrealikaCom/misaki-js · https://github.com/hexgrad/misaki
+  (loaded from jsDelivr, not bundled).
 - **ONNX Runtime Web** — Microsoft — MIT — https://onnxruntime.ai/ (loaded via CDN, not bundled).
 - **Google Fonts** — Bricolage Grotesque, IBM Plex Sans Thai, JetBrains Mono — SIL OFL 1.1 — loaded via Google Fonts (not bundled).
 - **SpeechMOS / UTMOS22‑strong** and **Whisper** are used only for evaluation proxies, not
@@ -24,4 +28,6 @@ This release builds on and uses the following third-party work:
 See `THIRD_PARTY_LICENSES/README.md` and `THIRD_PARTY_LICENSES/CC-BY-4.0.txt` for the full third-party audit. The `docs/vendor/makham-g2p/` browser files (`g2p.js`, `normalizer.js`, `tokenizer.js`,
 `dict.json`) are from the MakHamTTS repository (Apache‑2.0), used for the browser typed-text
 front end. No Wayu, TSync2, OmniVoice or previous Wayu-distilled Capy Nano model weights are
-part of v0.2.
+part of v0.2. The code-switch experiment adds 1,694 own-authored teacher clips generated
+with the same MakHamTTS Kokoro-82M teacher plus misaki-js English phonemes; no additional
+third-party speech or text corpus is used.

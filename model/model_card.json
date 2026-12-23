@@ -1,20 +1,20 @@
 {
   "name": "Capy Nano TTS",
-  "version": "0.2",
+  "version": "0.2.1-codeswitch-preview",
   "release_date": "2026-12-23",
-  "release_status": "clean-license experimental release (Apache-2.0); no human MOS yet",
+  "release_status": "local code-switch preview (not released); clean-license; no human MOS yet",
   "author": "Chatchai Wangwiwattana / Mark Digital Academy",
   "base_model": "Chotu-TTS v0.3 (KingNish) — Apache-2.0",
   "teacher": "MakHamTTS Kokoro-82M Thai (PyThaiNLP) — Apache-2.0",
-  "training_text": "own templates + MakHamTTS-dataset (CC-BY-4.0 attribution)",
+  "training_text": "own templates + own code-switch prompts + MakHamTTS-dataset (CC-BY-4.0 attribution)",
   "task": "Thai text-to-speech, two voices",
   "params": 806015,
   "sample_rate": 24000,
   "channels": 1,
   "checkpoint": "capy_nano_tts.pt",
-  "checkpoint_bytes": 3624663,
-  "checkpoint_mb": 3.62,
-  "sha256": "4cc8ab3cf4c7364a4e6ef2695cd5de63fee1ec286b879371dd0efb8a298c884e",
+  "checkpoint_bytes": 3630039,
+  "checkpoint_mb": 3.63,
+  "sha256": "5bec7c54d258551cb4ab6b6e5606802d9a52de064a4f58de9ec469a200bb551d",
   "voices": [
     {
       "id": 0,
@@ -27,9 +27,9 @@
       "gender": "male"
     }
   ],
-  "training_data_clips": 2546,
-  "training_data_hours": 2.52,
-  "training_prompts": 1273,
+  "training_data_clips": 6524,
+  "training_data_hours": 6.726,
+  "training_prompts": 3262,
   "metrics": {
     "contact_cer_weighted_female_onnx_fp32": 0.1801,
     "contact_cer_weighted_male_onnx_fp32": 0.1431,
@@ -41,7 +41,7 @@
     "thai10_rtf_median_male_onnx_fp32": 182.4,
     "utmos_contact_mean_female_torch": 2.38,
     "utmos_contact_mean_male_torch": 2.7,
-    "note": "ASR and UTMOS are proxies; no human MOS. Contact held-out 14 prompts; Thai-10 comparison set."
+    "note": "Baseline v0.2 metrics retained for comparison; see code_switch_preview for the current preview."
   },
   "license_code": "Apache-2.0",
   "license_weights": "Apache-2.0",
@@ -51,9 +51,22 @@
     "path": "docs/model/capy_nano_tts_stream_fp32.onnx",
     "bytes": 3689793,
     "mb": 3.69,
-    "sha256": "7e0d5cbe6dd2ed367d9805591d06f7c461fbc1c24d66ff5c2239256a5be8a601",
-    "note": "FP32 streaming ONNX; 9 state tensors; phoneme_chunk [1,L] int64, voice_vec [1,224] float32, commit_len [1] int64; audio_chunk output; browser demo uses this file"
+    "sha256": "85312ce3b50277953783e257f113b03323b63e90032b43e59343734c5d57c842",
+    "note": "FP32 streaming ONNX from v0.2.1 code-switch preview; 9 state tensors; browser demo uses this file."
   },
   "browser_demo": "https://redeian.github.io/capy-nano-tts/#voices",
-  "source_training_note": "No Wayu, TSync2, OmniVoice or old Capy v0.1 checkpoint used for v0.2 training."
+  "source_training_note": "v0.2 baseline: no Wayu, TSync2, OmniVoice or old Capy v0.1 checkpoint. v0.2.1 adds 1,694 own-authored code-switch clips using MakHamTTS + misaki-js; no additional third-party speech/text corpus.",
+  "code_switch_preview": {
+    "description": "v0.2.1 Thai-English code-switch preview; clean teacher data",
+    "heldout_58_overall_cer_weighted": 0.26694,
+    "heldout_58_thai_only_cer_weighted": 0.3052,
+    "heldout_58_english_wer_micro_whisper_th_proxy": 0.74026,
+    "natural_v2_first20_mean_cer": 0.3031,
+    "isolated_english_30_weighted_cer_whisper_en": 0.22849,
+    "thai10_cer_weighted_female": 0.1252,
+    "contact_cer_weighted_female": 0.1663,
+    "baseline_v02_heldout_58_overall_cer_weighted": 0.30972,
+    "baseline_v02_isolated_english_30_weighted_cer_whisper_en": 1.88724,
+    "note": "ASR proxies only; no human MOS. Whisper language=th for mixed sets and language=en for isolated English words."
+  }
 }

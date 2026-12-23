@@ -6,6 +6,8 @@ const PROMPTS_URL = "model/prompt_ids.json";
 const VOCAB_URL = "model/vocab.json";
 const ORT_URL = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js";
 const ORT_WASM = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+const MISAKI_JS_URL = "https://cdn.jsdelivr.net/npm/misaki-js@0.2.0/src/index.js";
+const MISAKI_DATA_URL = "https://cdn.jsdelivr.net/npm/misaki-js@0.2.0/data/";
 const MAX_CHARS = 200;
 const AUDIO_CACHE_VERSION = "20261223-kioskfix2";
 const VOICE_META = [
@@ -59,6 +61,8 @@ let vocab = null;
 let vocabPromise = null;
 let cleanG2P = null;
 let cleanG2PPromise = null;
+let englishG2P = null;
+let englishG2PPromise = null;
 
 const WAVE_PLAY_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>';
 const WAVE_PAUSE_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="7" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg>';
@@ -433,17 +437,90 @@ function ensureG2P() {
   return cleanG2PPromise;
 }
 
+function ensureEnglishG2P() {
+  if (englishG2P) return Promise.resolve(englishG2P);
+  if (!englishG2PPromise) {
+    englishG2PPromise = (async () => {
+      setStatus("กำลังโหลดตัวอ่านภาษาอังกฤษ (misaki-js, ครั้งเดียว)…");
+      const mod = await import(MISAKI_JS_URL);
+      const loadAccent = mod.fromUrl(MISAKI_DATA_URL);
+      englishG2P = await loadAccent("us");
+      return englishG2P;
+    })().catch((err) => { englishG2PPromise = null; throw err; });
+  }
+  return englishG2PPromise;
+}
+
+/* English words use misaki-js (the same G2P the clean teacher used for the
+ * code-switch training data). Only codes/passwords are spelled out. */
+const ENGLISH_SPAN_RE = /[A-Za-z]+(?:[ '\-][A-Za-z]+)*/g;
+const CODE_TRIGGER_RE = /(?:\b(?:password|pass\s*code|passcode|verification\s*code|activation\s*code|security\s*code|product\s*code|coupon\s*code|promo\s*code|access\s*code|OTP|PIN|code)\b|รหัสผ่าน|รหัส(?:\s*(?:OTP|PIN|ยืนยัน|ตรวจสอบ|เปิดใช้งาน|สินค้า|ส่วนลด))?)\s*(?:คือ|เป็น|:|：|=|is)?\s*["“'‘]?([A-Za-z0-9][A-Za-z0-9@._\-!#$%&*+]{1,31})/giu;
+const CODE_STOPWORDS = new Set([
+  "please", "is", "are", "was", "not", "wrong", "incorrect", "expired",
+  "reset", "change", "forgot", "required", "correct", "your", "the"
+]);
+
+function collectCodeSpans(text) {
+  const spans = [];
+  const re = new RegExp(CODE_TRIGGER_RE.source, CODE_TRIGGER_RE.flags);
+  for (const m of text.matchAll(re)) {
+    const value = m[1];
+    if (CODE_STOPWORDS.has(value.toLowerCase())) continue;
+    const trigger = m[0].slice(0, m[0].length - value.length).trim().toLowerCase();
+    const triggerCore = trigger.replace(/[:：=]/g, " ").replace(/\bis\b/g, " ").trim();
+    // Bare "code" should only spell an actual code-like token such as
+    // "code 482913" or "code AbC-123", not an ordinary lowercase word.
+    if (triggerCore === "code" && !/[0-9A-Z@._\-!#$%&*+]/.test(value)) continue;
+    spans.push({
+      start: m.index + m[0].length - value.length,
+      end: m.index + m[0].length,
+      value
+    });
+  }
+  return spans.sort((a, b) => a.start - b.start);
+}
+
+function phonemesForPlainText(text, g2p, englishG2P) {
+  let out = "";
+  let last = 0;
+  const re = new RegExp(ENGLISH_SPAN_RE.source, ENGLISH_SPAN_RE.flags);
+  for (const m of text.matchAll(re)) {
+    const before = text.slice(last, m.index);
+    if (before.trim()) out += " " + g2p.convert(before);
+    out += " " + englishG2P(m[0]);
+    last = m.index + m[0].length;
+  }
+  const after = text.slice(last);
+  if (after.trim()) out += " " + g2p.convert(after);
+  return out.replace(/\s+/g, " ").trim();
+}
+
 async function idsForTypedText(text) {
   const preset = presetForText(text);
   if (preset && promptText(preset, selectedVoice) === text) return promptIds(preset, selectedVoice);
   await ensureVocab();
   await ensureG2P();
   const speechText = normalizeForSpeech(text);
-  const phonemes = cleanG2P.convert(speechText);
+  if (/[A-Za-z]/.test(speechText)) await ensureEnglishG2P();
+
+  let phonemes = "";
+  let last = 0;
+  for (const span of collectCodeSpans(speechText)) {
+    if (span.start > last) {
+      phonemes += " " + phonemesForPlainText(speechText.slice(last, span.start), cleanG2P, englishG2P);
+    }
+    const spoken = Array.from(span.value).filter((ch) => /[A-Za-z0-9]/.test(ch)).join(" ");
+    if (spoken) phonemes += " " + cleanG2P.convert(spoken);
+    last = span.end;
+  }
+  if (last < speechText.length) {
+    phonemes += " " + phonemesForPlainText(speechText.slice(last), cleanG2P, englishG2P);
+  }
+  phonemes = phonemes.replace(/\s+/g, " ").trim();
   const ids = [0];
   for (const ch of phonemes) if (Object.prototype.hasOwnProperty.call(vocab, ch)) ids.push(vocab[ch]);
   ids.push(0);
-  if (ids.length <= 2) throw new Error("ไม่พบข้อความไทยที่อ่านออกเสียงได้ — ลองพิมพ์ตัวอักษรไทย หรือเลือกตัวอย่าง");
+  if (ids.length <= 2) throw new Error("ไม่พบข้อความที่อ่านออกเสียงได้ — ลองพิมพ์ข้อความไทยหรืออังกฤษ");
   return ids;
 }
 

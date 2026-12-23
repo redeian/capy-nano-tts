@@ -10,6 +10,7 @@ The Capy Nano TTS v0.2 release itself (code, site, docs, PyTorch weights, ONNX) 
 | MakHamTTS-dataset (PyThaiNLP) | training text (1,077 filtered prompts) | **CC-BY-4.0** (attribution required) | dataset not redistributed; attribution in ../NOTICE.md |
 | Kokoro-82M (hexgrad) | architecture base of MakHamTTS | Apache-2.0 | not bundled separately |
 | FastThaiG2P (AWS Labs) | Thai G2P/normalization | Apache-2.0 | JS port vendored under docs/vendor/makham-g2p/ |
+| misaki-js 0.2.0 (Crealika; port of hexgrad/misaki) | English G2P for code-switch text | Apache-2.0 | loaded from jsDelivr on demand (not bundled) |
 | ONNX Runtime Web 1.20.1 | browser inference runtime | MIT | loaded from jsDelivr (not bundled) |
 | Google Fonts: Bricolage Grotesque, IBM Plex Sans Thai, JetBrains Mono | site typography | SIL OFL 1.1 | loaded from fonts.googleapis.com (not bundled) |
 | Whisper large-v3-turbo (MLX) / SpeechMOS UTMOS22 | evaluation proxies only | per their own terms | not shipped |

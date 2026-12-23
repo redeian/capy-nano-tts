@@ -6,7 +6,15 @@
 
 **โครงการจาก [Mark Digital Academy](https://markdigitalacademy.com)**
 
-**v0.2 · clean license Apache‑2.0 · เสียงไทย 2 voices (หญิงใส / ชายหนุ่มใส)**
+**v0.2 clean baseline · v0.2.1 code-switch preview (ยังไม่ versioned release) · clean license Apache‑2.0 · เสียงไทย 2 voices (หญิงใส / ชายหนุ่มใส)**
+
+> **อัปเดต 2026-12-23 — Thai–English code-switch preview:** โมเดลในหน้านี้เพิ่มการอ่านคำอังกฤษปนไทยด้วย
+> **misaki-js 0.2.0** (Apache-2.0) แทนการสะกดตัวอักษรทุกคำ; password/code เท่านั้นที่ยังอ่านเป็นตัวอักษร.
+> ข้อมูลฝึก clean เพิ่ม 1,694 คลิป (847 prompt × 2 voices, 1.71 h) รวม 6,524 คลิป / 6.73 h.
+> Held-out 58 prompt: CER 30.97% → **26.69%**; ชุดธรรมชาติ 20 prompt: 41.86% → **30.31%**;
+> isolated English 30 คำ (Whisper-en proxy): weighted CER **22.85%**; Thai-10 14.75% → **12.52%**;
+> contact 18.0% → **16.63%**. ยังไม่มี human MOS และอังกฤษยังไม่สมบูรณ์ทุกคำ —
+> รายละเอียด/ข้อจำกัด: [CODESWITCH.md](CODESWITCH.md). ไฟล์รุ่นนี้เป็น code-switch preview บน main; ยังไม่มี versioned GitHub release.
 
 ![Capy Nano TTS v0.2 — 3.69 MB ONNX FP32 · 2 voices](docs/assets/hero-banner.jpg?v=20261223-7)
 
@@ -95,7 +103,8 @@ teacher MakHamTTS: 12.3% / 8.06%
 - [GitHub Release v0.2](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2)
 
 เดโมในเบราว์เซอร์รองรับข้อความ **ไม่เกิน 200 ตัวอักษร** — ตัวอย่างใช้ phoneme ที่เตรียมไว้
-ส่วนข้อความที่พิมพ์จะโหลดตัวอ่านไทย **FastThaiG2P** ตอนใช้งานครั้งแรก 
+ส่วนข้อความที่พิมพ์จะโหลดตัวอ่านไทย **FastThaiG2P** และ (เมื่อมีอังกฤษ) ตัวอ่านอังกฤษ **misaki-js 0.2.0**
+ตอนใช้งานครั้งแรก; คำอังกฤษทั่วไปอ่านแบบคำ ยกเว้น password/code ที่อ่านทีละตัวอักษร
 
 ## สัญญาอนุญาต
 

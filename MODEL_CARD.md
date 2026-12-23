@@ -2,6 +2,17 @@
 
 **Model:** Capy Nano TTS v0.2 (Thai) · **Author:** Chatchai Wangwiwattana / Mark Digital Academy · **Release date:** 2026-12-23
 
+> **Code-switch preview update (2026-12-23):** the browser/ONNX files currently in
+> `docs/model/` are the **v0.2.1 code-switch preview**, not the v0.2-only weights.
+> It adds clean Thai–English code-switch data, a misaki-js English front end, and
+> password/code-only letter spelling. 806,015 params, 2 voices, 24 kHz and the same
+> streaming graph are unchanged. Held-out 58-prompt CER 30.97% → **26.69%**;
+> natural 20-prompt mean CER 41.86% → **30.31%**; isolated English 30-word
+> Whisper-en weighted CER **22.85%**; Thai-10 14.75% → **12.52%**. No human MOS yet.
+> Full data, training, metrics and limitations: [CODESWITCH.md](CODESWITCH.md).
+> The v0.2 baseline measurements below are retained for comparison. The preview
+> has not yet been published as a GitHub release.
+
 ## Overview
 
 Capy Nano TTS is an **806,015-parameter, 24 kHz Thai-first text-to-speech** model with
@@ -44,8 +55,9 @@ The model was not trained on the removed old voices `f_young_clear`, `f_mid_clea
   LINE IDs and mixed contact lines
 - **Postcode fix:** 34 address/postcode prompts were regenerated with digit-spaced postcodes
 (`1 0 3 3 0`) so FastThaiG2P reads digit-by-digit instead of as an integer.
-- **Email:** deliberately read letter-by-letter (common domains like `com` → `คอม` are
-handled by the normalizer); no word-level English email rewriting.
+- **Email (v0.2 baseline only):** deliberately read letter-by-letter (common domains like
+`com` → `คอม` are handled by the normalizer). The v0.2.1 code-switch preview routes
+ordinary English spans to English G2P; password/code spelling remains character-by-character.
 - Exact per-token Kokoro durations were returned by the MakHamTTS ONNX graph and used as
 Chotu training durations (no Whisper alignment for training).
 
@@ -124,7 +136,8 @@ postcodes digit-by-digit. Presets use precomputed phoneme IDs. 200-character inp
 contact CER is close, but Thai-10 female is worse than the old non-commercial checkpoint
 and teacher. More data/training is needed to close the gap.
 - No human MOS/listening study; UTMOS is non-Thai and rough.
-- Address/email CER is still high; email is read letter-by-letter by design.
+- Address/email CER is still high. The v0.2 baseline read email letter-by-letter; the
+  code-switch preview routes English spans through English G2P (see CODESWITCH.md).
 - Only two voices; no voice cloning; no Thai-English specialist evaluation in v0.2.
 - Speed measured on Apple M4 CPU only; no phone/Raspberry Pi benchmark.
 - Model can mispronounce names, numbers or emails; validate before using in critical
