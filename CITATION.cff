@@ -1,0 +1,63 @@
+cff-version: 1.2.0
+message: "If you use Capy Nano TTS v0.2, please cite this software entry and the upstream works in REFERENCES.md / NOTICE.md."
+title: "Capy Nano TTS: a 0.8M-parameter Thai-first text-to-speech model"
+version: "0.2"
+type: software
+authors:
+  - family-names: Wangwiwattana
+    given-names: Chatchai
+    affiliation: Mark Digital Academy
+date-released: "2026-12-23"
+repository-code: "https://github.com/redeian/capy-nano-tts"
+url: "https://redeian.github.io/capy-nano-tts/"
+license: Apache-2.0
+keywords:
+  - text-to-speech
+  - Thai
+  - CPU
+  - edge
+  - efficient
+  - clean-license
+  - two-voices
+abstract: >-
+  Capy Nano TTS v0.2 is an 806,015-parameter, 24 kHz Thai text-to-speech model with two
+  voices (clean_female and clean_male). It starts from the Apache-2.0 Chotu-TTS v0.3 base
+  and is distilled from the Apache-2.0 MakHamTTS Kokoro-82M teacher on 2,546 clean synthetic
+  clips (2.52 h) built from our own business/number/address/email templates and filtered
+  MakHamTTS-dataset texts (CC-BY-4.0, attribution). It runs on CPU with streaming ONNX FP32
+  (3.69 MB); ASR-proxy contact CER is 18.0% female / 14.3% male and Thai-10 CER is 14.75% /
+  12.52% (no human MOS). The release is Apache-2.0; dataset attribution and third-party
+  licenses remain in NOTICE.md and REFERENCES.md.
+references:
+  - type: software
+    title: "Chotu-TTS v0.3"
+    authors:
+      - name: KingNish
+    year: 2026
+    url: "https://github.com/KingNish24/chotu-tts"
+  - type: software
+    title: "MakHamTTS"
+    authors:
+      - name: PyThaiNLP
+      - family-names: Phatthiyaphaibun
+        given-names: Wannaphong
+    year: 2026
+    url: "https://huggingface.co/pythainlp/MakHamTTS"
+  - type: dataset
+    title: "MakHamTTS-dataset"
+    authors:
+      - name: PyThaiNLP
+    year: 2026
+    url: "https://huggingface.co/datasets/pythainlp/MakHamTTS-dataset"
+  - type: software
+    title: "FastThaiG2P"
+    authors:
+      - name: AWS Labs
+    year: 2026
+    url: "https://github.com/awslabs/FastThaiG2P"
+  - type: software
+    title: "Kokoro-82M"
+    authors:
+      - name: hexgrad
+    year: 2025
+    url: "https://huggingface.co/hexgrad/Kokoro-82M"

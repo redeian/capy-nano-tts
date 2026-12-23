@@ -1,0 +1,122 @@
+# Capy Nano TTS
+
+<p align="center"><a href="https://markdigitalacademy.com"><img src="docs/assets/markdigital-logo.png" alt="Mark Digital Academy" width="72"></a></p>
+
+**โครงการจาก [Mark Digital Academy](https://markdigitalacademy.com)**
+
+**v0.2 · clean license Apache‑2.0 · เสียงไทย 2 voices (หญิงใส / ชายหนุ่มใส)**
+
+![Capy Nano TTS v0.2 — 3.69 MB ONNX FP32 · 2 voices](docs/assets/hero-banner.jpg?v=20261223-7)
+
+**806,015 พารามิเตอร์ · 3.6 MB PyTorch · 3.69 MB ONNX FP32 · 2 voices · Apache‑2.0**
+สร้างมาเพื่ออุปกรณ์ที่ใช้ CPU — laptop, คอมพิวเตอร์เล็ก ๆ, บอร์ด Raspberry Pi-class ไม่ต้องใช้ GPU ไม่ต้องใช้คลาวด์
+
+[![Live demo](https://img.shields.io/badge/%E2%96%B6%20ลองใช้เลย-ในเบราว์เซอร์-ff6b35)](https://redeian.github.io/capy-nano-tts/)
+[![Params](https://img.shields.io/badge/params-806%2C015-173f35)](model/model_card.json)
+[![Size](https://img.shields.io/badge/checkpoint-3.6%20MB-b97745)](model/capy_nano_tts.pt)
+[![ONNX](https://img.shields.io/badge/streaming%20ONNX%20FP32-3.69%20MB-173f35)](docs/model/capy_nano_tts_stream_fp32.onnx)
+[![Speed](https://img.shields.io/badge/CPU-205%C3%97%20contact%20median-173f35)](https://redeian.github.io/capy-nano-tts/#benchmarks)
+[![License](https://img.shields.io/badge/license-Apache--2.0-3b82f6)](LICENSE)
+
+**[▶ ลองใช้ในเบราว์เซอร์ →](https://redeian.github.io/capy-nano-tts/#voices)**
+หน้าเว็บรัน ONNX FP32 **3.69 MB** ในแท็บผ่าน WebAssembly: พิมพ์ข้อความไทยได้ไม่เกิน 200 ตัวอักษร
+หรือเลือกตัวอย่าง แล้วกด **สร้างเสียง** — เลือกเสียงได้ **2 แบบ หญิงใส / ชายหนุ่มใส** ไม่มีเซิร์ฟเวอร์ ไม่ต้อง GPU และไม่อัปโหลดอะไรขึ้นไป
+
+**[ดาวน์โหลด checkpoint →](model/capy_nano_tts.pt)** ·
+**[ดาวน์โหลด ONNX →](docs/model/capy_nano_tts_stream_fp32.onnx)** ·
+**[Release v0.2 →](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2)**
+
+## ทำไมต้อง Capy Nano v0.2?
+
+- **clean license** — โมเดล, code, site, docs และ weights อยู่ภายใต้ **Apache‑2.0**; ใช้ Chotu‑TTS v0.3 (Apache‑2.0) เป็น base และ MakHamTTS Kokoro‑82M (Apache‑2.0) เป็น teacher; ข้อมูลข้อความฝึกจาก MakHamTTS-dataset (CC‑BY‑4.0, attribution required) และเทมเพลตของเราเอง — **ไม่ใช้ Wayu / TSync2 / checkpoint v0.1**
+- **เล็กมาก** — 806,015 พารามิเตอร์, **3.6 MB** PyTorch, **3.69 MB** streaming ONNX FP32
+  ขนาดใกล้เคียงภาพถ่ายหนึ่งรูปในมือถือ
+- **เร็วมาก** — **205× contact median** (หญิง) บน Apple M4 CPU 4 thread;
+  **238×** Thai‑10 median (หญิง) / **182×** (ชาย); first chunk ≈ **4 ms**
+- **ใช้งานได้ทุกที่** — CPU‑only ไม่ต้องใช้ GPU, API key หรือคลาวด์; ฝังใน laptop,
+  คอมเล็ก, จออัจฉริยะ, kiosk, หุ่นยนต์ หรือบอร์ด Raspberry Pi‑class ได้
+- **2 voices: หญิงใส · ชายหนุ่มใส** — เลือกสลับได้ในเดโม; ข้อความตัวอย่างปรับสรรพนามหญิง/ชายให้อัตโนมัติ
+- **คุณภาพ “พอใช้ ฟังรู้เรื่อง”** — โมเดลนี้เน้นขนาด ความเร็ว และการใช้งานในเครื่อง ไม่ใช่เสียงระดับสตูดิโอ
+
+## เอาไปใช้ทำอะไรได้บ้าง
+
+> **ทุกเคสด้านล่างมีเสียงจริงให้ลองในเดโม** — กดปุ่ม 🔊 ในแต่ละการ์ดของหน้าเว็บเพื่อฟังเสียงหญิงใส/ชายหนุ่มใสได้ทันที
+
+เน้น **ข้อความสั้น ๆ ที่ธุรกิจ SME ใช้บ่อย** และใช้เป็นตัวอย่างทดลองในเดโม
+
+- **ร้านอาหาร/คาเฟ่ — เรียกคิวและแจ้งออเดอร์** — “คิวที่ 42 กรุณามาที่ช่อง 3 ค่ะ”, “อาหารของคุณพร้อมแล้วค่ะ”
+- **ไลฟ์ขายของ/ร้านออนไลน์** — “สินค้ารุ่นนี้เหลือชิ้นสุดท้ายแล้วนะคะ สนใจกดสั่งซื้อได้เลยค่ะ”
+- **แชทบอท/บริการลูกค้า** — “ได้รับข้อความแล้วค่ะ เดี๋ยวทีมงานจะติดต่อกลับภายในห้านาทีนะคะ”
+- **คลินิก/ร้านเสริมสวย — นัดหมาย** — “พรุ่งนี้คุณมีนัดกับคุณหมอเวลาสิบโมงเช้านะคะ”
+- **ร้านค้าปลีก — โปรโมชั่น** — “วันนี้มีโปรโมชั่นพิเศษสำหรับลูกค้าทุกคนนะคะ”
+- **คีออส/โรงแรม/เมนู** — “สวัสดีค่ะ วันนี้เรามีกาแฟเย็นและขนมอบสดใหม่นะคะ”
+- **ร้านซ่อม/บริการหลังการขาย** — “รถของคุณซ่อมเสร็จแล้วค่ะ กรุณารับรถได้เลยนะคะ”
+- **อุปกรณ์ฝังตัว/IoT/หุ่นยนต์** — “อุปกรณ์พร้อมใช้งานแล้วค่ะ อุณหภูมิปัจจุบัน 25 องศาเซลเซียส”
+- **ในเบราว์เซอร์** — พิมพ์ข้อความแล้วฟังได้เลยภายในหน้า ไม่อัปโหลดข้อมูล ไม่ใช้คลาวด์ ไม่มีค่าใช้จ่าย
+
+## ขนาดและความเร็ว
+
+| โมเดล | พารามิเตอร์ | ไฟล์โมเดล | RTF (มัธยฐาน) ↑ | เทียบกับ Capy |
+|---|---:|---:|---:|---:|
+| **Capy Nano TTS v0.2** | **806,015** | **3.6 MB PyTorch · 3.69 MB ONNX FP32** | **205×** CPU (contact) | 1× |
+| OmniVoice 0.6B | 600,000,000 | 3.27 GB | 0.78× MPS | ช้ากว่า ≈263× |
+
+- **≈886× เล็กกว่า** OmniVoice 0.6B (ONNX 3.69 MB vs 3.27 GB)
+- วิธีวัด Capy v0.2: streaming ONNX FP32, Apple M4 CPU 4 threads — contact held‑out 14 ข้อความ
+  (205× หญิง / 155× ชาย), Thai‑10 (238× / 182×)
+- **ASR proxy CER (contact): หญิง 18.0% / ชาย 14.3%**; Thai‑10: 14.75% / 12.52%;
+  teacher MakHamTTS: 12.3% / 8.06% — ยังไม่มี human MOS
+- รายละเอียดทั้งหมด: [MODEL_CARD.md](MODEL_CARD.md)
+
+## ฟังเสียง
+
+- **[ลองใช้สดในเบราว์เซอร์ →](https://redeian.github.io/capy-nano-tts/#voices)** — พิมพ์ไทย ≤200 ตัวอักษร หรือเลือกตัวอย่าง
+- ตัวเลือกเสียงในเดโม: **หญิงใส**, **ชายหนุ่มใส**
+- ตัวอย่างเสียงธุรกิจที่เตรียมไว้:
+  [หญิงใส — เรียกคิว](docs/audio/voices/voice0_queue.mp3) ·
+  [ชายหนุ่มใส — เรียกคิว](docs/audio/voices/voice1_queue.mp3) ·
+  [หญิงใส — แชทลูกค้า](docs/audio/voices/voice0_chat.mp3) ·
+  [ชายหนุ่มใส — แชทลูกค้า](docs/audio/voices/voice1_chat.mp3) ·
+  [หญิงใส — นัดหมาย](docs/audio/voices/voice0_appointment.mp3) ·
+  [ชายหนุ่มใส — นัดหมาย](docs/audio/voices/voice1_appointment.mp3)
+
+<p align="center">
+  <img src="docs/assets/live-preview.png" width="860" alt="หน้าเดโม Capy Nano TTS v0.2 แสดงช่องพิมพ์ข้อความและผลลัพธ์เสียง">
+</p>
+
+## ดาวน์โหลด
+
+- [PyTorch checkpoint, 3.62 MB](model/capy_nano_tts.pt) — 806,015 พารามิเตอร์, 2 voices
+- [Streaming ONNX FP32, 3.69 MB](docs/model/capy_nano_tts_stream_fp32.onnx) — ตัวที่ใช้ในเดโม
+- [Vocab](model/vocab.json) · [Model card](MODEL_CARD.md) · [References](REFERENCES.md) · [NOTICE](NOTICE.md)
+- [GitHub Release v0.2](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2)
+
+เดโมในเบราว์เซอร์รองรับข้อความ **ไม่เกิน 200 ตัวอักษร** — ตัวอย่างใช้ phoneme ที่เตรียมไว้
+ส่วนข้อความที่พิมพ์จะโหลดตัวอ่านไทย **FastThaiG2P** เพิ่มครั้งเดียว แล้วรันโมเดล ONNX บนเครื่อง
+(ตัวเลข เบอร์โทร ที่อยู่ และรหัสไปรษณีย์ถูก normalize ในเบราว์เซอร์)
+
+## สัญญาอนุญาต
+
+**Apache‑2.0** — ดู [LICENSE](LICENSE) และ [NOTICE.md](NOTICE.md) ข้อมูลข้อความฝึกจาก
+MakHamTTS‑dataset อยู่ภายใต้ **CC‑BY‑4.0** (ต้องระบุที่มา); งานของบุคคลที่สามอื่น ๆ
+ยังคงอยู่ภายใต้สัญญาอนุญาตของแต่ละโครงการ (ดู [THIRD_PARTY_LICENSES/README.md](THIRD_PARTY_LICENSES/README.md) และ [REFERENCES.md](REFERENCES.md))
+
+## เครดิตและการอ้างอิง
+
+สร้างโดย **Chatchai Wangwiwattana** / Mark Digital Academy
+ขอบคุณ KingNish / Chotu‑TTS, PyThaiNLP / MakHamTTS, Kokoro‑82M, FastThaiG2P,
+Whisper (Radford et al.), SpeechMOS/UTMOS และ ONNX Runtime Web
+ลิงก์และหมายเหตุทั้งหมด: [REFERENCES.md](REFERENCES.md) · [NOTICE.md](NOTICE.md)
+
+```bibtex
+@software{wangwiwattana_capy_nano_tts_2026,
+  author  = {Wangwiwattana, Chatchai},
+  title   = {Capy Nano TTS: a 0.8M-parameter Thai-first text-to-speech model},
+  year    = {2026},
+  version = {0.2},
+  url     = {https://github.com/redeian/capy-nano-tts},
+  note    = {Apache-2.0}
+}
+```
+
+[github.com/redeian](https://github.com/redeian) · [Live demo](https://redeian.github.io/capy-nano-tts/)

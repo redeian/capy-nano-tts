@@ -1,0 +1,10 @@
+.DS_Store
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+out/
+*.egg-info/
+.pytest_cache/
+
+export_onnx/

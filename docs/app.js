@@ -1,0 +1,671 @@
+/* Capy Nano TTS — live ONNX Runtime Web demo + page interactions. */
+document.documentElement.classList.add("js");
+
+const MODEL_URL = "model/capy_nano_tts_stream_fp32.onnx";
+const PROMPTS_URL = "model/prompt_ids.json";
+const VOCAB_URL = "model/vocab.json";
+const ORT_URL = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js";
+const ORT_WASM = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
+const MAX_CHARS = 200;
+const VOICE_META = [
+  { id: 0, name: "clean_female", label: "หญิงใส", gender: "female" },
+  { id: 1, name: "clean_male", label: "ชายหนุ่มใส", gender: "male" }
+];
+
+const STATE_SPECS = [
+  ["enc_kv", [4, 2, 1, 4, 60, 24], "float32"],
+  ["dec_kv", [4, 2, 1, 4, 122, 40], "float32"],
+  ["enc_pos", [1], "int64"],
+  ["dec_pos", [1], "int64"],
+  ["stem_buf", [1, 88, 3], "float32"],
+  ["conv_buf", [1, 120, 90], "float32"],
+  ["phase_state", [1], "float32"],
+  ["ola_tail", [1, 212], "float32"],
+  ["noise_pos", [1], "int64"]
+];
+
+const ui = {
+  input: document.getElementById("live-input"),
+  charCount: document.getElementById("live-char-count"),
+  generate: document.getElementById("live-generate"),
+  status: document.getElementById("live-status"),
+  audio: document.getElementById("live-audio"),
+  voiceCaption: document.getElementById("live-voice-caption"),
+  voiceChips: Array.from(document.querySelectorAll("[data-live-voice]")),
+  wavePlay: document.getElementById("wave-play-btn"),
+  waveBars: document.getElementById("wave-bars"),
+  waveCurrent: document.getElementById("wave-current"),
+  waveDuration: document.getElementById("wave-duration"),
+  text: document.getElementById("live-text"),
+  time: document.getElementById("live-time"),
+  audioSec: document.getElementById("live-audio-sec"),
+  rtf: document.getElementById("live-rtf"),
+  chips: Array.from(document.querySelectorAll("[data-live-prompt]"))
+};
+
+let prompts = {};
+let promptLoadPromise = null;
+let selectedPrompt = "queue";
+let selectedVoice = 0;
+let lastGeneratedText = "";
+let ortLib = null;
+let session = null;
+let voiceData = null;
+let loadingPromise = null;
+let generating = false;
+let lastUrl = null;
+let vocab = null;
+let vocabPromise = null;
+let cleanG2P = null;
+let cleanG2PPromise = null;
+
+const WAVE_PLAY_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>';
+const WAVE_PAUSE_ICON = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><rect x="7" y="5" width="4" height="14" fill="currentColor"/><rect x="14" y="5" width="4" height="14" fill="currentColor"/></svg>';
+let audioCtx = null;
+let analyser = null;
+let freqData = null;
+let sourceNode = null;
+let waveRaf = null;
+const waveBars = [];
+
+function initWaveBars() {
+  if (!ui.waveBars) return;
+  for (let i = 0; i < 48; i++) {
+    const bar = document.createElement("span");
+    bar.style.height = `${18 + ((i * 13 + 7) % 42)}%`;
+    ui.waveBars.appendChild(bar);
+    waveBars.push(bar);
+  }
+}
+
+function idleWave() {
+  waveBars.forEach((bar, i) => { bar.style.height = `${18 + ((i * 13 + 7) % 42)}%`; });
+}
+
+function setPlayIcon(playing) {
+  if (!ui.wavePlay) return;
+  ui.wavePlay.innerHTML = playing ? WAVE_PAUSE_ICON : WAVE_PLAY_ICON;
+  ui.wavePlay.setAttribute("aria-label", playing ? "หยุดเสียง" : "เล่นเสียง");
+}
+
+function setWaveReady(ready) {
+  if (ui.wavePlay) ui.wavePlay.disabled = !ready;
+}
+
+function stopWaveAnim() {
+  if (waveRaf !== null) { cancelAnimationFrame(waveRaf); waveRaf = null; }
+  idleWave();
+}
+
+function setupAudioGraph() {
+  if (audioCtx) return true;
+  const AC = window.AudioContext || window.webkitAudioContext;
+  if (!AC || !ui.audio) return false;
+  try {
+    audioCtx = new AC();
+    sourceNode = audioCtx.createMediaElementSource(ui.audio);
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 128;
+    analyser.smoothingTimeConstant = 0.78;
+    freqData = new Uint8Array(analyser.frequencyBinCount);
+    sourceNode.connect(analyser);
+    analyser.connect(audioCtx.destination);
+    return true;
+  } catch (err) {
+    return false;
+  }
+}
+
+function drawWave() {
+  if (!analyser || !waveBars.length) return;
+  analyser.getByteFrequencyData(freqData);
+  const n = waveBars.length;
+  for (let i = 0; i < n; i++) {
+    const idx = Math.min(freqData.length - 1, Math.floor((i / n) * freqData.length));
+    const v = freqData[idx] / 255;
+    waveBars[i].style.height = `${Math.max(10, Math.min(100, 10 + v * 90))}%`;
+  }
+  waveRaf = requestAnimationFrame(drawWave);
+}
+
+function startWave() {
+  if (!setupAudioGraph()) return;
+  if (audioCtx.state === "suspended") audioCtx.resume();
+  if (waveRaf === null) drawWave();
+}
+
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+  const s = Math.max(0, Math.floor(seconds));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
+}
+
+function resetWaveUI() {
+  stopWaveAnim();
+  setPlayIcon(false);
+  setWaveReady(false);
+  if (ui.waveCurrent) ui.waveCurrent.textContent = "0:00";
+  if (ui.waveDuration) ui.waveDuration.textContent = "0:00";
+}
+
+let useAudio = null;
+let activeUseButton = null;
+
+function setActiveUseButton(btn) {
+  if (activeUseButton) {
+    activeUseButton.classList.remove("is-playing");
+    activeUseButton.setAttribute("aria-pressed", "false");
+    const oldIcon = activeUseButton.querySelector(".use-listen-icon");
+    if (oldIcon) oldIcon.textContent = "▶";
+  }
+  activeUseButton = btn;
+  if (activeUseButton) {
+    activeUseButton.classList.add("is-playing");
+    activeUseButton.setAttribute("aria-pressed", "true");
+    const newIcon = activeUseButton.querySelector(".use-listen-icon");
+    if (newIcon) newIcon.textContent = "■";
+  }
+}
+
+function initUseCaseAudio() {
+  const buttons = Array.from(document.querySelectorAll(".use-listen"));
+  if (!buttons.length) return;
+  useAudio = new Audio();
+  useAudio.preload = "none";
+  useAudio.addEventListener("ended", () => setActiveUseButton(null));
+  useAudio.addEventListener("play", () => { if (ui.audio) ui.audio.pause(); });
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const src = `audio/voices/voice${btn.dataset.useVoice}_${btn.dataset.useKey}.mp3`;
+      if (activeUseButton === btn && useAudio && !useAudio.paused) {
+        useAudio.pause();
+        setActiveUseButton(null);
+        return;
+      }
+      try {
+        if (useAudio) useAudio.pause();
+        setActiveUseButton(null);
+        useAudio.src = src;
+        useAudio.currentTime = 0;
+        await useAudio.play();
+        setActiveUseButton(btn);
+      } catch (err) {
+        setStatus(`เล่นเสียงตัวอย่างไม่สำเร็จ: ${err.message}`);
+      }
+    });
+  });
+}
+
+function setStatus(message) {
+  if (ui.status) ui.status.textContent = message;
+}
+
+function updateCharCount() {
+  if (!ui.input || !ui.charCount) return;
+  const n = Array.from(ui.input.value).length;
+  ui.charCount.textContent = `${n} / ${MAX_CHARS}`;
+  ui.charCount.style.color = n >= MAX_CHARS ? "var(--orange)" : "";
+}
+
+function updatePromptChips() {
+  ui.chips.forEach((btn) => {
+    const on = btn.dataset.livePrompt === selectedPrompt;
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+}
+
+function voiceMeta(id) {
+  return VOICE_META.find((v) => v.id === id) || VOICE_META[0];
+}
+
+function voiceLabel(id) {
+  const v = voiceMeta(id);
+  return `เสียง ${v.id} · ${v.name} — ${v.label}`;
+}
+
+function updateVoiceChips() {
+  ui.voiceChips.forEach((btn) => {
+    const on = Number(btn.dataset.liveVoice) === selectedVoice;
+    btn.classList.toggle("is-active", on);
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+  });
+  if (ui.voiceCaption) ui.voiceCaption.textContent = voiceLabel(selectedVoice);
+}
+
+function promptText(key, voiceId = selectedVoice) {
+  const row = prompts[key];
+  if (!row) return "";
+  return voiceMeta(voiceId).gender === "male" ? row.text_m : row.text_f;
+}
+
+function promptIds(key, voiceId = selectedVoice) {
+  const row = prompts[key];
+  if (!row) return null;
+  return voiceMeta(voiceId).gender === "male" ? row.ids_m : row.ids_f;
+}
+
+function presetForText(text) {
+  return Object.keys(prompts).find((key) => prompts[key].text_f === text || prompts[key].text_m === text) || null;
+}
+
+function selectVoice(id) {
+  const next = voiceMeta(id);
+  if (!next || next.id === selectedVoice) return;
+  const currentText = ui.input ? ui.input.value : "";
+  const key = presetForText(currentText);
+  selectedVoice = next.id;
+  updateVoiceChips();
+  if (key) {
+    selectedPrompt = key;
+    const text = promptText(key);
+    if (ui.input) ui.input.value = text;
+    if (ui.text) ui.text.textContent = text;
+    updatePromptChips();
+    updateCharCount();
+  } else {
+    selectedPrompt = null;
+    updatePromptChips();
+  }
+  clearOutput();
+  setStatus(modelReady() ? "เปลี่ยนเสียงแล้ว — กด “สร้างเสียง” เพื่อฟังเสียงนี้" : "ยังไม่ได้โหลดโมเดล — กด “สร้างเสียง” ได้เลย ครั้งแรกใช้ประมาณ 3.5 MB");
+}
+
+function resetMetrics() {
+  if (ui.time) ui.time.textContent = "—";
+  if (ui.audioSec) ui.audioSec.textContent = "—";
+  if (ui.rtf) ui.rtf.textContent = "—×";
+}
+
+function clearOutput() {
+  if (ui.audio) {
+    ui.audio.pause();
+    ui.audio.removeAttribute("src");
+    ui.audio.load();
+  }
+  resetMetrics();
+  resetWaveUI();
+  lastGeneratedText = "";
+}
+
+function selectPreset(key) {
+  if (!prompts[key]) {
+    setStatus("ยังโหลดตัวอย่างไม่เสร็จ — ลองใหม่อีกครั้ง");
+    return;
+  }
+  selectedPrompt = key;
+  const text = promptText(key);
+  if (ui.input) ui.input.value = text;
+  if (ui.text) ui.text.textContent = text;
+  updatePromptChips();
+  updateCharCount();
+  clearOutput();
+  setStatus(modelReady() ? "เลือกตัวอย่างแล้ว — กำลังสร้างเสียง…" : "ยังไม่ได้โหลดโมเดล — กำลังโหลดและสร้างเสียง…");
+  // Clicking a preset should generate and play immediately.
+  window.setTimeout(() => { if (!generating) generateSelected(); }, 0);
+}
+
+function handleInput() {
+  if (!ui.input) return;
+  let value = ui.input.value;
+  if (Array.from(value).length > MAX_CHARS) value = Array.from(value).slice(0, MAX_CHARS).join("");
+  if (value !== ui.input.value) ui.input.value = value;
+  selectedPrompt = presetForText(value);
+  updatePromptChips();
+  updateCharCount();
+  if (ui.text) ui.text.textContent = value;
+  if (lastGeneratedText && value !== lastGeneratedText) clearOutput();
+  if (modelReady()) setStatus("ข้อความพร้อม — กด “สร้างเสียง”");
+}
+
+function modelReady() {
+  return Boolean(session && voiceData && ortLib);
+}
+
+async function loadPromptData() {
+  // Prompt data changes with the UI; never let a stale browser cache hide new presets.
+  const res = await fetch(PROMPTS_URL, { cache: "no-store" });
+  if (!res.ok) throw new Error(`รายการตัวอย่าง HTTP ${res.status}`);
+  const rows = await res.json();
+  if (!Array.isArray(rows)) throw new Error("รูปแบบรายการตัวอย่างไม่ถูกต้อง");
+  prompts = Object.fromEntries(rows.map((r) => [r.key, r]));
+  const firstKey = prompts[selectedPrompt] ? selectedPrompt : Object.keys(prompts)[0];
+  if (ui.input && !ui.input.value) ui.input.value = firstKey ? promptText(firstKey) : "";
+  if (ui.text && ui.input && !ui.text.textContent.trim()) ui.text.textContent = ui.input.value;
+  updateCharCount();
+  updatePromptChips();
+  updateVoiceChips();
+}
+
+function refreshPromptData() {
+  if (!promptLoadPromise) {
+    promptLoadPromise = loadPromptData().finally(() => { promptLoadPromise = null; });
+  }
+  return promptLoadPromise;
+}
+
+function ensurePromptData() {
+  if (Object.keys(prompts).length) return Promise.resolve();
+  return refreshPromptData();
+}
+
+function loadOrt() {
+  if (window.ort) return Promise.resolve(window.ort);
+  if (window.__capyOrtPromise) return window.__capyOrtPromise;
+  window.__capyOrtPromise = new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = ORT_URL;
+    script.crossOrigin = "anonymous";
+    script.onload = () => window.ort ? resolve(window.ort) : reject(new Error("ไม่พบ ONNX Runtime หลังโหลด"));
+    script.onerror = () => reject(new Error("ดาวน์โหลด ONNX Runtime จาก CDN ไม่สำเร็จ"));
+    document.head.appendChild(script);
+  });
+  return window.__capyOrtPromise;
+}
+
+function ensureLoaded() {
+  if (modelReady()) return Promise.resolve();
+  if (loadingPromise) return loadingPromise;
+  loadingPromise = (async () => {
+    setStatus("กำลังโหลด ONNX Runtime (WebAssembly)…");
+    ortLib = await loadOrt();
+    ortLib.env.wasm.wasmPaths = ORT_WASM;
+    ortLib.env.wasm.numThreads = 1;
+    ortLib.env.logLevel = "error";
+    setStatus("กำลังโหลดโมเดล FP32 3.5 MB และเสียง…");
+    const [sess, ...voiceBufs] = await Promise.all([
+      ortLib.InferenceSession.create(MODEL_URL, { executionProviders: ["wasm"], graphOptimizationLevel: "all" }),
+      ...VOICE_META.map((v) => fetch(`model/voices/${v.name}.bin`).then((r) => {
+        if (!r.ok) throw new Error(`ไฟล์เสียง HTTP ${r.status}`);
+        return r.arrayBuffer();
+      }))
+    ]);
+    session = sess;
+    voiceData = voiceBufs.map((buf) => new Float32Array(buf));
+    setStatus("โมเดลพร้อมบนเครื่องนี้ — กด “สร้างเสียง”");
+  })().catch((err) => {
+    loadingPromise = null;
+    setStatus(`เดโมโหลดไม่สำเร็จ: ${err.message} — ลองฟังตัวอย่างหรือรีเฟรชหน้า`);
+    throw err;
+  });
+  return loadingPromise;
+}
+
+/* ── Text front end: clean FastThaiG2P in the browser ──────────────── */
+function normalizeForSpeech(text) {
+  let s = text.normalize("NFC").replace(/[\u200B-\u200D\uFEFF]/g, "");
+  // Thai postcodes must be spoken digit-by-digit: 1 0 3 3 0, not as one big integer.
+  if (/(รหัสไปรษณีย์|ที่อยู่|ส่งของมาที่|จัดส่ง)/.test(s)) {
+    s = s.replace(/(?<!\d)(\d{5})(?!\d)/g, (m) => [...m].join(" "));
+  }
+  return s.replace(/\s+/g, " ").trim();
+}
+
+function ensureVocab() {
+  if (vocab) return Promise.resolve(vocab);
+  if (!vocabPromise) {
+    vocabPromise = fetch(VOCAB_URL, { cache: "force-cache" })
+      .then((r) => { if (!r.ok) throw new Error(`vocab HTTP ${r.status}`); return r.json(); })
+      .then((v) => { vocab = v; return v; });
+  }
+  return vocabPromise;
+}
+
+function ensureG2P() {
+  if (cleanG2P) return Promise.resolve(cleanG2P);
+  if (!cleanG2PPromise) {
+    cleanG2PPromise = (async () => {
+      setStatus("กำลังโหลดตัวอ่านข้อความไทย (FastThaiG2P, ครั้งเดียว)…");
+      const g2pUrl = new URL("vendor/makham-g2p/g2p.js", document.baseURI).href;
+      const dictUrl = new URL("vendor/makham-g2p/dict.json", document.baseURI).href;
+      const [mod, dict] = await Promise.all([
+        import(g2pUrl),
+        fetch(dictUrl, { cache: "force-cache" }).then((r) => {
+          if (!r.ok) throw new Error(`G2P dictionary HTTP ${r.status}`);
+          return r.json();
+        })
+      ]);
+      cleanG2P = new mod.G2P(dict);
+      return cleanG2P;
+    })().catch((err) => { cleanG2PPromise = null; throw err; });
+  }
+  return cleanG2PPromise;
+}
+
+async function idsForTypedText(text) {
+  const preset = presetForText(text);
+  if (preset && promptText(preset, selectedVoice) === text) return promptIds(preset, selectedVoice);
+  await ensureVocab();
+  await ensureG2P();
+  const speechText = normalizeForSpeech(text);
+  const phonemes = cleanG2P.convert(speechText);
+  const ids = [0];
+  for (const ch of phonemes) if (Object.prototype.hasOwnProperty.call(vocab, ch)) ids.push(vocab[ch]);
+  ids.push(0);
+  if (ids.length <= 2) throw new Error("ไม่พบข้อความไทยที่อ่านออกเสียงได้ — ลองพิมพ์ตัวอักษรไทย หรือเลือกตัวอย่าง");
+  return ids;
+}
+
+/* ── ONNX stateful streaming + WAV output ───────────────────────────── */
+function initStates() {
+  const out = {};
+  for (const [name, dims, type] of STATE_SPECS) {
+    const n = dims.reduce((a, b) => a * b, 1);
+    const data = type === "int64" ? new BigInt64Array(n) : new Float32Array(n);
+    out[name] = new ortLib.Tensor(type, data, dims);
+  }
+  return out;
+}
+
+function encodeWav(samples, sampleRate = 24000) {
+  const bytesPerSample = 2;
+  const dataBytes = samples.length * bytesPerSample;
+  const buffer = new ArrayBuffer(44 + dataBytes);
+  const view = new DataView(buffer);
+  const writeString = (offset, text) => {
+    for (let i = 0; i < text.length; i++) view.setUint8(offset + i, text.charCodeAt(i));
+  };
+  writeString(0, "RIFF");
+  view.setUint32(4, 36 + dataBytes, true);
+  writeString(8, "WAVE");
+  writeString(12, "fmt ");
+  view.setUint32(16, 16, true);
+  view.setUint16(20, 1, true);
+  view.setUint16(22, 1, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * bytesPerSample, true);
+  view.setUint16(32, bytesPerSample, true);
+  view.setUint16(34, 16, true);
+  writeString(36, "data");
+  view.setUint32(40, dataBytes, true);
+  let offset = 44;
+  for (let i = 0; i < samples.length; i++, offset += 2) {
+    const s = Math.max(-1, Math.min(1, samples[i]));
+    view.setInt16(offset, s < 0 ? s * 0x8000 : s * 0x7fff, true);
+  }
+  return new Blob([buffer], { type: "audio/wav" });
+}
+
+async function generateSelected() {
+  if (generating) return;
+  if (!ui.input) return;
+  const rawText = ui.input.value.trim();
+  if (!rawText) {
+    setStatus("พิมพ์ข้อความไทยก่อน (ไม่เกิน 200 ตัวอักษร) หรือเลือกตัวอย่าง");
+    return;
+  }
+  if (Array.from(rawText).length > MAX_CHARS) {
+    setStatus(`กรุณาย่อข้อความให้ไม่เกิน ${MAX_CHARS} ตัวอักษร`);
+    return;
+  }
+  generating = true;
+  ui.generate.disabled = true;
+  const originalLabel = ui.generate.innerHTML;
+  ui.generate.textContent = "กำลังสร้างเสียงในแท็บนี้…";
+  try {
+    setStatus("กำลังโหลดโมเดล (ถ้ายังไม่ได้โหลด)…");
+    await ensureLoaded();
+    setStatus("กำลังเตรียมข้อความบนเครื่องนี้…");
+    if (ui.text) ui.text.textContent = rawText;
+    let ids;
+    try {
+      ids = await idsForTypedText(rawText);
+    } catch (err) {
+      setStatus(`เตรียมข้อความไม่สำเร็จ: ${err.message}`);
+      return;
+    }
+    setStatus("กำลังสร้างเสียงบนเครื่องนี้ (WebAssembly, single thread)…");
+    await new Promise((resolve) => setTimeout(resolve, 20));  // let the status paint
+    const states = initStates();
+    const voiceVec = new ortLib.Tensor("float32", voiceData[selectedVoice], [1, 224]);
+    let pos = 0;
+    let chunk = 8;
+    let firstChunkMs = null;
+    const chunks = [];
+    let totalSamples = 0;
+    const t0 = performance.now();
+    while (pos < ids.length) {
+      const commit = Math.min(chunk, ids.length - pos);
+      const windowIds = ids.slice(pos, Math.min(ids.length, pos + commit + 8));
+      const feeds = {
+        phoneme_chunk: new ortLib.Tensor("int64", BigInt64Array.from(windowIds, (x) => BigInt(x)), [1, windowIds.length]),
+        voice_vec: voiceVec,
+        commit_len: new ortLib.Tensor("int64", BigInt64Array.from([BigInt(commit)]), [1])
+      };
+      for (const name of Object.keys(states)) feeds[name] = states[name];
+      const out = await session.run(feeds);
+      const audioTensor = out.audio_chunk;
+      if (!audioTensor) throw new Error("ONNX ไม่ได้คืน audio_chunk");
+      const samples = new Float32Array(audioTensor.data);
+      if (firstChunkMs === null) firstChunkMs = performance.now() - t0;
+      chunks.push(samples);
+      totalSamples += samples.length;
+      for (const [name] of STATE_SPECS) {
+        const next = out[`new_${name}`];
+        if (next) states[name] = next;
+      }
+      pos += commit;
+      chunk += 8;
+    }
+    const wallMs = performance.now() - t0;
+    const merged = new Float32Array(totalSamples);
+    let offset = 0;
+    for (const part of chunks) { merged.set(part, offset); offset += part.length; }
+    const wav = encodeWav(merged, 24000);
+    if (lastUrl) URL.revokeObjectURL(lastUrl);
+    lastUrl = URL.createObjectURL(wav);
+    ui.audio.src = lastUrl;
+    if (ui.waveCurrent) ui.waveCurrent.textContent = "0:00";
+    if (ui.waveDuration) ui.waveDuration.textContent = "0:00";
+    setWaveReady(true);
+    ui.audio.load();
+    ui.audio.play().catch(() => {});
+    const audioSec = totalSamples / 24000;
+    const rtf = audioSec / (wallMs / 1000);
+    ui.time.textContent = wallMs.toFixed(0);
+    ui.audioSec.textContent = audioSec.toFixed(2);
+    ui.rtf.textContent = `${rtf.toFixed(0)}×`;
+    lastGeneratedText = rawText;
+    setStatus(`สร้างเสียงบนเครื่องนี้ใน ${wallMs.toFixed(0)} ms — ยาว ${audioSec.toFixed(2)} วินาที (${rtf.toFixed(0)}× เรียลไทม์, first chunk ${firstChunkMs.toFixed(1)} ms)`);
+  } catch (err) {
+    setStatus(`เกิดข้อผิดพลาด: ${err.message}`);
+    console.error(err);
+  } finally {
+    generating = false;
+    ui.generate.disabled = false;
+    ui.generate.innerHTML = originalLabel;
+  }
+}
+
+if (ui.generate && ui.input) {
+  ui.generate.addEventListener("click", generateSelected);
+  ui.input.addEventListener("input", handleInput);
+  ui.chips.forEach((btn) => btn.addEventListener("click", async () => {
+    const key = btn.dataset.livePrompt;
+    if (!prompts[key]) {
+      setStatus("กำลังโหลดตัวอย่าง…");
+      try {
+        // A stale/partial preset map may be present; force a fresh fetch for this key.
+        await refreshPromptData();
+      } catch (err) {
+        setStatus(`โหลดรายการตัวอย่างไม่สำเร็จ: ${err.message}`);
+        return;
+      }
+    }
+    selectPreset(key);
+  }));
+  ui.voiceChips.forEach((btn) => btn.addEventListener("click", () => selectVoice(Number(btn.dataset.liveVoice))));
+  updateVoiceChips();
+  updateCharCount();
+  ensurePromptData().catch((err) => setStatus(`โหลดรายการตัวอย่างไม่สำเร็จ: ${err.message}`));
+}
+
+initWaveBars();
+setPlayIcon(false);
+setWaveReady(false);
+initUseCaseAudio();
+
+if (ui.wavePlay && ui.audio) {
+  ui.wavePlay.addEventListener("click", async () => {
+    if (!ui.audio.src) return;
+    if (ui.audio.paused) {
+      try { await ui.audio.play(); } catch (err) { setStatus(`เล่นเสียงไม่สำเร็จ: ${err.message}`); }
+    } else {
+      ui.audio.pause();
+    }
+  });
+  ui.audio.addEventListener("play", () => { if (useAudio) useAudio.pause(); setActiveUseButton(null); setPlayIcon(true); startWave(); });
+  ui.audio.addEventListener("pause", () => { setPlayIcon(false); stopWaveAnim(); });
+  ui.audio.addEventListener("ended", () => { setPlayIcon(false); stopWaveAnim(); if (ui.waveCurrent) ui.waveCurrent.textContent = "0:00"; });
+  ui.audio.addEventListener("loadedmetadata", () => { if (ui.waveDuration) ui.waveDuration.textContent = formatTime(ui.audio.duration); });
+  ui.audio.addEventListener("timeupdate", () => { if (ui.waveCurrent) ui.waveCurrent.textContent = formatTime(ui.audio.currentTime); });
+}
+
+/* One player at a time. */
+document.querySelectorAll("audio").forEach((audio) => {
+  audio.addEventListener("play", () => {
+    document.querySelectorAll("audio").forEach((other) => { if (other !== audio) other.pause(); });
+  });
+});
+
+/* Copy-to-clipboard (citation block). */
+document.querySelectorAll("[data-copy]").forEach((btn) => {
+  btn.addEventListener("click", async () => {
+    const el = document.getElementById(btn.dataset.copy);
+    if (!el) return;
+    const text = el.innerText;
+    const old = btn.textContent;
+    let ok = false;
+    try {
+      await navigator.clipboard.writeText(text);
+      ok = true;
+    } catch (err) {
+      const area = document.createElement("textarea");
+      area.value = text;
+      area.style.position = "fixed";
+      area.style.opacity = "0";
+      document.body.appendChild(area);
+      area.select();
+      try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+      area.remove();
+    }
+    btn.textContent = ok ? "Copied" : "Select & copy";
+    window.setTimeout(() => { btn.textContent = old; }, 1600);
+  });
+});
+
+/* Gentle reveal on scroll; content is visible if JS/IO is unavailable. */
+const revealEls = document.querySelectorAll(".reveal");
+if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        io.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: "0px 0px -30px 0px" });
+  revealEls.forEach((el) => io.observe(el));
+} else {
+  revealEls.forEach((el) => el.classList.add("is-visible"));
+}
