@@ -7,6 +7,7 @@ const VOCAB_URL = "model/vocab.json";
 const ORT_URL = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js";
 const ORT_WASM = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
 const MAX_CHARS = 200;
+const AUDIO_CACHE_VERSION = "20261223-kioskfix";
 const VOICE_META = [
   { id: 0, name: "clean_female", label: "หญิงใส", gender: "female" },
   { id: 1, name: "clean_male", label: "ชายหนุ่มใส", gender: "male" }
@@ -176,7 +177,7 @@ function initUseCaseAudio() {
   useAudio.addEventListener("play", () => { if (ui.audio) ui.audio.pause(); });
   buttons.forEach((btn) => {
     btn.addEventListener("click", async () => {
-      const src = `audio/voices/voice${btn.dataset.useVoice}_${btn.dataset.useKey}.mp3`;
+      const src = `audio/voices/voice${btn.dataset.useVoice}_${btn.dataset.useKey}.mp3?v=${AUDIO_CACHE_VERSION}`;
       if (activeUseButton === btn && useAudio && !useAudio.paused) {
         useAudio.pause();
         setActiveUseButton(null);
