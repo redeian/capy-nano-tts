@@ -19,8 +19,7 @@
 [![License](https://img.shields.io/badge/license-Apache--2.0-3b82f6)](LICENSE)
 
 **[▶ ลองใช้ในเบราว์เซอร์ →](https://redeian.github.io/capy-nano-tts/#voices)**
-หน้าเว็บรัน ONNX FP32 **3.69 MB** ในแท็บผ่าน WebAssembly: พิมพ์ข้อความไทยได้ไม่เกิน 200 ตัวอักษร
-หรือเลือกตัวอย่าง แล้วกด **สร้างเสียง** — เลือกเสียงได้ **2 แบบ หญิงใส / ชายหนุ่มใส** ไม่มีเซิร์ฟเวอร์ ไม่ต้อง GPU และไม่อัปโหลดอะไรขึ้นไป
+หน้าเว็บรัน ONNX FP32 **3.69 MB** ในแท็บผ่าน WebAssembly
 
 **[ดาวน์โหลด checkpoint →](model/capy_nano_tts.pt)** ·
 **[ดาวน์โหลด ONNX →](docs/model/capy_nano_tts_stream_fp32.onnx)** ·
@@ -65,14 +64,14 @@
 - วิธีวัด Capy v0.2: streaming ONNX FP32, Apple M4 CPU 4 threads — contact held‑out 14 ข้อความ
   (205× หญิง / 155× ชาย), Thai‑10 (238× / 182×)
 - **ASR proxy CER (contact): หญิง 18.0% / ชาย 14.3%**; Thai‑10: 14.75% / 12.52%;
-  teacher MakHamTTS: 12.3% / 8.06% — ยังไม่มี human MOS
+  teacher MakHamTTS: 12.3% / 8.06%
 - รายละเอียดทั้งหมด: [MODEL_CARD.md](MODEL_CARD.md)
 
 ## ฟังเสียง
 
 - **[ลองใช้สดในเบราว์เซอร์ →](https://redeian.github.io/capy-nano-tts/#voices)** — พิมพ์ไทย ≤200 ตัวอักษร หรือเลือกตัวอย่าง
 - ตัวเลือกเสียงในเดโม: **หญิงใส**, **ชายหนุ่มใส**
-- ตัวอย่างเสียงธุรกิจที่เตรียมไว้:
+- ตัวอย่างเสียงธุรกิจ:
   [หญิงใส — เรียกคิว](docs/audio/voices/voice0_queue.mp3) ·
   [ชายหนุ่มใส — เรียกคิว](docs/audio/voices/voice1_queue.mp3) ·
   [หญิงใส — แชทลูกค้า](docs/audio/voices/voice0_chat.mp3) ·
@@ -92,13 +91,12 @@
 - [GitHub Release v0.2](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2)
 
 เดโมในเบราว์เซอร์รองรับข้อความ **ไม่เกิน 200 ตัวอักษร** — ตัวอย่างใช้ phoneme ที่เตรียมไว้
-ส่วนข้อความที่พิมพ์จะโหลดตัวอ่านไทย **FastThaiG2P** เพิ่มครั้งเดียว แล้วรันโมเดล ONNX บนเครื่อง
-(ตัวเลข เบอร์โทร ที่อยู่ และรหัสไปรษณีย์ถูก normalize ในเบราว์เซอร์)
+ส่วนข้อความที่พิมพ์จะโหลดตัวอ่านไทย **FastThaiG2P** ตอนใช้งานครั้งแรก 
 
 ## สัญญาอนุญาต
 
 **Apache‑2.0** — ดู [LICENSE](LICENSE) และ [NOTICE.md](NOTICE.md) ข้อมูลข้อความฝึกจาก
-MakHamTTS‑dataset อยู่ภายใต้ **CC‑BY‑4.0** (ต้องระบุที่มา); งานของบุคคลที่สามอื่น ๆ
+MakHamTTS‑dataset อยู่ภายใต้ **CC‑BY‑4.0**; งานของบุคคลที่สามอื่น ๆ
 ยังคงอยู่ภายใต้สัญญาอนุญาตของแต่ละโครงการ (ดู [THIRD_PARTY_LICENSES/README.md](THIRD_PARTY_LICENSES/README.md) และ [REFERENCES.md](REFERENCES.md))
 
 ## เครดิตและการอ้างอิง

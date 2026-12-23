@@ -1,13 +1,12 @@
 # References and credits — Capy Nano TTS v0.2 (clean license)
 
-Capy Nano TTS v0.2 builds on the permissively licensed work below. Links were checked on
-2026-12-23. No Wayu, TSync2, OmniVoice or previous Capy Nano v0.1 weights were used to
-train v0.2.
+Capy Nano TTS v0.2 builds on the permissively licensed work below, rebuilt with Apache 2.0 model. Links were checked on
+2026-12-23.
 
 ## Base model
 - **Chotu-TTS v0.3** — KingNish (2026). GitHub: https://github.com/KingNish24/chotu-tts ·
   Weights: https://huggingface.co/KingNish/Chotu-TTS-v0.3 — **Apache-2.0**.
-  v0.2 initialises its predictor and vocoder from this base (not from the previous fine-tune).
+  v0.2 initialises its predictor and vocoder from this base.
 
 ## Teacher, data and text source
 - **MakHamTTS** — PyThaiNLP / Wannaphong Phatthiyaphaibun (2026).
