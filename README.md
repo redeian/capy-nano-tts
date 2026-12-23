@@ -1,6 +1,8 @@
 # Capy Nano TTS
 
-<p align="center"><a href="https://markdigitalacademy.com"><img src="docs/assets/markdigital-logo.png" alt="Mark Digital Academy" width="72"></a></p>
+
+
+![Mark Digital Academy](docs/assets/markdigital-logo.png)
 
 **โครงการจาก [Mark Digital Academy](https://markdigitalacademy.com)**
 
@@ -11,29 +13,29 @@
 **806,015 พารามิเตอร์ · 3.6 MB PyTorch · 3.69 MB ONNX FP32 · 2 voices · Apache‑2.0**
 สร้างมาเพื่ออุปกรณ์ที่ใช้ CPU — laptop, คอมพิวเตอร์เล็ก ๆ, บอร์ด Raspberry Pi-class ไม่ต้องใช้ GPU ไม่ต้องใช้คลาวด์
 
-[![Live demo](https://img.shields.io/badge/%E2%96%B6%20ลองใช้เลย-ในเบราว์เซอร์-ff6b35)](https://redeian.github.io/capy-nano-tts/)
-[![Params](https://img.shields.io/badge/params-806%2C015-173f35)](model/model_card.json)
-[![Size](https://img.shields.io/badge/checkpoint-3.6%20MB-b97745)](model/capy_nano_tts.pt)
-[![ONNX](https://img.shields.io/badge/streaming%20ONNX%20FP32-3.69%20MB-173f35)](docs/model/capy_nano_tts_stream_fp32.onnx)
-[![Speed](https://img.shields.io/badge/CPU-205%C3%97%20contact%20median-173f35)](https://redeian.github.io/capy-nano-tts/#benchmarks)
-[![License](https://img.shields.io/badge/license-Apache--2.0-3b82f6)](LICENSE)
+![Live demo](https://img.shields.io/badge/%E2%96%B6%20ลองใช้เลย-ในเบราว์เซอร์-ff6b35)
+![Params](https://img.shields.io/badge/params-806%2C015-173f35)
+![Size](https://img.shields.io/badge/checkpoint-3.6%20MB-b97745)
+![ONNX](https://img.shields.io/badge/streaming%20ONNX%20FP32-3.69%20MB-173f35)
+![Speed](https://img.shields.io/badge/CPU-205%C3%97%20contact%20median-173f35)
+![License](https://img.shields.io/badge/license-Apache--2.0-3b82f6)
 
-**[▶ ลองใช้ในเบราว์เซอร์ →](https://redeian.github.io/capy-nano-tts/#voices)**
+[**▶ ลองใช้ในเบราว์เซอร์ →**](https://redeian.github.io/capy-nano-tts/#voices)
 หน้าเว็บรัน ONNX FP32 **3.69 MB** ในแท็บผ่าน WebAssembly
 
-**[ดาวน์โหลด checkpoint →](model/capy_nano_tts.pt)** ·
-**[ดาวน์โหลด ONNX →](docs/model/capy_nano_tts_stream_fp32.onnx)** ·
-**[Release v0.2 →](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2)**
+[**ดาวน์โหลด checkpoint →**](model/capy_nano_tts.pt) ·
+[**ดาวน์โหลด ONNX →**](docs/model/capy_nano_tts_stream_fp32.onnx) ·
+[**Release v0.2 →**](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2)
 
 ## ทำไมต้อง Capy Nano v0.2?
 
-- **clean license** — โมเดล, code, site, docs และ weights อยู่ภายใต้ **Apache‑2.0**; ใช้ Chotu‑TTS v0.3 (Apache‑2.0) เป็น base และ MakHamTTS Kokoro‑82M (Apache‑2.0) เป็น teacher; ข้อมูลข้อความฝึกจาก MakHamTTS-dataset (CC‑BY‑4.0, attribution required) และเทมเพลตของเราเอง — **ไม่ใช้ Wayu / TSync2 / checkpoint v0.1**
+- **clean license** — โมเดล, code, site, docs และ weights อยู่ภายใต้ **Apache‑2.0**; ใช้ Chotu‑TTS v0.3 (Apache‑2.0) เป็น base และ MakHamTTS Kokoro‑82M (Apache‑2.0) เป็น teacher; ข้อมูลข้อความฝึกจาก MakHamTTS-dataset (CC‑BY‑4.0, attribution required) และเทมเพลตของเราเอง 
 - **เล็กมาก** — 806,015 พารามิเตอร์, **3.6 MB** PyTorch, **3.69 MB** streaming ONNX FP32
-  ขนาดใกล้เคียงภาพถ่ายหนึ่งรูปในมือถือ
+ขนาดใกล้เคียงภาพถ่ายหนึ่งรูปในมือถือ
 - **เร็วมาก** — **205× contact median** (หญิง) บน Apple M4 CPU 4 thread;
-  **238×** Thai‑10 median (หญิง) / **182×** (ชาย); first chunk ≈ **4 ms**
+**238×** Thai‑10 median (หญิง) / **182×** (ชาย); first chunk ≈ **4 ms**
 - **ใช้งานได้ทุกที่** — CPU‑only ไม่ต้องใช้ GPU, API key หรือคลาวด์; ฝังใน laptop,
-  คอมเล็ก, จออัจฉริยะ, kiosk, หุ่นยนต์ หรือบอร์ด Raspberry Pi‑class ได้
+คอมเล็ก, จออัจฉริยะ, kiosk, หุ่นยนต์ หรือบอร์ด Raspberry Pi‑class ได้
 - **2 voices: หญิงใส · ชายหนุ่มใส** — เลือกสลับได้ในเดโม; ข้อความตัวอย่างปรับสรรพนามหญิง/ชายให้อัตโนมัติ
 - **คุณภาพ “พอใช้ ฟังรู้เรื่อง”** — โมเดลนี้เน้นขนาด ความเร็ว และการใช้งานในเครื่อง ไม่ใช่เสียงระดับสตูดิโอ
 
@@ -55,33 +57,35 @@
 
 ## ขนาดและความเร็ว
 
-| โมเดล | พารามิเตอร์ | ไฟล์โมเดล | RTF (มัธยฐาน) ↑ | เทียบกับ Capy |
-|---|---:|---:|---:|---:|
-| **Capy Nano TTS v0.2** | **806,015** | **3.6 MB PyTorch · 3.69 MB ONNX FP32** | **205×** CPU (contact) | 1× |
-| OmniVoice 0.6B | 600,000,000 | 3.27 GB | 0.78× MPS | ช้ากว่า ≈263× |
+
+| โมเดล                  | พารามิเตอร์ | ไฟล์โมเดล                              | RTF (มัธยฐาน) ↑        | เทียบกับ Capy |
+| ---------------------- | -----------: | --------------------------------------: | ----------------------: | -------------: |
+| **Capy Nano TTS v0.2** | **806,015** | **3.6 MB PyTorch · 3.69 MB ONNX FP32** | **205×** CPU (contact) | 1×            |
+| OmniVoice 0.6B         | 600,000,000 | 3.27 GB                                | 0.78× MPS              | ช้ากว่า ≈263× |
+
 
 - **≈886× เล็กกว่า** OmniVoice 0.6B (ONNX 3.69 MB vs 3.27 GB)
 - วิธีวัด Capy v0.2: streaming ONNX FP32, Apple M4 CPU 4 threads — contact held‑out 14 ข้อความ
-  (205× หญิง / 155× ชาย), Thai‑10 (238× / 182×)
+(205× หญิง / 155× ชาย), Thai‑10 (238× / 182×)
 - **ASR proxy CER (contact): หญิง 18.0% / ชาย 14.3%**; Thai‑10: 14.75% / 12.52%;
-  teacher MakHamTTS: 12.3% / 8.06%
-- รายละเอียดทั้งหมด: [MODEL_CARD.md](MODEL_CARD.md)
+teacher MakHamTTS: 12.3% / 8.06%
+- รายละเอียดทั้งหมด: [MODEL\_CARD.md](MODEL_CARD.md)
 
 ## ฟังเสียง
 
-- **[ลองใช้สดในเบราว์เซอร์ →](https://redeian.github.io/capy-nano-tts/#voices)** — พิมพ์ไทย ≤200 ตัวอักษร หรือเลือกตัวอย่าง
+- [**ลองใช้สดในเบราว์เซอร์ →**](https://redeian.github.io/capy-nano-tts/#voices) — พิมพ์ไทย ≤200 ตัวอักษร หรือเลือกตัวอย่าง
 - ตัวเลือกเสียงในเดโม: **หญิงใส**, **ชายหนุ่มใส**
 - ตัวอย่างเสียงธุรกิจ:
-  [หญิงใส — เรียกคิว](docs/audio/voices/voice0_queue.mp3) ·
-  [ชายหนุ่มใส — เรียกคิว](docs/audio/voices/voice1_queue.mp3) ·
-  [หญิงใส — แชทลูกค้า](docs/audio/voices/voice0_chat.mp3) ·
-  [ชายหนุ่มใส — แชทลูกค้า](docs/audio/voices/voice1_chat.mp3) ·
-  [หญิงใส — นัดหมาย](docs/audio/voices/voice0_appointment.mp3) ·
-  [ชายหนุ่มใส — นัดหมาย](docs/audio/voices/voice1_appointment.mp3)
+[หญิงใส — เรียกคิว](docs/audio/voices/voice0_queue.mp3) ·
+[ชายหนุ่มใส — เรียกคิว](docs/audio/voices/voice1_queue.mp3) ·
+[หญิงใส — แชทลูกค้า](docs/audio/voices/voice0_chat.mp3) ·
+[ชายหนุ่มใส — แชทลูกค้า](docs/audio/voices/voice1_chat.mp3) ·
+[หญิงใส — นัดหมาย](docs/audio/voices/voice0_appointment.mp3) ·
+[ชายหนุ่มใส — นัดหมาย](docs/audio/voices/voice1_appointment.mp3)
 
-<p align="center">
-  <img src="docs/assets/live-preview.png" width="860" alt="หน้าเดโม Capy Nano TTS v0.2 แสดงช่องพิมพ์ข้อความและผลลัพธ์เสียง">
-</p>
+
+
+![หน้าเดโม Capy Nano TTS v0.2 แสดงช่องพิมพ์ข้อความและผลลัพธ์เสียง](docs/assets/live-preview.png)
 
 ## ดาวน์โหลด
 
@@ -97,7 +101,7 @@
 
 **Apache‑2.0** — ดู [LICENSE](LICENSE) และ [NOTICE.md](NOTICE.md) ข้อมูลข้อความฝึกจาก
 MakHamTTS‑dataset อยู่ภายใต้ **CC‑BY‑4.0**; งานของบุคคลที่สามอื่น ๆ
-ยังคงอยู่ภายใต้สัญญาอนุญาตของแต่ละโครงการ (ดู [THIRD_PARTY_LICENSES/README.md](THIRD_PARTY_LICENSES/README.md) และ [REFERENCES.md](REFERENCES.md))
+ยังคงอยู่ภายใต้สัญญาอนุญาตของแต่ละโครงการ (ดู [THIRD\_PARTY\_LICENSES/README.md](THIRD_PARTY_LICENSES/README.md) และ [REFERENCES.md](REFERENCES.md))
 
 ## เครดิตและการอ้างอิง
 
