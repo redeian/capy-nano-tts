@@ -3,8 +3,8 @@
  * Ported from MakHamTTS / FastThaiG2P.
  */
 
-import { normalize } from "./normalizer.js";
-import { Tokenizer } from "./tokenizer.js";
+import { normalize } from "./normalizer.js?v=20261223-g2p2";
+import { Tokenizer } from "./tokenizer.js?v=20261223-g2p2";
 
 // Single Thai consonants mapped to their spoken Thai letter name (for standalone consonants)
 const THAI_LETTER_NAMES = {
@@ -17,6 +17,7 @@ const THAI_LETTER_NAMES = {
   "ว": "วอ", "ศ": "สอ", "ษ": "สอ", "ส": "สอ", "ห": "หอ", "ฬ": "ลอ",
   "อ": "ออ", "ฮ": "ฮอ"
 };
+
 
 export class G2P {
   constructor(dict) {

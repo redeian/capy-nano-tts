@@ -316,12 +316,34 @@ function _numberOrIdToThai(match) {
   return _decimalToThai(match);
 }
 
+let _thaiWordSegmenter = null;
+
+function _lastWordLike(prefix) {
+  try {
+    if (typeof Intl !== "undefined" && Intl.Segmenter) {
+      if (!_thaiWordSegmenter) {
+        _thaiWordSegmenter = new Intl.Segmenter("th", { granularity: "word" });
+      }
+      const words = [..._thaiWordSegmenter.segment(prefix)].filter((s) => s.isWordLike);
+      if (words.length) return words[words.length - 1].segment;
+    }
+  } catch (err) {
+    /* fall through to the conservative whole-prefix fallback */
+  }
+  return prefix;
+}
+
 function expandMaiyamok(text) {
   if (!text.includes("ๆ")) return text;
-  // Match repeated word before ๆ
-  // In Thai: e.g. "เร็วๆ" -> "เร็วเร็ว", "เด็กๆ" -> "เด็กเด็ก", "มากๆ" -> "มากมาก"
-  // Handles spaces and repeated ๆ marks
-  return text.replace(/([ก-๙a-zA-Z0-9]+)\s*ๆ+/g, (m, word) => word + word);
+  // In Thai: "กาแฟอุ่น ๆ" -> "กาแฟอุ่นอุ่น", not "กาแฟอุ่นกาแฟอุ่น".
+  // The old regex repeated every character before ๆ as one token. Use word
+  // segmentation so only the final word-like segment is repeated.
+  return text.replace(/([^\sๆ]+?)(\s*)((?:ๆ\s*)+)/g, (m, prefix, spaces, marks) => {
+    const last = _lastWordLike(prefix).trim();
+    if (!last) return m;
+    const count = (marks.match(/ๆ/g) || []).length;
+    return prefix + last.repeat(count) + spaces;
+  });
 }
 
 function thaiNumeralsToArabic(text) {

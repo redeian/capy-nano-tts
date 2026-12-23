@@ -421,7 +421,7 @@ function ensureG2P() {
   if (!cleanG2PPromise) {
     cleanG2PPromise = (async () => {
       setStatus("กำลังโหลดตัวอ่านข้อความไทย (FastThaiG2P, ครั้งเดียว)…");
-      const g2pUrl = new URL("vendor/makham-g2p/g2p.js", document.baseURI).href;
+      const g2pUrl = new URL("vendor/makham-g2p/g2p.js?v=20261223-g2p3", document.baseURI).href;
       const dictUrl = new URL("vendor/makham-g2p/dict.json", document.baseURI).href;
       const [mod, dict] = await Promise.all([
         import(g2pUrl),
@@ -459,6 +459,15 @@ const CODE_STOPWORDS = new Set([
   "please", "is", "are", "was", "not", "wrong", "incorrect", "expired",
   "reset", "change", "forgot", "required", "correct", "your", "the"
 ]);
+/* Verified in the hybrid pronunciation probe: these English words are clearer
+ * to the small Thai-first model when read through a Thai transliteration than
+ * through English G2P. All other English words keep misaki-js. */
+const ENGLISH_THAI_LEXICON = {
+  "iphone": "ไอโฟน",
+  "workout": "เวิร์กเอาต์",
+  "canva": "แคนวา",
+  "like": "ไลก์"
+};
 
 function collectCodeSpans(text) {
   const spans = [];
@@ -484,10 +493,17 @@ function phonemesForPlainText(text, g2p, englishG2P) {
   let out = "";
   let last = 0;
   const re = new RegExp(ENGLISH_SPAN_RE.source, ENGLISH_SPAN_RE.flags);
+  // Use the Thai-transliteration lexicon only when the whole input is one
+  // measured standalone word. In full sentences English G2P tested better.
+  const wholeKey = text.trim().toLowerCase().replace(/\s+/g, " ");
+  const standaloneLoanword = Object.prototype.hasOwnProperty.call(ENGLISH_THAI_LEXICON, wholeKey);
   for (const m of text.matchAll(re)) {
     const before = text.slice(last, m.index);
     if (before.trim()) out += " " + g2p.convert(before);
-    out += " " + englishG2P(m[0]);
+    const spoken = standaloneLoanword
+      ? g2p.convert(ENGLISH_THAI_LEXICON[wholeKey])
+      : englishG2P(m[0]);
+    if (spoken.trim()) out += " " + spoken;
     last = m.index + m[0].length;
   }
   const after = text.slice(last);
