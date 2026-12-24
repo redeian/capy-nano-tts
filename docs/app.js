@@ -422,7 +422,7 @@ function ensureG2P() {
   if (!cleanG2PPromise) {
     cleanG2PPromise = (async () => {
       setStatus("กำลังโหลดตัวอ่านข้อความไทย (FastThaiG2P, ครั้งเดียว)…");
-      const g2pUrl = new URL("vendor/makham-g2p/g2p.js?v=20261224-g2p7", document.baseURI).href;
+      const g2pUrl = new URL("vendor/makham-g2p/g2p.js?v=20261224-g2p8", document.baseURI).href;
       const dictUrl = new URL("vendor/makham-g2p/dict.json", document.baseURI).href;
       const [mod, dict] = await Promise.all([
         import(g2pUrl),

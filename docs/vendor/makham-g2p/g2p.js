@@ -179,6 +179,31 @@ export class G2P {
     if (!text || !text.trim()) return "";
 
     const normalized = normalize(text);
+    // TLTK's OOV converter accepts one word at a time; it returns null when a
+    // sentence contains whitespace.  Resolve each whitespace-delimited Thai
+    // segment (e.g. "เต้หล่อมาก" + "มิ้นท์สวยมาก") before dictionary tokenizing.
+    if (this.oovFallback && /\s/.test(normalized)) {
+      const parts = normalized.split(/\s+/).filter(Boolean);
+      if (parts.length > 1) {
+        const resolved = [];
+        for (const part of parts) {
+          let done = false;
+          if (this.needsOovFallback(part) || this.isStandaloneName(part)) {
+            try {
+              const ipa = this.oovFallback.convert(part);
+              if (ipa) {
+                const mapped = ipaToKokoro(ipa);
+                if (mapped) { resolved.push(mapped); done = true; }
+              }
+            } catch (err) {
+              // Use the dictionary path for this part.
+            }
+          }
+          if (!done) resolved.push(this.convert(part));
+        }
+        return resolved.join(" ").replace(/\s+/g, " ").trim();
+      }
+    }
     const tokens = this.tokenizer.tokenize(normalized);
     const phonemeParts = [];
 
