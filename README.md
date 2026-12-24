@@ -6,10 +6,11 @@
 
 **โครงการจาก [Mark Digital Academy](https://markdigitalacademy.com)**
 
-**v0.2 clean baseline · v0.2.3 · clean license Apache‑2.0 · เสียงไทย 2 voices (หญิงใส / ชายหนุ่มใส)**
+**v0.2 clean baseline · v0.2.4 · clean license Apache‑2.0 · เสียงไทย 2 voices (หญิงใส / ชายหนุ่มใส)**
 
 > **v0.2.2 = v0.2.1 code-switch weights + G2P fixes**: Thai `ๆ` word segmentation (repeat only the last word), guarded standalone Thai-transliteration lexicon (`iPhone` / `workout` / `Canva` / `Like`), and English code-switch G2P. Model weights and the held-out ASR metrics are unchanged from v0.2.1.
 > **v0.2.3 — NVDA character echo:** complete Thai/Latin character-name G2P; a duration-head-only fine-tune (3,137 params, 300 steps, lr 1e-4) on 296 short clips; single 3.69 MB ONNX for all inputs. Details: [V023_NVDA.md](V023_NVDA.md).
+> **v0.2.4 — proper-name/nickname G2P:** add a lazy TLTK pseudo-syllable OOV fallback for Thai names (standalone names, names in sentences, whitespace-separated segments). Normal text does not load the extra 2.7 MB gzip OOV data. Details: [V024_NAME_G2P.md](V024_NAME_G2P.md).
 
 
 > **อัปเดต 2026-12-23 — Thai–English code-switch preview:** โมเดลในหน้านี้เพิ่มการอ่านคำอังกฤษปนไทยด้วย
@@ -18,7 +19,7 @@
 > Held-out 58 prompt: CER 30.97% → **26.69%**; ชุดธรรมชาติ 20 prompt: 41.86% → **30.31%**;
 > isolated English 30 คำ (Whisper-en proxy): weighted CER **22.85%**; Thai-10 14.75% → **12.52%**;
 > contact 18.0% → **16.63%**. ยังไม่มี human MOS และอังกฤษยังไม่สมบูรณ์ทุกคำ —
-> รายละเอียด/ข้อจำกัด: [CODESWITCH.md](CODESWITCH.md). ไฟล์รุ่นนี้เป็น **[Release v0.2.3](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.3)**.
+> รายละเอียด/ข้อจำกัด: [CODESWITCH.md](CODESWITCH.md). ไฟล์รุ่นนี้เป็น **[Release v0.2.4](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.4)**.
 
 ![Capy Nano TTS v0.2 — 3.69 MB ONNX FP32 · 2 voices](docs/assets/hero-banner.jpg?v=20261223-7)
 
