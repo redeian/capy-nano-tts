@@ -106,16 +106,44 @@ const THAI_CHARACTER_PHONEMES = {
   "๙": "kaːw↘"
 };
 
+// TLTK/FastThaiG2P rule-based OOV fallback returns Wiktionary IPA.  The
+// predictor was trained on the Kokoro phoneme convention, so map tones and
+// affricates exactly as FastThaiG2P's ipa_to_kokoro helper does.
+function ipaToKokoro(ipa) {
+  let p = String(ipa).replace(/\//g, "").trim();
+  p = p.replace(/t͡ɕʰ/g, "ʨʰ").replace(/t͡ɕ/g, "ʨ");
+  p = p.replace(/˩˩˦/g, "↗").replace(/˥˩/g, "↘").replace(/˦˥/g, "↑")
+    .replace(/˨˩/g, "↓").replace(/˧/g, "→");
+  return p.replace(/[̯̚͡]/g, "").replace(/g/g, "ɡ");
+}
+
 
 export class G2P {
-  constructor(dict) {
+  constructor(dict, oovFallback = null) {
     this.dict = dict || {};
     this.tokenizer = new Tokenizer(this.dict);
+    this.oovFallback = oovFallback;
   }
 
   setDictionary(dict) {
     this.dict = dict;
     this.tokenizer = new Tokenizer(this.dict);
+  }
+
+  setOovFallback(fallback) {
+    this.oovFallback = fallback;
+  }
+
+  // A name such as ปัณฑารีย์ is not an IPA-dictionary word.  The JS
+  // dictionary tokenizer then splits it into short dictionary pieces and
+  // isolated characters.  This predicate detects that case so the whole
+  // text can be re-parsed with the TLTK pseudo-syllable OOV path.
+  needsOovFallback(text) {
+    const tokens = this.tokenizer.tokenize(normalize(text))
+      .map((t) => t.trim()).filter(Boolean);
+    if (!tokens.some((t) => t.length > 1 && /[\u0E00-\u0E7F]/.test(t))) return false;
+    return tokens.some((t) => !this.dict[t] &&
+      (/[\u0E00-\u0E7F]/.test(t) || t.length === 1));
   }
 
   /**
@@ -127,6 +155,21 @@ export class G2P {
     const normalized = normalize(text);
     const tokens = this.tokenizer.tokenize(normalized);
     const phonemeParts = [];
+
+    // Proper names are OOV names, not strings of letter names.  TLTK's
+    // syllable parser handles a whole name/sentence correctly, so use its
+    // IPA path before applying the legacy sub-word/character fallback.
+    if (this.oovFallback && this.needsOovFallback(normalized)) {
+      try {
+        const ipa = this.oovFallback.convert(normalized);
+        if (ipa) {
+          const mapped = ipaToKokoro(ipa);
+          if (mapped) return mapped;
+        }
+      } catch (err) {
+        // Fall back to the dictionary tokenizer below.
+      }
+    }
 
     for (let i = 0; i < tokens.length; i++) {
       const token = tokens[i].trim();
@@ -146,6 +189,21 @@ export class G2P {
       if (THAI_LETTER_NAMES[token] && this.dict[THAI_LETTER_NAMES[token]]) {
         phonemeParts.push(this.dict[THAI_LETTER_NAMES[token]]);
         continue;
+      }
+
+      if (this.oovFallback && token.length > 1 && /[\u0E00-\u0E7F]/.test(token)) {
+        try {
+          const ipa = this.oovFallback.convert(token);
+          if (ipa) {
+            const mapped = ipaToKokoro(ipa);
+            if (mapped) {
+              phonemeParts.push(mapped);
+              continue;
+            }
+          }
+        } catch (err) {
+          // Fall back to the legacy sub-word path below.
+        }
       }
 
       // 3. Sub-word fallback for compound words not directly in dict

@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "engine": "ClippyFirst browser-native TLTK OOV adapter data",
+  "fastthaig2p_commit": "4e82a291b4cf2876326744c6580121e9986ad354",
+  "tltk_source_commit": "0cef4bcfbdd675f589783dd4134b87b9bb9fbb93",
+  "tltk_package_version": "1.9.1",
+  "license": "BSD-3-Clause",
+  "parser_source_sha256": "42aa0dffafecd885e5f21031901eafa201d7d3a8941beb3a6563e9e55e7f971e",
+  "path": "tltk-oov-data.json.gz",
+  "compressed_size_bytes": 2844409,
+  "compressed_sha256": "f91f829f379278f0b8e2ebdb336b3b352d37ef96acb1aefa1c4f6b07eae9153f",
+  "uncompressed_size_bytes": 19848231,
+  "uncompressed_sha256": "42e429b300d445b9c07f788d3a27d2094887ecba0b4845f4931e965ac82e2b75",
+  "record_counts": {
+    "syllable_patterns": 267,
+    "syllable_dictionary": 2127,
+    "phone_trigrams": 68702,
+    "syllable_trigrams": 364726,
+    "word_dictionary": 65431,
+    "allowed_cluster_initials": 36,
+    "english_abbreviations": 26
+  }
+}

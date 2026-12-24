@@ -61,6 +61,7 @@ let vocab = null;
 let vocabPromise = null;
 let cleanG2P = null;
 let cleanG2PPromise = null;
+let oovFallbackPromise = null;
 let englishG2P = null;
 let englishG2PPromise = null;
 
@@ -421,7 +422,7 @@ function ensureG2P() {
   if (!cleanG2PPromise) {
     cleanG2PPromise = (async () => {
       setStatus("กำลังโหลดตัวอ่านข้อความไทย (FastThaiG2P, ครั้งเดียว)…");
-      const g2pUrl = new URL("vendor/makham-g2p/g2p.js?v=20261223-g2p3", document.baseURI).href;
+      const g2pUrl = new URL("vendor/makham-g2p/g2p.js?v=20261224-g2p5", document.baseURI).href;
       const dictUrl = new URL("vendor/makham-g2p/dict.json", document.baseURI).href;
       const [mod, dict] = await Promise.all([
         import(g2pUrl),
@@ -435,6 +436,31 @@ function ensureG2P() {
     })().catch((err) => { cleanG2PPromise = null; throw err; });
   }
   return cleanG2PPromise;
+}
+
+// Proper names/nicknames are not dictionary words.  Load the TLTK
+// pseudo-syllable OOV parser only when the dictionary tokenizer sees a
+// name-like OOV token (lazy, after the normal dictionary path is ready).
+function ensureOovFallback(text) {
+  if (!cleanG2P || cleanG2P.oovFallback || !cleanG2P.needsOovFallback(text)) {
+    return Promise.resolve();
+  }
+  if (!oovFallbackPromise) {
+    oovFallbackPromise = (async () => {
+      const modUrl = new URL("vendor/makham-g2p/tltk-oov.js?v=20261224-name1", document.baseURI).href;
+      const dataUrl = new URL("vendor/makham-g2p/tltk-oov-data.json.gz", document.baseURI).href;
+      const [mod, response] = await Promise.all([
+        import(modUrl),
+        fetch(dataUrl, { cache: "force-cache" })
+      ]);
+      if (!response.ok) throw new Error(`TLTK OOV data HTTP ${response.status}`);
+      const compressed = await response.arrayBuffer();
+      const stream = new Blob([compressed]).stream().pipeThrough(new DecompressionStream("gzip"));
+      const data = JSON.parse(await new Response(stream).text());
+      cleanG2P.setOovFallback(mod.createTltkOovFallback(data));
+    })().catch((err) => { oovFallbackPromise = null; throw err; });
+  }
+  return oovFallbackPromise;
 }
 
 function ensureEnglishG2P() {
@@ -521,6 +547,7 @@ async function idsForTypedText(text) {
   await ensureG2P();
   const speechText = normalizeForSpeech(text);
   if (/[A-Za-z]/.test(speechText)) await ensureEnglishG2P();
+  await ensureOovFallback(speechText);
 
   let phonemes = "";
   let last = 0;
