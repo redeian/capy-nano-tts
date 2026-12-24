@@ -2,6 +2,7 @@
 document.documentElement.classList.add("js");
 
 const MODEL_URL = "model/capy_nano_tts_stream_fp32.onnx";
+const SHORT_MODEL_URL = "model/capy_nano_tts_short_fp32.onnx";
 const PROMPTS_URL = "model/prompt_ids.json";
 const VOCAB_URL = "model/vocab.json";
 const ORT_URL = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js";
@@ -53,6 +54,7 @@ let selectedVoice = 0;
 let lastGeneratedText = "";
 let ortLib = null;
 let session = null;
+let shortSession = null;
 let voiceData = null;
 let loadingPromise = null;
 let generating = false;
@@ -273,7 +275,7 @@ function selectVoice(id) {
     updatePromptChips();
   }
   clearOutput();
-  setStatus(modelReady() ? "เปลี่ยนเสียงแล้ว — กด “สร้างเสียง” เพื่อฟังเสียงนี้" : "ยังไม่ได้โหลดโมเดล — กด “สร้างเสียง” ได้เลย ครั้งแรกใช้ประมาณ 3.5 MB");
+  setStatus(modelReady() ? "เปลี่ยนเสียงแล้ว — กด “สร้างเสียง” เพื่อฟังเสียงนี้" : "ยังไม่ได้โหลดโมเดล — กด “สร้างเสียง” ได้เลย ครั้งแรกใช้ประมาณ 7.4 MB");
 }
 
 function resetMetrics() {
@@ -324,7 +326,7 @@ function handleInput() {
 }
 
 function modelReady() {
-  return Boolean(session && voiceData && ortLib);
+  return Boolean(session && shortSession && voiceData && ortLib);
 }
 
 async function loadPromptData() {
@@ -377,15 +379,17 @@ function ensureLoaded() {
     ortLib.env.wasm.wasmPaths = ORT_WASM;
     ortLib.env.wasm.numThreads = 1;
     ortLib.env.logLevel = "error";
-    setStatus("กำลังโหลดโมเดล FP32 3.5 MB และเสียง…");
-    const [sess, ...voiceBufs] = await Promise.all([
+    setStatus("กำลังโหลดโมเดล FP32 7.4 MB และเสียง…");
+    const [sess, shortSess, ...voiceBufs] = await Promise.all([
       ortLib.InferenceSession.create(MODEL_URL, { executionProviders: ["wasm"], graphOptimizationLevel: "all" }),
+      ortLib.InferenceSession.create(SHORT_MODEL_URL, { executionProviders: ["wasm"], graphOptimizationLevel: "all" }),
       ...VOICE_META.map((v) => fetch(`model/voices/${v.name}.bin`).then((r) => {
         if (!r.ok) throw new Error(`ไฟล์เสียง HTTP ${r.status}`);
         return r.arrayBuffer();
       }))
     ]);
     session = sess;
+    shortSession = shortSess;
     voiceData = voiceBufs.map((buf) => new Float32Array(buf));
     setStatus("โมเดลพร้อมบนเครื่องนี้ — กด “สร้างเสียง”");
   })().catch((err) => {
@@ -497,12 +501,15 @@ function phonemesForPlainText(text, g2p, englishG2P) {
   // measured standalone word. In full sentences English G2P tested better.
   const wholeKey = text.trim().toLowerCase().replace(/\s+/g, " ");
   const standaloneLoanword = Object.prototype.hasOwnProperty.call(ENGLISH_THAI_LEXICON, wholeKey);
+  const singleLatinLetter = /^[A-Za-z]$/.test(text.trim());
   for (const m of text.matchAll(re)) {
     const before = text.slice(last, m.index);
     if (before.trim()) out += " " + g2p.convert(before);
-    const spoken = standaloneLoanword
-      ? g2p.convert(ENGLISH_THAI_LEXICON[wholeKey])
-      : englishG2P(m[0]);
+    const spoken = singleLatinLetter
+      ? g2p.convert(text.trim())
+      : standaloneLoanword
+        ? g2p.convert(ENGLISH_THAI_LEXICON[wholeKey])
+        : englishG2P(m[0]);
     if (spoken.trim()) out += " " + spoken;
     last = m.index + m[0].length;
   }
@@ -549,6 +556,12 @@ function initStates() {
     out[name] = new ortLib.Tensor(type, data, dims);
   }
   return out;
+}
+
+// Screen-reader character echo and short words use the short-utterance
+// fine-tune; full business sentences keep the v0.2.2 base model.
+function shouldUseShortModel(text) {
+  return Array.from(text.trim()).length <= 20;
 }
 
 function encodeWav(samples, sampleRate = 24000) {
@@ -610,6 +623,7 @@ async function generateSelected() {
     }
     setStatus("กำลังสร้างเสียงบนเครื่องนี้ (WebAssembly, single thread)…");
     await new Promise((resolve) => setTimeout(resolve, 20));  // let the status paint
+    const activeSession = shouldUseShortModel(rawText) ? shortSession : session;
     const states = initStates();
     const voiceVec = new ortLib.Tensor("float32", voiceData[selectedVoice], [1, 224]);
     let pos = 0;
@@ -627,7 +641,7 @@ async function generateSelected() {
         commit_len: new ortLib.Tensor("int64", BigInt64Array.from([BigInt(commit)]), [1])
       };
       for (const name of Object.keys(states)) feeds[name] = states[name];
-      const out = await session.run(feeds);
+      const out = await activeSession.run(feeds);
       const audioTensor = out.audio_chunk;
       if (!audioTensor) throw new Error("ONNX ไม่ได้คืน audio_chunk");
       const samples = new Float32Array(audioTensor.data);

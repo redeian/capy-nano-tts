@@ -19,6 +19,94 @@ const THAI_LETTER_NAMES = {
 };
 
 
+// Isolated-character mode for screen readers (NVDA character echo).
+// These explicit readings replace dictionary gaps and raw Thai glyphs.
+const THAI_CHARACTER_PHONEMES = {
+  "ก": "kɔː→",
+  "ข": "kʰɔː↗",
+  "ฃ": "kʰɔː↗",
+  "ค": "kʰɔː→",
+  "ฅ": "kʰɔː→",
+  "ฆ": "kʰɔː→",
+  "ง": "ŋɔː→",
+  "จ": "ʨɔː→",
+  "ฉ": "ʨʰɔː↗",
+  "ช": "ʨʰɔː→",
+  "ซ": "sɔː→",
+  "ฌ": "ʨʰɔː→",
+  "ญ": "jɔː→",
+  "ฎ": "dɔː→",
+  "ฏ": "tɔː→",
+  "ฐ": "tʰɔː↗",
+  "ฑ": "tʰɔː→",
+  "ฒ": "tʰɔː→",
+  "ณ": "nɔː→",
+  "ด": "dɔː→",
+  "ต": "tɔː→",
+  "ถ": "tʰɔː↗",
+  "ท": "tʰɔː→",
+  "ธ": "tʰɔː→",
+  "น": "nɔː→",
+  "บ": "bɔː→",
+  "ป": "pɔː→",
+  "ผ": "pʰɔː↗",
+  "ฝ": "fɔː↗",
+  "พ": "pʰɔː→",
+  "ฟ": "fɔː→",
+  "ภ": "pʰɔː→",
+  "ม": "mɔː→",
+  "ย": "jɔː→",
+  "ร": "rɔː→",
+  "ล": "lɔː→",
+  "ว": "wɔː→",
+  "ศ": "sɔː↗",
+  "ษ": "sɔː↗",
+  "ส": "sɔː↗",
+  "ห": "hɔː↗",
+  "ฬ": "lɔː→",
+  "อ": "ʔɔː→",
+  "ฮ": "hɔː→",
+  "ะ": "ʔaʔ↓",
+  "า": "ʔaː→",
+  "ิ": "ʔi↓",
+  "ี": "ʔiː→",
+  "ึ": "ʔɯʔ↓",
+  "ื": "ʔɯː→",
+  "ุ": "ʔuʔ↓",
+  "ู": "ʔuː→",
+  "เ": "ʔeː→",
+  "แ": "ʔɛː→",
+  "โ": "ʔoː→",
+  "ใ": "ʔaj→",
+  "ไ": "ʔaj→",
+  "ั": "maj↑.han↗.ʔaː→.kaːt↓",
+  "็": "maj↑.taj↓.kʰuː↑",
+  "่": "maj↑.ʔeːk↓",
+  "้": "maj↑.tʰoː→",
+  "๊": "maj↑.triː→",
+  "๋": "maj↑.ʨat↓.ta↓.waː→",
+  "์": "maj↑.tʰan→.tʰa↑.kʰaːt↓",
+  "ํ": "nik↑.kʰa↑.hit↓",
+  "๎": "jaː→.mak↑.kaːn→",
+  "ฺ": "pʰin→.tʰuʔ↑",
+  "ๅ": "laːk↑.kʰaːŋ↘",
+  "ๆ": "maj↑.ja↑.mok↓",
+  "ฦ": "lɯː→",
+  "ฤ": "rɯ↑",
+  "ฤๅ": "rɯː→",
+  "๐": "suːn↗",
+  "๑": "nɯŋ↓",
+  "๒": "sɔːŋ↗",
+  "๓": "saːm↗",
+  "๔": "siː↓",
+  "๕": "haː↘",
+  "๖": "hok↓",
+  "๗": "ʨet↓",
+  "๘": "pɛːt↓",
+  "๙": "kaːw↘"
+};
+
+
 export class G2P {
   constructor(dict) {
     this.dict = dict || {};
@@ -43,6 +131,10 @@ export class G2P {
     for (let i = 0; i < tokens.length; i++) {
       const token = tokens[i].trim();
       if (!token) continue;
+      if (token.length === 1 && THAI_CHARACTER_PHONEMES[token]) {
+        phonemeParts.push(THAI_CHARACTER_PHONEMES[token]);
+        continue;
+      }
 
       // 1. Exact match in Kokoro phoneme dictionary
       if (this.dict[token]) {
