@@ -1,8 +1,8 @@
 {
   "name": "Capy Nano TTS",
-  "version": "0.2.2-code-switch-preview",
-  "release_date": "2026-12-23",
-  "release_status": "v0.2.2 code-switch preview; clean-license; not a GitHub release; no human MOS",
+  "version": "0.2.2-code-switch",
+  "release_date": "2026-12-24",
+  "release_status": "v0.2.2 code-switch preview; clean-license; GitHub release v0.2.2; no human MOS",
   "author": "Chatchai Wangwiwattana / Mark Digital Academy",
   "base_model": "Chotu-TTS v0.3 (KingNish) — Apache-2.0",
   "teacher": "MakHamTTS Kokoro-82M Thai (PyThaiNLP) — Apache-2.0",

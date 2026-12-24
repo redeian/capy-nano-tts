@@ -2,7 +2,7 @@
 
 > **v0.2.2 = v0.2.1 code-switch weights + G2P fixes**: Thai `ๆ` word segmentation (repeat only the last word) and guarded standalone Thai-transliteration lexicon (`iPhone` / `workout` / `Canva` / `Like`). The code-switch weights and held-out metrics below are unchanged from v0.2.1.
 
-Date: 2026-12-23. Clean-license experiment; not yet a public versioned release.
+Date: 2026-12-23. Clean-license experiment; released as **[v0.2.2](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.2)** on 2026-12-24.
 
 ## Goal
 

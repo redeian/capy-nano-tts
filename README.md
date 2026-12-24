@@ -6,7 +6,7 @@
 
 **โครงการจาก [Mark Digital Academy](https://markdigitalacademy.com)**
 
-**v0.2 clean baseline · v0.2.2 code-switch preview (ยังไม่ versioned release) · clean license Apache‑2.0 · เสียงไทย 2 voices (หญิงใส / ชายหนุ่มใส)**
+**v0.2 clean baseline · v0.2.2 code-switch preview · clean license Apache‑2.0 · เสียงไทย 2 voices (หญิงใส / ชายหนุ่มใส)**
 
 > **v0.2.2 = v0.2.1 code-switch weights + G2P fixes**: Thai `ๆ` word segmentation (repeat only the last word), guarded standalone Thai-transliteration lexicon (`iPhone` / `workout` / `Canva` / `Like`), and English code-switch G2P. Model weights and the held-out ASR metrics are unchanged from v0.2.1.
 
@@ -16,7 +16,7 @@
 > Held-out 58 prompt: CER 30.97% → **26.69%**; ชุดธรรมชาติ 20 prompt: 41.86% → **30.31%**;
 > isolated English 30 คำ (Whisper-en proxy): weighted CER **22.85%**; Thai-10 14.75% → **12.52%**;
 > contact 18.0% → **16.63%**. ยังไม่มี human MOS และอังกฤษยังไม่สมบูรณ์ทุกคำ —
-> รายละเอียด/ข้อจำกัด: [CODESWITCH.md](CODESWITCH.md). ไฟล์รุ่นนี้เป็น code-switch preview บน main; ยังไม่มี versioned GitHub release.
+> รายละเอียด/ข้อจำกัด: [CODESWITCH.md](CODESWITCH.md). ไฟล์รุ่นนี้เป็น **[Release v0.2.2](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.2)**.
 
 ![Capy Nano TTS v0.2 — 3.69 MB ONNX FP32 · 2 voices](docs/assets/hero-banner.jpg?v=20261223-7)
 
