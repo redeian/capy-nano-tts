@@ -1,6 +1,6 @@
-# Browser model files (Capy Nano TTS v0.2.3 preview, clean license)
+# Browser model files (Capy Nano TTS v0.2.3, clean license)
 
-v0.2.3 preview adds `capy_nano_tts_short_fp32.onnx` (3.69 MB short-utterance fine-tune) used for trimmed input ≤20 characters; longer inputs use the v0.2.2 base `capy_nano_tts_stream_fp32.onnx`. Total loaded ONNX ≈7.38 MB. See `../../V023_NVDA_PREVIEW.md`.
+v0.2.3 uses one `capy_nano_tts_stream_fp32.onnx` (3.69 MB, duration-head-only short-utterance adapter), for all input lengths. See `../../V023_NVDA.md`.
 
 - `capy_nano_tts_stream_fp32.onnx` — **3.69 MB** FP32 streaming ONNX, 24 kHz. This is the
   graph the browser demo loads with ONNX Runtime Web (WASM). It has 9 state tensors and was

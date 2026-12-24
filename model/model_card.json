@@ -1,8 +1,8 @@
 {
   "name": "Capy Nano TTS",
-  "version": "0.2.3-preview",
+  "version": "0.2.3",
   "release_date": "2026-12-24",
-  "release_status": "v0.2.3 preview (NVDA character echo); not a GitHub release; no human NVDA study yet",
+  "release_status": "v0.2.3 release (NVDA character echo); clean-license; GitHub release v0.2.3; no human MOS",
   "author": "Chatchai Wangwiwattana / Mark Digital Academy",
   "base_model": "Chotu-TTS v0.3 (KingNish) — Apache-2.0",
   "teacher": "MakHamTTS Kokoro-82M Thai (PyThaiNLP) — Apache-2.0",
@@ -71,15 +71,12 @@
   },
   "v022_note": "v0.2.2 = v0.2.1 code-switch weights + validated G2P fixes: maiyamok segmentation and guarded standalone Thai-transliteration lexicon (iPhone/workout/Canva/Like). Model weights and held-out metrics are unchanged from v0.2.1.",
   "v023_preview": {
-    "description": "v0.2.2 base + character-name G2P + short-utterance model; short inputs <=20 chars use short model, longer use base",
-    "short_model": "docs/model/capy_nano_tts_short_fp32.onnx",
-    "short_model_mb": 3.69,
-    "base_model_mb": 3.69,
-    "total_loaded_mb": 7.38,
-    "routing": "trimmed text length <=20 -> short model; otherwise v0.2.2 base",
+    "description": "v0.2.2 base + character-name G2P + duration-head-only short fine-tune; single 3.69 MB ONNX for all inputs",
     "short_training_clips": 296,
     "short_training_prompts": 148,
-    "short_asr_voice0": "mean CER 1.942 -> 0.923, weighted 1.754 -> 0.731 (ASR proxy; unreliable for isolated letters)",
-    "note": "preview; not a versioned release; see V023_NVDA_PREVIEW.md"
+    "short_trainable_params": 3137,
+    "total_loaded_mb": 3.69,
+    "short_asr_voice0": "mean CER 1.942 -> 1.305, weighted 1.754 -> 1.067 (ASR proxy; unreliable for isolated letters)",
+    "note": "v0.2.3 release; see V023_NVDA.md"
   }
 }

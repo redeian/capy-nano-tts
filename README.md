@@ -6,10 +6,10 @@
 
 **โครงการจาก [Mark Digital Academy](https://markdigitalacademy.com)**
 
-**v0.2 clean baseline · v0.2.3 preview · clean license Apache‑2.0 · เสียงไทย 2 voices (หญิงใส / ชายหนุ่มใส)**
+**v0.2 clean baseline · v0.2.3 · clean license Apache‑2.0 · เสียงไทย 2 voices (หญิงใส / ชายหนุ่มใส)**
 
 > **v0.2.2 = v0.2.1 code-switch weights + G2P fixes**: Thai `ๆ` word segmentation (repeat only the last word), guarded standalone Thai-transliteration lexicon (`iPhone` / `workout` / `Canva` / `Like`), and English code-switch G2P. Model weights and the held-out ASR metrics are unchanged from v0.2.1.
-> **v0.2.3 preview — NVDA character echo:** complete Thai/Latin character-name G2P, 296 short-utterance clips, and a short-utterance model for inputs ≤20 characters; longer text uses the v0.2.2 base. Total loaded ONNX 7.38 MB. Details: [V023_NVDA_PREVIEW.md](V023_NVDA_PREVIEW.md). Not a versioned release.
+> **v0.2.3 — NVDA character echo:** complete Thai/Latin character-name G2P; a duration-head-only fine-tune (3,137 params, 300 steps, lr 1e-4) on 296 short clips; single 3.69 MB ONNX for all inputs. Details: [V023_NVDA.md](V023_NVDA.md).
 
 
 > **อัปเดต 2026-12-23 — Thai–English code-switch preview:** โมเดลในหน้านี้เพิ่มการอ่านคำอังกฤษปนไทยด้วย

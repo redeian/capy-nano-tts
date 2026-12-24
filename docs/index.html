@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Capy Nano TTS — เสียงไทยตัวจิ๋วที่รันในเบราว์เซอร์ได้</title>
-  <meta name="description" content="Capy Nano TTS v0.2.3 preview (Apache-2.0): เสียงพูดไทย–อังกฤษ 806,015 พารามิเตอร์ · 7.38 MB ONNX (base + short) · 2 voices · พิมพ์ข้อความไทย/อังกฤษได้ไม่เกิน 200 ตัวอักษรแล้วลองใช้ในเบราว์เซอร์">
+  <meta name="description" content="Capy Nano TTS v0.2.3 (Apache-2.0): เสียงพูดไทย–อังกฤษ 806,015 พารามิเตอร์ · 3.69 MB ONNX FP32 · 2 voices · พิมพ์ข้อความไทย/อังกฤษได้ไม่เกิน 200 ตัวอักษรแล้วลองใช้ในเบราว์เซอร์">
   <meta name="author" content="Chatchai Wangwiwattana">
   <meta name="publisher" content="Mark Digital Academy">
   <meta property="og:title" content="Capy Nano TTS — เสียงไทยตัวจิ๋วที่รันในเบราว์เซอร์ได้">
-  <meta property="og:description" content="806,015 พารามิเตอร์ · 7.38 MB ONNX (base + short) · v0.2.3 preview · 2 voices · Apache-2.0">
+  <meta property="og:description" content="806,015 พารามิเตอร์ · 3.69 MB ONNX FP32 · v0.2.3 · 2 voices · Apache-2.0">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://redeian.github.io/capy-nano-tts/">
   <meta property="og:image" content="https://redeian.github.io/capy-nano-tts/assets/hero-banner.jpg?v=20261223-7">
@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css?v=20261223-6">
-  <script src="app.js?v=20261224-v023" defer></script>
+  <script src="app.js?v=20261224-v023-final" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">ข้ามไปเนื้อหา</a>
@@ -53,12 +53,12 @@
       <div class="wrap">
         <h1 class="sr-only">Capy Nano TTS — โมเดลเสียงพูดภาษาไทยตัวจิ๋วที่รันบน CPU ได้เร็วมาก</h1>
         <figure class="banner-frame reveal">
-          <img src="assets/hero-banner.jpg?v=20261223-7" width="1920" height="1080" alt="Capy Nano TTS v0.2.3 preview — 7.38 MB ONNX (base + short) 806,015 พารามิเตอร์ 2 voices หญิงใสและชายหนุ่มใส รันบนเครื่องเอง">
+          <img src="assets/hero-banner.jpg?v=20261223-7" width="1920" height="1080" alt="Capy Nano TTS v0.2.3 — 3.69 MB ONNX FP32 806,015 พารามิเตอร์ 2 voices หญิงใสและชายหนุ่มใส รันบนเครื่องเอง">
         </figure>
         <div class="banner-cta reveal">
           <a class="btn btn-orange" href="#uses">ดูไอเดียการใช้งาน <span aria-hidden="true">↓</span></a>
           <a class="btn btn-outline-light" href="#voices">ลองใช้ในเบราว์เซอร์</a>
-          <p class="banner-note"><strong>7.38 MB</strong> ONNX (base + short) <span>·</span> <strong>205×</strong> real-time CPU <span>·</span> <strong>806,015</strong> พารามิเตอร์</p>
+          <p class="banner-note"><strong>3.69 MB</strong> streaming ONNX <span>·</span> <strong>205×</strong> real-time CPU <span>·</span> <strong>806,015</strong> พารามิเตอร์</p>
         </div>
       </div>
     </section>
@@ -118,7 +118,7 @@
         <div class="section-head reveal">
           <p class="kicker">02 / ลองใช้เลย</p>
           <h2>รันโมเดล <span class="underline">ในเบราว์เซอร์ของคุณ</span></h2>
-          <p class="section-lead">พิมพ์ข้อความไทย (ไม่เกิน <strong>200 ตัวอักษร</strong>) หรือเลือกตัวอย่าง แล้วกด <strong>สร้างเสียง</strong> — ตัว ONNX รวม <strong>7.38 MB</strong> (base + short) ทำงานในแท็บนี้ผ่าน WebAssembly ไม่มีเซิร์ฟเวอร์ ไม่ต้อง GPU ไม่อัปโหลดอะไรขึ้นไป</p>
+          <p class="section-lead">พิมพ์ข้อความไทย (ไม่เกิน <strong>200 ตัวอักษร</strong>) หรือเลือกตัวอย่าง แล้วกด <strong>สร้างเสียง</strong> — ตัว ONNX <strong>3.69 MB</strong> ทำงานในแท็บนี้ผ่าน WebAssembly ไม่มีเซิร์ฟเวอร์ ไม่ต้อง GPU ไม่อัปโหลดอะไรขึ้นไป</p>
         </div>
         <p class="live-claim reveal"><strong>⚡ เสี้ยววินาที</strong> ทุกเสียงสร้างเสร็จในเวลาไม่ถึงหนึ่งวินาที · <strong>100% ส่วนตัว</strong> ไม่ใช้คลาวด์ · <strong>ฟรี</strong> ไม่มีค่าใช้จ่าย</p>
 
@@ -150,7 +150,7 @@
               <button type="button" class="chip" data-live-prompt="device" aria-pressed="false">อุปกรณ์ IoT</button>
             </div>
             <button type="button" class="btn btn-orange live-generate" id="live-generate">สร้างเสียงจากข้อความของฉัน <span aria-hidden="true">▶</span></button>
-            <p class="live-status" id="live-status" role="status" aria-live="polite">ยังไม่ได้โหลดโมเดล — กด “สร้างเสียง” ได้เลย ครั้งแรกใช้ประมาณ 7.38 MB</p>
+            <p class="live-status" id="live-status" role="status" aria-live="polite">ยังไม่ได้โหลดโมเดล — กด “สร้างเสียง” ได้เลย ครั้งแรกใช้ประมาณ 3.69 MB</p>
             <p class="board-hint">ทำงานบนอุปกรณ์คุณ 100%: ONNX Runtime Web + WebAssembly เสียงถูกสร้างสดโดยโมเดล ไม่ใช่ไฟล์ที่อัดไว้ล่วงหน้า ข้อความตัวอย่างใช้สรรพนามหญิง/ชายตามเสียงที่เลือก ส่วนข้อความที่พิมพ์จะโหลดตัวอ่านไทย FastThaiG2P เพิ่มครั้งเดียว</p>
           </div>
 
@@ -328,9 +328,9 @@
             </thead>
             <tbody>
               <tr class="row-capy">
-                <th scope="row">Capy Nano TTS <span class="row-flag">v0.2.3 preview</span></th>
+                <th scope="row">Capy Nano TTS <span class="row-flag">v0.2.3</span></th>
                 <td><strong>806,015</strong><br>per model</td>
-                <td>base 3.69 MB + short 3.69 MB<br><strong>7.38 MB loaded</strong></td>
+                <td>3.6 MB PyTorch<br><strong>3.69 MB ONNX</strong></td>
                 <td><strong>205×</strong> CPU</td>
                 <td>1×</td>
               </tr>
@@ -344,7 +344,7 @@
             </tbody>
           </table>
         </div>
-        <p class="table-note reveal">ความเร็วเป็นค่าฐาน v0.2 (まだ v0.2.2 ยังไม่ได้วัดใหม่): streaming ONNX FP32 บน Apple M4 CPU 4 thread — contact held-out 14 ข้อความ (median 205× หญิง / 155× ชาย), Thai-10 (238× / 182×). โมเดล v0.2.3 preview · [Release v0.2.2](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.2): <strong>held-out 58 prompt CER 26.69%</strong>, ชุดธรรมชาติ 20 prompt mean CER 30.31%, isolated English 30 คำ weighted CER 22.85%, Thai-10 12.52%, contact 16.63% (ASR proxy; ยังไม่มี human MOS) — รายละเอียด: <a href="https://github.com/redeian/capy-nano-tts/blob/main/CODESWITCH.md">CODESWITCH.md</a></p>
+        <p class="table-note reveal">ความเร็วเป็นค่าฐาน v0.2 (まだ v0.2.2 ยังไม่ได้วัดใหม่): streaming ONNX FP32 บน Apple M4 CPU 4 thread — contact held-out 14 ข้อความ (median 205× หญิง / 155× ชาย), Thai-10 (238× / 182×). โมเดล v0.2.3 · [Release v0.2.2](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.2): <strong>held-out 58 prompt CER 26.69%</strong>, ชุดธรรมชาติ 20 prompt mean CER 30.31%, isolated English 30 คำ weighted CER 22.85%, Thai-10 12.52%, contact 16.63% (ASR proxy; ยังไม่มี human MOS) — รายละเอียด: <a href="https://github.com/redeian/capy-nano-tts/blob/main/CODESWITCH.md">CODESWITCH.md</a></p>
 
         <div class="verdict-grid">
           <div class="verdict verdict-good reveal">
@@ -404,7 +404,7 @@
             <span class="download-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
-        <p class="tiny-note reveal">สัญญาอนุญาต: <a href="https://github.com/redeian/capy-nano-tts/blob/main/LICENSE">Apache‑2.0</a> · 2 voices · clean v0.2.3 preview · [Release v0.2.2](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.2)</p>
+        <p class="tiny-note reveal">สัญญาอนุญาต: <a href="https://github.com/redeian/capy-nano-tts/blob/main/LICENSE">Apache‑2.0</a> · 2 voices · clean v0.2.3 · [Release v0.2.2](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.2)</p>
       </div>
     </section>
 

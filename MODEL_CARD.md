@@ -1,6 +1,6 @@
 # Capy Nano TTS — model card (v0.2)
 
-> **v0.2.3 preview (NVDA character echo):** adds complete character-name G2P and a 296-clip short-utterance fine-tune; short inputs (≤20 chars) use `capy_nano_tts_short_fp32.onnx`, longer inputs use the v0.2.2 base. See [V023_NVDA_PREVIEW.md](V023_NVDA_PREVIEW.md).
+> **v0.2.3 (NVDA character echo):** adds complete character-name G2P and a duration-head-only short-utterance fine-tune (3,137 params, 300 steps, lr 1e-4, 296 clips); one 3.69 MB ONNX serves all inputs. See [V023_NVDA.md](V023_NVDA.md).
 
 **Model:** Capy Nano TTS v0.2 (Thai) · **Author:** Chatchai Wangwiwattana / Mark Digital Academy · **Release date:** 2026-12-23
 
