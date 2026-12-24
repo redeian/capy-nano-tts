@@ -149,6 +149,29 @@ export class G2P {
     return tokens.some((t) => !this.dict[t] && /[\u0E00-\u0E7F]/.test(t));
   }
 
+  // The whole input is one short Thai word that is not in the IPA dictionary.
+  // This catches names such as โจ and เต้ whose pieces happen to be dictionary
+  // tokens, but whose concatenation is not a word.  Only standalone input is
+  // eligible; sentence chunks must not use this path.
+  isStandaloneName(text) {
+    const n = normalize(text).trim();
+    if (!n || n.length < 2 || n.length > 20) return false;
+    if (!/^[\u0E00-\u0E7F]+$/.test(n)) return false;
+    return !this.dict[n];
+  }
+
+  convertStandaloneName(text) {
+    if (this.oovFallback && this.isStandaloneName(text)) {
+      try {
+        const ipa = this.oovFallback.convert(normalize(text).trim());
+        if (ipa) return ipaToKokoro(ipa);
+      } catch (err) {
+        // Fall through to the normal dictionary path.
+      }
+    }
+    return this.convert(text);
+  }
+
   /**
    * Convert Thai text into Kokoro phoneme representation.
    */

@@ -422,7 +422,7 @@ function ensureG2P() {
   if (!cleanG2PPromise) {
     cleanG2PPromise = (async () => {
       setStatus("กำลังโหลดตัวอ่านข้อความไทย (FastThaiG2P, ครั้งเดียว)…");
-      const g2pUrl = new URL("vendor/makham-g2p/g2p.js?v=20261224-g2p6", document.baseURI).href;
+      const g2pUrl = new URL("vendor/makham-g2p/g2p.js?v=20261224-g2p7", document.baseURI).href;
       const dictUrl = new URL("vendor/makham-g2p/dict.json", document.baseURI).href;
       const [mod, dict] = await Promise.all([
         import(g2pUrl),
@@ -442,7 +442,8 @@ function ensureG2P() {
 // pseudo-syllable OOV parser only when the dictionary tokenizer sees a
 // name-like OOV token (lazy, after the normal dictionary path is ready).
 function ensureOovFallback(text) {
-  if (!cleanG2P || cleanG2P.oovFallback || !cleanG2P.needsOovFallback(text)) {
+  if (!cleanG2P || cleanG2P.oovFallback ||
+      !(cleanG2P.needsOovFallback(text) || cleanG2P.isStandaloneName(text))) {
     return Promise.resolve();
   }
   if (!oovFallbackPromise) {
@@ -548,6 +549,13 @@ async function idsForTypedText(text) {
   const speechText = normalizeForSpeech(text);
   if (/[A-Za-z]/.test(speechText)) await ensureEnglishG2P();
   await ensureOovFallback(speechText);
+  if (cleanG2P.isStandaloneName(speechText)) {
+    const ph = cleanG2P.convertStandaloneName(speechText);
+    const ids = [0];
+    for (const ch of ph) if (Object.prototype.hasOwnProperty.call(vocab, ch)) ids.push(vocab[ch]);
+    ids.push(0);
+    if (ids.length > 2) return ids;
+  }
 
   let phonemes = "";
   let last = 0;
