@@ -52,7 +52,7 @@
     "bytes": 3689793,
     "mb": 3.69,
     "sha256": "85312ce3b50277953783e257f113b03323b63e90032b43e59343734c5d57c842",
-    "note": "FP32 streaming ONNX from v0.2.2 code-switch preview; 9 state tensors; browser demo uses this file."
+    "note": "FP32 streaming ONNX from v0.2.3 single duration-head adapter; 9 state tensors; browser demo uses this file."
   },
   "browser_demo": "https://redeian.github.io/capy-nano-tts/#voices",
   "source_training_note": "v0.2 baseline: no Wayu, TSync2, OmniVoice or old Capy v0.1 checkpoint. v0.2.1/v0.2.2 add 1,694 own-authored code-switch clips using MakHamTTS + misaki-js; no additional third-party speech/text corpus.",
