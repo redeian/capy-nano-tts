@@ -1,8 +1,8 @@
 {
   "name": "Capy Nano TTS",
-  "version": "0.2.4",
+  "version": "0.2.3",
   "release_date": "2026-12-24",
-  "release_status": "v0.2.4 release (proper-name/nickname G2P); clean-license; GitHub release v0.2.4; no human MOS",
+  "release_status": "v0.2.3 (NVDA character echo + proper-name G2P front-end update); clean-license; GitHub release v0.2.3; no human MOS",
   "author": "Chatchai Wangwiwattana / Mark Digital Academy",
   "base_model": "Chotu-TTS v0.3 (KingNish) — Apache-2.0",
   "teacher": "MakHamTTS Kokoro-82M Thai (PyThaiNLP) — Apache-2.0",
@@ -79,10 +79,10 @@
     "short_asr_voice0": "mean CER 1.942 -> 1.305, weighted 1.754 -> 1.067 (ASR proxy; unreliable for isolated letters)",
     "note": "v0.2.3 release; see V023_NVDA.md"
   },
-  "v024_name_g2p": {
+  "v023_name_g2p_update": {
     "description": "lazy TLTK pseudo-syllable OOV fallback added for Thai proper names/nicknames; no model weight change from v0.2.3",
     "oov_data_mb": 2.7,
     "trigger": "standalone Thai name or Thai OOV split; normal sentences unchanged",
-    "details": "V024_NAME_G2P.md"
+    "details": "V023_NAME_G2P.md"
   }
 }

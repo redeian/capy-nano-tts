@@ -1,6 +1,6 @@
-# Capy Nano TTS v0.2.4 — proper-name/nickname G2P
+# Capy Nano TTS v0.2.3 — proper-name/nickname G2P
 
-**v0.2.4 = v0.2.3 model weights + front-end name G2P fix.** No model retraining.
+**v0.2.3 = v0.2.3 model weights + front-end name G2P fix.** No model retraining.
 
 ## Problem
 
