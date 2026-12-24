@@ -139,11 +139,14 @@ export class G2P {
   // isolated characters.  This predicate detects that case so the whole
   // text can be re-parsed with the TLTK pseudo-syllable OOV path.
   needsOovFallback(text) {
-    const tokens = this.tokenizer.tokenize(normalize(text))
+    // English spans are handled by misaki-js, not this Thai dictionary.  Ignore
+    // Latin runs here so English letter-name tokens do not trigger a Thai
+    // whole-sentence fallback.
+    const thaiOnly = normalize(String(text).replace(/[A-Za-z0-9]+/g, " "));
+    const tokens = this.tokenizer.tokenize(thaiOnly)
       .map((t) => t.trim()).filter(Boolean);
     if (!tokens.some((t) => t.length > 1 && /[\u0E00-\u0E7F]/.test(t))) return false;
-    return tokens.some((t) => !this.dict[t] &&
-      (/[\u0E00-\u0E7F]/.test(t) || t.length === 1));
+    return tokens.some((t) => !this.dict[t] && /[\u0E00-\u0E7F]/.test(t));
   }
 
   /**
