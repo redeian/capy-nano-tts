@@ -1,4 +1,6 @@
-# Capy Nano TTS v0.2.1 — Thai–English code-switch preview
+# Capy Nano TTS v0.2.2 — Thai–English code-switch preview
+
+> **v0.2.2 = v0.2.1 code-switch weights + G2P fixes**: Thai `ๆ` word segmentation (repeat only the last word) and guarded standalone Thai-transliteration lexicon (`iPhone` / `workout` / `Canva` / `Like`). The code-switch weights and held-out metrics below are unchanged from v0.2.1.
 
 Date: 2026-12-23. Clean-license experiment; not yet a public versioned release.
 
@@ -60,7 +62,7 @@ ASR: Whisper large-v3-turbo MLX. For mixed sets: language=th, keep Latin. "Basel
 | System | overall CER weighted | Thai-only CER | English WER (proxy) |
 |---|---:|---:|---:|
 | v0.2 baseline | 30.97% | 34.83% | 85.07% |
-| **v0.2.1 code-switch** | **26.69%** | **30.52%** | **74.03%** |
+| **v0.2.2 code-switch** | **26.69%** | **30.52%** | **74.03%** |
 
 ### Natural held-out set (first 20 of v2_22; no code prompts)
 

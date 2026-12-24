@@ -3,7 +3,7 @@
 **Model:** Capy Nano TTS v0.2 (Thai) · **Author:** Chatchai Wangwiwattana / Mark Digital Academy · **Release date:** 2026-12-23
 
 > **Code-switch preview update (2026-12-23):** the browser/ONNX files currently in
-> `docs/model/` are the **v0.2.1 code-switch preview**, not the v0.2-only weights.
+> `docs/model/` are the **v0.2.2 code-switch preview**, not the v0.2-only weights.
 > It adds clean Thai–English code-switch data, a misaki-js English front end, and
 > password/code-only letter spelling. 806,015 params, 2 voices, 24 kHz and the same
 > streaming graph are unchanged. Held-out 58-prompt CER 30.97% → **26.69%**;
@@ -56,7 +56,7 @@ The model was not trained on the removed old voices `f_young_clear`, `f_mid_clea
 - **Postcode fix:** 34 address/postcode prompts were regenerated with digit-spaced postcodes
 (`1 0 3 3 0`) so FastThaiG2P reads digit-by-digit instead of as an integer.
 - **Email (v0.2 baseline only):** deliberately read letter-by-letter (common domains like
-`com` → `คอม` are handled by the normalizer). The v0.2.1 code-switch preview routes
+`com` → `คอม` are handled by the normalizer). The v0.2.2 code-switch preview routes
 ordinary English spans to English G2P; password/code spelling remains character-by-character.
 - Exact per-token Kokoro durations were returned by the MakHamTTS ONNX graph and used as
 Chotu training durations (no Whisper alignment for training).

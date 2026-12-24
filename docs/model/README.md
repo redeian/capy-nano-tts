@@ -1,8 +1,8 @@
-# Browser model files (Capy Nano TTS v0.2.1 code-switch preview, clean license)
+# Browser model files (Capy Nano TTS v0.2.2 code-switch preview, clean license)
 
 - `capy_nano_tts_stream_fp32.onnx` — **3.69 MB** FP32 streaming ONNX, 24 kHz. This is the
   graph the browser demo loads with ONNX Runtime Web (WASM). It has 9 state tensors and was
-  exported from the clean v0.2.1 code-switch preview checkpoint
+  exported from the clean v0.2.2 code-switch preview checkpoint
   (`thai_clean_v4_cs/s3_voc2`) with Chotu-TTS's streaming exporter.
 - `voices/clean_female.bin` — voice 0, 224 × float32 (896 B).
 - `voices/clean_male.bin` — voice 1, 224 × float32 (896 B).

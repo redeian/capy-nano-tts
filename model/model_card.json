@@ -1,8 +1,8 @@
 {
   "name": "Capy Nano TTS",
-  "version": "0.2.1-codeswitch-preview",
+  "version": "0.2.2-code-switch-preview",
   "release_date": "2026-12-23",
-  "release_status": "local code-switch preview (not released); clean-license; no human MOS yet",
+  "release_status": "v0.2.2 code-switch preview; clean-license; not a GitHub release; no human MOS",
   "author": "Chatchai Wangwiwattana / Mark Digital Academy",
   "base_model": "Chotu-TTS v0.3 (KingNish) — Apache-2.0",
   "teacher": "MakHamTTS Kokoro-82M Thai (PyThaiNLP) — Apache-2.0",
@@ -52,12 +52,12 @@
     "bytes": 3689793,
     "mb": 3.69,
     "sha256": "85312ce3b50277953783e257f113b03323b63e90032b43e59343734c5d57c842",
-    "note": "FP32 streaming ONNX from v0.2.1 code-switch preview; 9 state tensors; browser demo uses this file."
+    "note": "FP32 streaming ONNX from v0.2.2 code-switch preview; 9 state tensors; browser demo uses this file."
   },
   "browser_demo": "https://redeian.github.io/capy-nano-tts/#voices",
-  "source_training_note": "v0.2 baseline: no Wayu, TSync2, OmniVoice or old Capy v0.1 checkpoint. v0.2.1 adds 1,694 own-authored code-switch clips using MakHamTTS + misaki-js; no additional third-party speech/text corpus.",
+  "source_training_note": "v0.2 baseline: no Wayu, TSync2, OmniVoice or old Capy v0.1 checkpoint. v0.2.1/v0.2.2 add 1,694 own-authored code-switch clips using MakHamTTS + misaki-js; no additional third-party speech/text corpus.",
   "code_switch_preview": {
-    "description": "v0.2.1 Thai-English code-switch preview; clean teacher data",
+    "description": "v0.2.2 Thai-English code-switch preview (same weights as v0.2.1 + G2P fixes); clean teacher data",
     "heldout_58_overall_cer_weighted": 0.26694,
     "heldout_58_thai_only_cer_weighted": 0.3052,
     "heldout_58_english_wer_micro_whisper_th_proxy": 0.74026,
@@ -68,5 +68,6 @@
     "baseline_v02_heldout_58_overall_cer_weighted": 0.30972,
     "baseline_v02_isolated_english_30_weighted_cer_whisper_en": 1.88724,
     "note": "ASR proxies only; no human MOS. Whisper language=th for mixed sets and language=en for isolated English words."
-  }
+  },
+  "v022_note": "v0.2.2 = v0.2.1 code-switch weights + validated G2P fixes: maiyamok segmentation and guarded standalone Thai-transliteration lexicon (iPhone/workout/Canva/Like). Model weights and held-out metrics are unchanged from v0.2.1."
 }

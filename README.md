@@ -6,7 +6,9 @@
 
 **โครงการจาก [Mark Digital Academy](https://markdigitalacademy.com)**
 
-**v0.2 clean baseline · v0.2.1 code-switch preview (ยังไม่ versioned release) · clean license Apache‑2.0 · เสียงไทย 2 voices (หญิงใส / ชายหนุ่มใส)**
+**v0.2 clean baseline · v0.2.2 code-switch preview (ยังไม่ versioned release) · clean license Apache‑2.0 · เสียงไทย 2 voices (หญิงใส / ชายหนุ่มใส)**
+
+> **v0.2.2 = v0.2.1 code-switch weights + G2P fixes**: Thai `ๆ` word segmentation (repeat only the last word), guarded standalone Thai-transliteration lexicon (`iPhone` / `workout` / `Canva` / `Like`), and English code-switch G2P. Model weights and the held-out ASR metrics are unchanged from v0.2.1.
 
 > **อัปเดต 2026-12-23 — Thai–English code-switch preview:** โมเดลในหน้านี้เพิ่มการอ่านคำอังกฤษปนไทยด้วย
 > **misaki-js 0.2.0** (Apache-2.0) แทนการสะกดตัวอักษรทุกคำ; password/code เท่านั้นที่ยังอ่านเป็นตัวอักษร.
