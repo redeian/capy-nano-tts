@@ -132,6 +132,79 @@ class TestApproach2Pipeline(unittest.TestCase):
         self.assertEqual(data["unexpected_mismatches"], 0)
         self.assertTrue(data["tltk_oov_name_ok"])
 
+    def test_g2p_misaki_from_dir_loader_and_error_reporting(self) -> None:
+        import os
+
+        with tempfile.TemporaryDirectory(prefix="capy_v2_misaki_") as tmp:
+            tmp_p = Path(tmp)
+            mock_mod = tmp_p / "mock_misaki.mjs"
+            mock_mod.write_text(
+                """
+export function fromDir(dir) {
+  return async (accent) => {
+    if (accent !== "us") throw new Error("unexpected accent: " + accent);
+    return (text) => {
+      if (text.trim().toLowerCase() === "ai marketing") return "ˌAˈI mˈɑɹkɪtɪŋ";
+      return "tˈɛst";
+    };
+  };
+}
+export function fromUrl(url) {
+  throw new Error("BUG: fromUrl must not be called when fromDir is available; got " + url);
+}
+""".strip() + "\n",
+                encoding="utf-8",
+            )
+            env_ok = os.environ.copy()
+            env_ok["CAPY_MISAKI_MODULE"] = str(mock_mod)
+            res = subprocess.run(
+                [
+                    "node", str(V2_DIR / "g2p_bridge.mjs"),
+                    "--text", "สวัสดีค่ะ AI marketing",
+                    "--en-g2p", "misaki",
+                ],
+                cwd=str(REPO_ROOT),
+                env=env_ok,
+                text=True,
+                capture_output=True,
+            )
+            self.assertEqual(res.returncode, 0, f"STDOUT:\n{res.stdout}\nSTDERR:\n{res.stderr}")
+            doc = json.loads(res.stdout)
+            self.assertEqual(doc["ids"][0], 0)
+            self.assertEqual(doc["ids"][-1], 0)
+            self.assertGreater(len(doc["ids"]), 5)
+            en_segs = [s for s in doc["segments"] if s.get("kind") == "en"]
+            self.assertEqual(len(en_segs), 1)
+            self.assertEqual(en_segs[0]["source"], "misaki")
+            self.assertEqual(en_segs[0]["phonemes"], "ˌAˈI mˈɑɹkɪtɪŋ")
+
+            broken_mod = tmp_p / "broken_misaki.mjs"
+            broken_mod.write_text(
+                """
+export function fromDir() {
+  return async () => {
+    throw new Error("simulated disk read error");
+  };
+}
+""".strip() + "\n",
+                encoding="utf-8",
+            )
+            env_err = os.environ.copy()
+            env_err["CAPY_MISAKI_MODULE"] = str(broken_mod)
+            res_err = subprocess.run(
+                [
+                    "node", str(V2_DIR / "g2p_bridge.mjs"),
+                    "--text", "สวัสดีค่ะ AI marketing",
+                    "--en-g2p", "misaki",
+                ],
+                cwd=str(REPO_ROOT),
+                env=env_err,
+                text=True,
+                capture_output=True,
+            )
+            self.assertNotEqual(res_err.returncode, 0)
+            self.assertIn("simulated disk read error", res_err.stderr)
+
     def test_end_to_end_dry_run_pipeline(self) -> None:
         with tempfile.TemporaryDirectory(prefix="capy_v2_smoke_") as tmp:
             tmp_p = Path(tmp)

@@ -145,32 +145,98 @@ async function createEnglishResolver({ enG2pMode, enCachePath, quiet }) {
 
   let misakiFn = null;
   let misakiTried = false;
+  let misakiLoadError = null;
   const warned = new Set();
+
+  function formatError(err) {
+    if (!err) return "unknown error";
+    const msg = err.message || String(err);
+    const causeMsg = err.cause?.message;
+    return causeMsg ? `${msg} (${causeMsg})` : msg;
+  }
+
+  async function importMisakiModule() {
+    const override = process.env.CAPY_MISAKI_MODULE?.trim();
+    if (override) {
+      const isUrl = override.startsWith("file://") || override.startsWith("http://") || override.startsWith("https://");
+      const looksLikePath = override.startsWith("/") || override.startsWith("./") || override.startsWith("../") || /\.[mc]?js$/i.test(override);
+      const spec = isUrl ? override : (looksLikePath ? pathToFileURL(path.resolve(override)).href : override);
+      const mod = await import(spec);
+      return { mod, modUrl: isUrl ? spec : (looksLikePath ? spec : null) };
+    }
+
+    try {
+      const mod = await import("misaki-js");
+      let modUrl = null;
+      try {
+        modUrl = import.meta.resolve("misaki-js");
+      } catch {
+        modUrl = null;
+      }
+      return { mod, modUrl };
+    } catch (err) {
+      if (err?.code !== "ERR_MODULE_NOT_FOUND") throw err;
+      const candidates = [
+        path.join(REPO_ROOT, "node_modules", "misaki-js", "src", "node.js"),
+        path.join(process.cwd(), "node_modules", "misaki-js", "src", "node.js"),
+      ];
+      for (const cand of candidates) {
+        if (fs.existsSync(cand)) {
+          const url = pathToFileURL(cand).href;
+          const mod = await import(url);
+          return { mod, modUrl: url };
+        }
+      }
+      throw err;
+    }
+  }
 
   async function loadMisakiIfRequested() {
     if (misakiTried) return misakiFn;
     misakiTried = true;
     if (enG2pMode !== "misaki") return null;
     try {
-      const mod = await import("misaki-js");
-      if (typeof mod.fromUrl === "function") {
-        // Prefer bundled local data directory if present inside node_modules/misaki-js/data
-        const pkgUrl = import.meta.resolve("misaki-js");
-        const pkgDir = path.dirname(fileURLToPath(pkgUrl));
-        const candidateDataDir = path.resolve(pkgDir, "..", "data");
-        if (fs.existsSync(candidateDataDir)) {
-          const loadAccent = mod.fromUrl(pathToFileURL(candidateDataDir + path.sep).href);
+      const { mod, modUrl } = await importMisakiModule();
+      if (typeof mod.fromDir === "function") {
+        // Node.js entry point (misaki-js/src/node.js): reads dictionary files from disk via node:fs/promises.
+        const loadAccent = mod.fromDir();
+        misakiFn = await loadAccent("us");
+      } else if (typeof mod.createEnglishG2P === "function") {
+        let dataDir = null;
+        if (modUrl && modUrl.startsWith("file://")) {
+          const pkgDir = path.dirname(fileURLToPath(modUrl));
+          const candidateDataDir = path.resolve(pkgDir, "..", "data");
+          if (fs.existsSync(candidateDataDir)) dataDir = candidateDataDir;
+        }
+        if (dataDir) {
+          const loadAccent = mod.createEnglishG2P({
+            json: async (name) => JSON.parse(await fs.promises.readFile(path.join(dataDir, name), "utf8")),
+            binary: async (name) => {
+              const b = await fs.promises.readFile(path.join(dataDir, name));
+              return b.buffer.slice(b.byteOffset, b.byteOffset + b.length);
+            },
+          });
           misakiFn = await loadAccent("us");
-        } else {
+        } else if (typeof mod.fromUrl === "function") {
           const loadAccent = mod.fromUrl("https://cdn.jsdelivr.net/npm/misaki-js@0.2.0/data/");
           misakiFn = await loadAccent("us");
+        } else {
+          throw new Error("misaki-js data directory not found and fromUrl not exported");
         }
+      } else if (typeof mod.fromUrl === "function") {
+        // Never pass a file:// URL to fetch(); use HTTPS CDN fallback only when no disk loader exists.
+        const loadAccent = mod.fromUrl("https://cdn.jsdelivr.net/npm/misaki-js@0.2.0/data/");
+        misakiFn = await loadAccent("us");
       } else if (typeof mod.default === "function") {
         misakiFn = mod.default;
+      } else {
+        throw new Error("misaki-js module did not export fromDir, createEnglishG2P, fromUrl, or default");
       }
+      misakiLoadError = null;
     } catch (err) {
+      misakiLoadError = err;
       if (!quiet) {
-        console.error(`[warn] misaki-js unavailable (${err.message}); install misaki-js or pass --en-cache.`);
+        console.error(`[warn] misaki-js unavailable (${formatError(err)}); install misaki-js or pass --en-cache.`);
       }
       misakiFn = null;
     }
@@ -188,7 +254,8 @@ async function createEnglishResolver({ enG2pMode, enCachePath, quiet }) {
       if (ph) return { phonemes: ph, source: "misaki" };
     }
     if (enG2pMode === "misaki" && !fn) {
-      throw new Error(`English span "${span}" encountered, --en-g2p misaki requested, and misaki-js/cache unavailable.`);
+      const reason = misakiLoadError ? ` (cause: ${formatError(misakiLoadError)})` : "";
+      throw new Error(`English span "${span}" encountered, --en-g2p misaki requested, and misaki-js/cache unavailable${reason}.`);
     }
     if (!quiet && !warned.has(key)) {
       warned.add(key);
