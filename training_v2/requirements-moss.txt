@@ -1,0 +1,20 @@
+# Isolated virtual environment for OpenMOSS-Team/MOSS-TTS-v1.5 and
+# OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5 (Apache-2.0, 31 langs incl. Thai)
+# Recommended: Python 3.12, NVIDIA GPU (CUDA >=12.1).
+#   - MOSS-TTS-v1.5 (8B, 24 kHz mono): ~18-24 GB VRAM (bf16)
+#   - MOSS-TTS-Local-Transformer-v1.5 (4B, 48 kHz stereo): ~12-16 GB VRAM (bf16)
+#   - MOSS-VoiceGenerator (1.7B): ~6-8 GB VRAM (bf16)
+#
+# Setup example:
+#   sudo apt-get install -y ffmpeg   # required by torchcodec for audio I/O
+#   uv venv .venv-moss --python 3.12
+#   source .venv-moss/bin/activate
+#   uv pip install -r training_v2/requirements-moss.txt
+
+transformers>=5.0.0
+torch>=2.6.0
+torchaudio>=2.6.0
+accelerate>=1.0.0
+soundfile>=0.12
+scipy>=1.11
+numpy>=1.24,<3.0

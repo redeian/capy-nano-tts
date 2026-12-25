@@ -1,0 +1,28 @@
+# Core data, DSP, quality filtering, and verification dependencies
+# for Capy Nano TTS Approach 2 pipeline (training_v2/).
+#
+# Note: The dry_run smoke tests and stdlib-capable paths also work
+# with Python 3.10+ standard library only. Install these packages for
+# production audio processing and Chotu-TTS 80 Hz feature extraction.
+
+numpy>=1.24,<3.0
+scipy>=1.11
+soundfile>=0.12
+tqdm>=4.66
+pytest>=8.0
+
+# Optional ASR verification & speaker similarity (install as needed):
+# faster-whisper>=1.1.0        # MIT — for --asr-backend whisper
+# transformers>=4.49.0         # Apache-2.0 — for --asr-backend ctc_dual / qwen3_asr
+# torch>=2.5.0                 # BSD-3-Clause
+# torchaudio>=2.5.0            # BSD-2-Clause
+# speechbrain>=1.0.0           # Apache-2.0 — for optional --speaker-sim
+#
+# Optional Montreal Forced Aligner (recommended via conda-forge, MIT):
+#   conda create -n mfa -c conda-forge montreal-forced-aligner
+#
+# Clean-license reminder:
+#   DO NOT install/use OmniVoice (CC-BY-NC), F5-TTS/JaiTTS-F5TTS (CC-BY-NC),
+#   torchaudio MMS_FA (CC-BY-NC), Seed-VC (GPL-3.0), or
+#   SiangTTS-VoxCPM2-Thai-LoRA (CC-BY-SA-4.0) for training audio/alignment
+#   when maintaining strict Apache-2.0 release provenance.

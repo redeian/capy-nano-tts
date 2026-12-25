@@ -1,0 +1,13 @@
+# Isolated virtual environment for openbmb/VoxCPM2 (Apache-2.0, 2B, 48 kHz)
+# Recommended: Python >=3.10,<3.13, NVIDIA GPU >=8 GB VRAM (CUDA >=12.0)
+# or Apple Silicon (MPS via --device mps).
+#
+# Setup example:
+#   uv venv .venv-voxcpm --python 3.11
+#   source .venv-voxcpm/bin/activate
+#   uv pip install -r training_v2/requirements-voxcpm.txt
+
+voxcpm>=2.0.0
+soundfile>=0.12
+scipy>=1.11
+numpy>=1.24,<3.0
