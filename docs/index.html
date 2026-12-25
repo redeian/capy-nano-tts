@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261225-1">
+  <link rel="stylesheet" href="styles.css?v=20261223-6">
   <script src="app.js?v=20261224-v024-name4" defer></script>
 </head>
 <body>
@@ -40,7 +40,6 @@
         <a href="#voices">ลองใช้</a>
         <a href="#uses">ใช้ทำอะไรได้บ้าง</a>
         <a href="#benchmarks">ขนาดและความเร็ว</a>
-        <a href="#compare">ฟังเทียบเสียง</a>
         <a href="#get">ดาวน์โหลด</a>
       </nav>
       <a class="gh-link" href="https://github.com/redeian/capy-nano-tts" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
@@ -376,73 +375,11 @@
       </div>
     </section>
 
-
-    <!-- AUDIO COMPARISON: big models vs Capy -->
-    <section class="section section-tinted" id="compare">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="kicker">05 / ฟังเทียบโมเดลใหญ่</p>
-          <h2>เสียงเทียบได้ <span class="underline">ในโมเดลจิ๋ว 3.69 MB</span></h2>
-          <p class="section-lead">ฟังเสียงจริงข้อความเดียวกันจาก OmniVoice 0.6B, VoxCPM2 2B และ Capy Nano TTS v0.2.3 — แล้วเทียบว่าขนาดและความเร็วต่างกันกี่เท่า</p>
-        </div>
-
-        <div class="compare-stats reveal" aria-label="สรุปขนาดและความเร็ว">
-          <div><strong>806,015</strong><span>พารามิเตอร์ Capy</span></div>
-          <div><strong>≈886×</strong><span>เล็กกว่า OmniVoice (ไฟล์โมเดล)</span></div>
-          <div><strong>≈1,241×</strong><span>เล็กกว่า VoxCPM2 2B (ไฟล์โมเดล)</span></div>
-          <div><strong>205×</strong><span>เรียลไทม์บน M4 CPU</span></div>
-        </div>
-
-        <div class="compare-list">
-          <article class="compare-row reveal">
-            <div class="compare-q"><span class="compare-id">01 · ภาษาอังกฤษในงานธุรกิจ</span><p>กรุณาส่งไฟล์ PDF และ Excel ไปที่ฝ่าย Customer Service ภายในวันพฤหัสบดี</p></div>
-            <div class="compare-players">
-              <label class="compare-player"><span><b>Capy Nano TTS</b><em>v0.2.3 · 0.8M · 3.69 MB</em></span><audio controls preload="none" src="assets/compare/hard_02_capy.mp3" aria-label="Capy Nano TTS: PDF Excel Customer Service"></audio></label>
-              <label class="compare-player"><span><b>OmniVoice 0.6B</b><em>zero-shot clone · 3.27 GB</em></span><audio controls preload="none" src="assets/compare/hard_02_omnivoice.mp3" aria-label="OmniVoice: PDF Excel Customer Service"></audio></label>
-              <label class="compare-player"><span><b>VoxCPM2 2B</b><em>zero-shot clone · 4.58 GB</em></span><audio controls preload="none" src="assets/compare/hard_02_voxcpm2.mp3" aria-label="VoxCPM2: PDF Excel Customer Service"></audio></label>
-            </div>
-          </article>
-
-          <article class="compare-row reveal">
-            <div class="compare-q"><span class="compare-id">02 · ศัพท์เทคนิคและคำยืม</span><p>นักวิจัยด้านอัคนีและปรัชญาตะวันออกกำลังพัฒนาโมเดล Deep Learning ด้วย Python และ TensorFlow</p></div>
-            <div class="compare-players">
-              <label class="compare-player"><span><b>Capy Nano TTS</b><em>v0.2.3 · 0.8M · 3.69 MB</em></span><audio controls preload="none" src="assets/compare/hard_05_capy.mp3" aria-label="Capy Nano TTS: Deep Learning Python TensorFlow"></audio></label>
-              <label class="compare-player"><span><b>OmniVoice 0.6B</b><em>zero-shot clone · 3.27 GB</em></span><audio controls preload="none" src="assets/compare/hard_05_omnivoice.mp3" aria-label="OmniVoice: Deep Learning Python TensorFlow"></audio></label>
-              <label class="compare-player"><span><b>VoxCPM2 2B</b><em>zero-shot clone · 4.58 GB</em></span><audio controls preload="none" src="assets/compare/hard_05_voxcpm2.mp3" aria-label="VoxCPM2: Deep Learning Python TensorFlow"></audio></label>
-            </div>
-          </article>
-
-          <article class="compare-row reveal">
-            <div class="compare-q"><span class="compare-id">03 · ชื่อเฉพาะและงาน Demo Day</span><p>คุณณภัทร ปุณณภา และคุณกัญจน์ วัฒนกุล จะร่วมกันนำเสนอ Startup ในงาน Demo Day</p></div>
-            <div class="compare-players">
-              <label class="compare-player"><span><b>Capy Nano TTS</b><em>v0.2.3 · 0.8M · 3.69 MB</em></span><audio controls preload="none" src="assets/compare/hard_10_capy.mp3" aria-label="Capy Nano TTS: demo day"></audio></label>
-              <label class="compare-player"><span><b>OmniVoice 0.6B</b><em>zero-shot clone · 3.27 GB</em></span><audio controls preload="none" src="assets/compare/hard_10_omnivoice.mp3" aria-label="OmniVoice: demo day"></audio></label>
-              <label class="compare-player"><span><b>VoxCPM2 2B</b><em>zero-shot clone · 4.58 GB</em></span><audio controls preload="none" src="assets/compare/hard_10_voxcpm2.mp3" aria-label="VoxCPM2: demo day"></audio></label>
-            </div>
-          </article>
-        </div>
-
-        <div class="table-wrap reveal compare-table-wrap">
-          <table class="bench-table compare-table">
-            <caption>ขนาดและความเร็ว — ไม่ได้วัดบนฮาร์ดแวร์/ขั้นตอนเดียวกันทุกแถว; ดูหมายเหตุ</caption>
-            <thead><tr><th scope="col">โมเดล</th><th scope="col">พารามิเตอร์</th><th scope="col">ไฟล์โมเดล</th><th scope="col">ความเร็วที่วัดได้</th></tr></thead>
-            <tbody>
-              <tr class="row-capy"><th scope="row">Capy Nano TTS <span class="row-flag">v0.2.3</span></th><td><strong>806,015</strong></td><td><strong>3.69 MB</strong> ONNX FP32</td><td><strong>205×</strong> real-time · M4 CPU 4 threads</td></tr>
-              <tr><th scope="row">OmniVoice 0.6B <span class="row-flag soft">zero-shot model</span></th><td>600,000,000</td><td>3.27 GB</td><td>0.78× real-time · M4 MPS · Thai-10 median, 16 steps</td></tr>
-              <tr><th scope="row">VoxCPM2 2B <span class="row-flag soft">zero-shot model</span></th><td>2,000,000,000</td><td>4.58 GB</td><td>15–60 s ต่อคลิป 3–6 s · M4 CPU, 5 steps</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-note reveal">เสียงจริง 3 ข้อความเดียวกัน; OmniVoice/VoxCPM2 ใช้ zero-shot voice clone จาก reference voice ต่างจาก Capy voice 0 จึงเทียบได้ในระดับ “ความชัด/ธรรมชาติ” ไม่ใช่ same-speaker test. ASR proxy (Whisper large-v3-turbo MLX, 3 ตัวอย่าง): OmniVoice mean CER 19.2%, VoxCPM2 normalized 26.6%, Capy 45.5% — โมเดลใหญ่ยังแม่นกว่าคำยาก; Capy ไม่ได้อ้างว่าคุณภาพเท่ากัน. ความเร็ว Capy เป็นค่าฐาน v0.2 บน CPU; OmniVoice วัดบน MPS; VoxCPM2 วัดบน CPU — ตัวเลขจึงเป็น directional comparison. รายละเอียด experiment: <a href="https://github.com/redeian/capy-nano-tts">README / experiments</a>.</p>
-      </div>
-    </section>
-
-
     <!-- DOWNLOAD -->
     <section class="section section-cream" id="get">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">06 / ดาวน์โหลด</p>
+          <p class="kicker">05 / ดาวน์โหลด</p>
           <h2>เอาโมเดลจิ๋วนี้ไป <span class="underline">รันที่ไหนก็ได้</span></h2>
           <p class="section-lead">เลือกไฟล์ที่เหมาะกับงานของคุณ: PyTorch 3.6 MB (2 voices) หรือ ONNX FP32 3.69 MB (ตัวที่ใช้ในเดโมนี้) — เดโมในเบราว์เซอร์เลือกเสียงหญิงใส/ชายหนุ่มใสได้</p>
         </div>
@@ -460,14 +397,14 @@
             <span class="download-size">3.69 MB</span>
             <span class="download-arrow" aria-hidden="true">↓</span>
           </a>
-          <a class="download-card reveal" href="https://github.com/redeian/capy-nano-tts/releases/download/v0.2.3/capy-nano-tts-v0.2.3-inference.zip" target="_blank" rel="noopener">
-            <span class="download-kicker">INFERENCE BUNDLE · BROWSER DEMO + G2P</span>
-            <strong>capy-nano-tts-v0.2.3-inference.zip</strong>
-            <span class="download-size">8.5 MB · ONNX + front-end + website</span>
-            <span class="download-arrow" aria-hidden="true">↓</span>
+          <a class="download-card reveal" href="https://github.com/redeian/capy-nano-tts/releases/tag/v0.2" target="_blank" rel="noopener">
+            <span class="download-kicker">RELEASE · METADATA · VOCAB</span>
+            <strong>GitHub Release v0.2</strong>
+            <span class="download-size">model card · vocab · ดาวน์โหลด</span>
+            <span class="download-arrow" aria-hidden="true">↗</span>
           </a>
         </div>
-        <p class="tiny-note reveal">สัญญาอนุญาต: <a href="https://github.com/redeian/capy-nano-tts/blob/main/LICENSE">Apache‑2.0</a> · 2 voices · clean v0.2.3 · <a href="https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.3">Release v0.2.3</a></p>
+        <p class="tiny-note reveal">สัญญาอนุญาต: <a href="https://github.com/redeian/capy-nano-tts/blob/main/LICENSE">Apache‑2.0</a> · 2 voices · clean v0.2.3 · [Release v0.2.3](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.3)</p>
       </div>
     </section>
 
