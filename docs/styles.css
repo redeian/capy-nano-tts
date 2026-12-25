@@ -634,3 +634,45 @@ audio { width: 100%; height: 42px; accent-color: var(--orange); }
 .use-listen.is-playing { background: var(--orange); border-color: var(--orange); color: #102c25; font-weight: 600; }
 .use-listen-icon { font-family: var(--display); font-size: 12px; line-height: 1; }
 .use-listen.is-playing .use-listen-icon { color: #102c25; }
+
+/* ── Big-model audio comparison ─────────────────────────────────────── */
+.compare-stats {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px;
+  margin: 0 0 24px;
+}
+.compare-stats > div {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 16px 18px; border: 1.5px solid var(--ink); border-radius: 18px;
+  background: var(--card); box-shadow: 3px 3px 0 var(--ink);
+}
+.compare-stats strong { font-family: var(--display); font-size: clamp(24px, 3vw, 36px); line-height: 1.05; letter-spacing: -.02em; color: var(--orange-deep); }
+.compare-stats span { color: var(--ink-2); font-size: 12px; line-height: 1.35; }
+.compare-list { display: grid; gap: 18px; margin-bottom: 28px; }
+.compare-row {
+  padding: 20px 22px; border: 1.5px solid var(--line); border-radius: var(--radius);
+  background: rgba(255, 250, 240, .86);
+}
+.compare-q { margin: 0 0 14px; }
+.compare-q p { margin: 4px 0 0; font-size: 16px; font-weight: 600; line-height: 1.5; }
+.compare-id { color: var(--orange-deep); font-family: var(--mono); font-size: 10px; letter-spacing: .07em; font-weight: 600; text-transform: uppercase; }
+.compare-players { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.compare-player {
+  display: flex; flex-direction: column; gap: 8px; min-width: 0;
+  padding: 12px; border: 1px solid var(--line); border-radius: 16px; background: #fffdf7;
+}
+.compare-player > span { display: flex; flex-direction: column; gap: 2px; min-height: 45px; }
+.compare-player b { font-family: var(--display); font-size: 17px; line-height: 1.1; }
+.compare-player em { color: var(--ink-2); font-family: var(--mono); font-size: 10px; font-style: normal; line-height: 1.35; }
+.compare-player audio { display: block; width: 100%; height: 38px; accent-color: var(--orange); }
+.compare-table-wrap { margin-top: 0; }
+.compare-table td:last-child { font-family: var(--mono); font-size: 11px; line-height: 1.4; }
+@media (max-width: 900px) {
+  .compare-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .compare-players { grid-template-columns: 1fr; }
+  .compare-player > span { min-height: 0; }
+}
+@media (max-width: 560px) {
+  .compare-stats { gap: 9px; }
+  .compare-stats > div { padding: 12px; }
+  .compare-row { padding: 16px; }
+}
