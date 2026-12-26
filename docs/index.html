@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261226-2">
+  <link rel="stylesheet" href="styles.css?v=20261226-3">
   <script src="app.js?v=20261226-v024-int8" defer></script>
 </head>
 <body>
@@ -76,12 +76,8 @@
         <div class="blink-stage reveal" id="blink-stage">
           <div class="blink-eye-wrap">
             <div class="blink-eye" aria-hidden="true">
-              <span class="blink-iris"><span class="blink-pupil"></span><span class="blink-glint blink-glint-b"></span></span>
-              <span class="blink-lash blink-lash-a"></span>
-              <span class="blink-lash blink-lash-b"></span>
-              <span class="blink-lash blink-lash-c"></span>
+              <span class="blink-pupil"></span>
               <span class="blink-eyelid"></span>
-              <span class="blink-spark">✦</span>
             </div>
             <p class="blink-caption">กะพริบตา <b>~100–300 ms</b></p>
           </div>
@@ -99,14 +95,9 @@
               <div class="robot" aria-hidden="true">
                 <span class="robot-antenna"></span>
                 <div class="robot-body">
-                  <span class="robot-gloss"></span>
-                  <span class="robot-cheek robot-cheek-l"></span>
-                  <span class="robot-cheek robot-cheek-r"></span>
                   <div class="robot-face"><i></i><i></i><b></b></div>
                   <span class="robot-led"></span>
                 </div>
-                <span class="robot-wheel robot-wheel-l"></span>
-                <span class="robot-wheel robot-wheel-r"></span>
                 <span class="robot-brush"></span>
               </div>
               <span class="dust dust-a"></span><span class="dust dust-b"></span><span class="dust dust-c"></span>
@@ -152,9 +143,9 @@
 
         <div class="big-cards">
           <article class="big-card card-cream reveal">
-            <p class="big-num">3.6 <small>MB</small></p>
+            <p class="big-num">0.99 <small>MB</small></p>
             <h3>ทั้งโมเดล</h3>
-            <p>806,015 พารามิเตอร์ + vocabulary + ตารางเสียง ในไฟล์เดียว ขนาดใกล้เคียงกับภาพถ่ายหนึ่งรูปในมือถือ</p>
+            <p>806,015 พารามิเตอร์ ในไฟล์ ONNX INT8 0.99 MB (993,217 bytes) — vocabulary และ voice bins เป็นไฟล์เสริมขนาดเล็ก</p>
             <span class="card-tag">≈ 1 รูปถ่าย</span>
           </article>
           <article class="big-card card-orange reveal">

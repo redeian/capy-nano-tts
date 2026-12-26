@@ -13,7 +13,7 @@
 
 ![Capy Nano TTS v0.2 — 0.99 MB ONNX INT8 per-row · 2 voices](docs/assets/hero-banner.jpg?v=20261226-v024)
 
-**806,015 พารามิเตอร์ · 0.99 MB ONNX INT8 · 0.99 MB ONNX INT8 per-row · 2 voices · Apache‑2.0**
+**806,015 พารามิเตอร์ · 0.99 MB ONNX INT8 per-row · 2 voices · Apache‑2.0**
 สร้างมาเพื่ออุปกรณ์ที่ใช้ CPU — laptop, คอมพิวเตอร์เล็ก ๆ, บอร์ด Raspberry Pi-class ไม่ต้องใช้ GPU ไม่ต้องใช้คลาวด์
 
 ![Live demo](https://img.shields.io/badge/%E2%96%B6%20ลองใช้เลย-ในเบราว์เซอร์-ff6b35)
@@ -63,7 +63,7 @@
 
 | โมเดล                  | พารามิเตอร์ | ไฟล์โมเดล                              | RTF (มัธยฐาน) ↑        | เทียบกับ Capy |
 | ---------------------- | -----------: | --------------------------------------: | ----------------------: | -------------: |
-| **Capy Nano TTS v0.2** | **806,015** | **0.99 MB ONNX INT8 · 0.99 MB ONNX INT8 per-row** | **205×** CPU (contact) | 1×            |
+| **Capy Nano TTS v0.2** | **806,015** | **0.99 MB ONNX INT8 per-row** | **205×** CPU (contact) | 1×            |
 | OmniVoice 0.6B         | 600,000,000 | 3.27 GB                                | 0.78× MPS              | ช้ากว่า ≈263× |
 
 

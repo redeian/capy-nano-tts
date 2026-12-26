@@ -722,10 +722,10 @@ audio { width: 100%; height: 42px; accent-color: var(--orange); }
 .race-row b { text-align: right; color: var(--paper); font-weight: 600; }
 .race-track { display: block; height: 18px; border-radius: 999px; background: rgba(247,239,223,.13); overflow: hidden; }
 .race-track i { display: block; height: 100%; width: 0; border-radius: 999px; }
-.race-human { background: linear-gradient(90deg, rgba(247,239,223,.35), rgba(247,239,223,.72)); animation: capy-race-human 3.4s linear infinite; }
-.race-capy { background: linear-gradient(90deg, var(--sun), var(--orange)); box-shadow: 0 0 14px rgba(255,107,53,.65); animation: capy-race-capy 3.4s linear infinite; }
-@keyframes capy-race-human { 0% { width: 0; } 70% { width: 100%; } 88% { width: 100%; } 100% { width: 0; } }
-@keyframes capy-race-capy { 0% { width: 0; } 15% { width: 100%; } 88% { width: 100%; } 100% { width: 0; } }
+.race-human { background: linear-gradient(90deg, rgba(247,239,223,.35), rgba(247,239,223,.72)); animation: capy-race-human 1.4s linear infinite; }
+.race-capy { background: linear-gradient(90deg, var(--sun), var(--orange)); box-shadow: 0 0 14px rgba(255,107,53,.65); animation: capy-race-capy 1.4s linear infinite; }
+@keyframes capy-race-human { 0% { width: 0; } 14.3% { width: 100%; } 82% { width: 100%; } 100% { width: 0; } }
+@keyframes capy-race-capy { 0% { width: 0; } 3% { width: 100%; } 82% { width: 100%; } 100% { width: 0; } }
 
 .blink-big-wrap { text-align: center; }
 .blink-big { display: block; font-family: var(--display); font-weight: 800; font-size: 86px; line-height: .85; letter-spacing: -.05em; color: var(--sun); }
@@ -821,72 +821,3 @@ audio { width: 100%; height: 42px; accent-color: var(--orange); }
   .dust { display: none; }
 }
 
-/* ── Polished blink eye (v0.2.4 int8) ─────────────────────────────── */
-.blink-eye {
-  width: 146px; height: 90px; border: 3px solid var(--orange); border-radius: 52% 48% 50% 50% / 56% 58% 42% 44%;
-  background:
-    radial-gradient(ellipse at 36% 25%, rgba(255,255,255,.98), rgba(255,255,255,0) 42%),
-    radial-gradient(circle at 50% 52%, #fffdf5 0%, #f7efdf 68%, #e6d2af 100%);
-  box-shadow: 0 0 0 4px rgba(255,207,64,.12), 0 0 38px rgba(255,107,53,.32), inset 0 7px 16px rgba(23,63,53,.10);
-  transform: rotate(-2deg);
-}
-.blink-iris {
-  position: absolute; left: 50%; top: 51%; width: 62px; height: 62px; border-radius: 50%;
-  transform: translate(-50%, -50%);
-  background: radial-gradient(circle at 40% 34%, #fff6d7 0 10%, #ffcf40 11% 27%, #ff7a3e 28% 45%, #3c8066 46% 63%, #173f35 64% 100%);
-  box-shadow: 0 4px 12px rgba(23,63,53,.28), inset 0 0 0 2px rgba(255,255,255,.18);
-  z-index: 1;
-}
-.blink-pupil {
-  position: absolute; left: 50%; top: 50%; width: 26px; height: 26px; border-radius: 50%;
-  background: #0b2821; transform: translate(-50%, -50%);
-  box-shadow: 0 0 0 2px rgba(11,40,33,.18);
-  z-index: 2;
-}
-.blink-pupil::after { left: 4px; top: 3px; width: 11px; height: 11px; background: #fffaf0; box-shadow: 2px 10px 0 -4px #fffaf0; z-index: 3; }
-.blink-glint { display: none; }
-.blink-glint-b {
-  display: block; position: absolute; right: 9px; bottom: 12px; width: 10px; height: 10px; border-radius: 50%;
-  background: rgba(255,250,240,.92); z-index: 3; box-shadow: 0 0 7px rgba(255,250,240,.6);
-}
-.blink-lash {
-  position: absolute; top: 6px; width: 3px; height: 15px; border-radius: 999px;
-  background: #173f35; z-index: 4; transform-origin: 50% 100%; opacity: .85;
-}
-.blink-lash-a { right: 31px; transform: rotate(20deg); }
-.blink-lash-b { right: 22px; top: 10px; height: 13px; transform: rotate(41deg); }
-.blink-lash-c { right: 15px; top: 16px; height: 11px; transform: rotate(62deg); }
-.blink-spark { position: absolute; right: 16px; top: 8px; z-index: 5; color: var(--sun); font-size: 17px; line-height: 1; text-shadow: 0 0 12px rgba(255,207,64,.85); animation: blink-spark 2.8s ease-in-out infinite; }
-@keyframes blink-spark { 0%, 100% { opacity: .35; transform: scale(.8) rotate(0deg); } 50% { opacity: 1; transform: scale(1.15) rotate(18deg); } }
-.blink-eyelid { background: linear-gradient(180deg, #123a30, #173f35); border-bottom: 4px solid var(--orange); }
-
-/* ── Polished CapyBot robot vacuum ─────────────────────────────────── */
-.robot { width: 158px; height: 124px; left: 36px; bottom: 24px; }
-.robot-body {
-  width: 158px; height: 101px; top: 16px; border-width: 3px;
-  border-radius: 61px 61px 47px 47px;
-  background: linear-gradient(152deg, #91c9a5 0%, #4d8d75 35%, #2c6652 68%, #173f35 100%);
-  box-shadow: 0 11px 0 rgba(0,0,0,.16), 0 22px 32px rgba(0,0,0,.34), inset 0 2px 0 rgba(255,255,255,.34);
-  z-index: 2;
-}
-.robot-gloss {
-  position: absolute; left: 20px; top: 10px; width: 68px; height: 25px; border-radius: 50%;
-  background: linear-gradient(180deg, rgba(255,255,255,.45), rgba(255,255,255,0)); transform: rotate(-10deg); pointer-events: none;
-}
-.robot-face { top: 30px; gap: 20px; }
-.robot-face i {
-  width: 24px; height: 26px; border: 2px solid #f7efdf; background: #102e25;
-  box-shadow: 0 0 0 2px rgba(255,207,64,.75), inset 0 0 0 2px #f7efdf;
-}
-.robot-face i::after { left: 6px; top: 5px; width: 10px; height: 10px; background: #f7efdf; box-shadow: 2px 8px 0 -3px #ffcf40; }
-.robot-cheek { position: absolute; top: 66px; width: 18px; height: 8px; border-radius: 50%; background: rgba(255,107,53,.68); filter: blur(.3px); }
-.robot-cheek-l { left: 25px; }
-.robot-cheek-r { right: 25px; }
-.robot-led { right: 22px; top: 17px; width: 9px; height: 9px; box-shadow: 0 0 14px var(--sun), 0 0 26px rgba(255,207,64,.45); }
-.robot-antenna { top: -1px; height: 20px; width: 9px; background: #f4e7cf; box-shadow: inset 0 0 0 1px rgba(23,63,53,.12); }
-.robot-antenna::before { left: -6px; top: -8px; width: 21px; height: 21px; background: radial-gradient(circle at 35% 30%, #fff2b0, var(--sun) 40%, var(--orange) 90%); box-shadow: 0 0 18px rgba(255,207,64,.65); }
-.robot-wheel { position: absolute; bottom: 5px; width: 24px; height: 22px; border-radius: 50%; background: #0b2821; border: 2px solid #f4e7cf; z-index: 1; box-shadow: inset 0 0 0 4px #245a48; }
-.robot-wheel-l { left: 22px; }
-.robot-wheel-r { right: 22px; }
-.robot-brush { bottom: 2px; width: 58px; height: 13px; background: #f4e7cf; box-shadow: 0 0 0 2px rgba(23,63,53,.16); }
-@media (max-width: 560px) { .blink-eye { width: 126px; height: 80px; } .blink-iris { width: 54px; height: 54px; } }

@@ -78,7 +78,7 @@ small discriminator.
 only the lean 2-voice checkpoint and ONNX are shipped.
 - Vocab: 115 phoneme symbols; MakHam high tone `↑` → Chotu unused slot 7; vocab size 179.
 
-## Size and speed
+## Size and speed (v0.2.3 history)
 
 
 | System                             | Params      | Model                             | Median RTF ↑                     | Relative     |
@@ -114,19 +114,20 @@ proxy).
 
 - Contact category breakdown for ONNX FP32 is in the internal benchmark:
 phone 2.3%/3.4%, address 21.8%/19.6%, email 30.1%/25.3%, number 5.2%/0.0% (female/male).
-- Quantized ONNX int8-min is 0.99 MB but degraded quality on this model (contact CER  
-21.8% / 17.8%); it is **not** the shipped website model. FP32 (3.69 MB) was chosen.
+- v0.2.3 tested int8-min (0.99 MB, contact CER 21.8% / 17.8%) and used FP32 3.69 MB.
+  v0.2.4 ships a different per-row INT8 E13 model (0.99 MB, 993,217 bytes; see top note);
+  it is not this older quantized file.
 
 - Evaluation Thai-10 prompts are from the prior fixed eval set (used for comparison only;
 not used for v0.2 training). Contact held-out prompts are ours.
 
-## ONNX build
+## ONNX build (v0.2.3 history)
 
 Streaming ONNX bundle exported from clean v2 checkpoint with Chotu's exporter:
 
-- fp32 **3.69 MB** (shipped, used by browser demo)
+- fp32 **3.69 MB** (v0.2.3 archived; browser demo now uses v0.2.4 0.99 MB INT8 per-row)
 - int8 1.2 MB (tested, not shipped)
-- int8-min 0.99 MB (tested)
+- int8-min 0.99 MB (tested in v0.2.3; superseded by v0.2.4 per-row INT8)
 Dynamic phoneme\_chunk input, 9 state tensors, audio\_chunk output. Voice bins:
 `clean_female.bin`, `clean_male.bin` (224 float32 each, 896 B).
 
