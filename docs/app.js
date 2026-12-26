@@ -43,6 +43,7 @@ const ui = {
   time: document.getElementById("live-time"),
   audioSec: document.getElementById("live-audio-sec"),
   rtf: document.getElementById("live-rtf"),
+  first: document.getElementById("live-first"),
   chips: Array.from(document.querySelectorAll("[data-live-prompt]"))
 };
 
@@ -697,6 +698,7 @@ async function generateSelected() {
     ui.time.textContent = wallMs.toFixed(0);
     ui.audioSec.textContent = audioSec.toFixed(2);
     ui.rtf.textContent = `${rtf.toFixed(0)}×`;
+    if (ui.first) ui.first.textContent = firstChunkMs.toFixed(0);
     lastGeneratedText = rawText;
     setStatus(`สร้างเสียงบนเครื่องนี้ใน ${wallMs.toFixed(0)} ms — ยาว ${audioSec.toFixed(2)} วินาที (${rtf.toFixed(0)}× เรียลไทม์, first chunk ${firstChunkMs.toFixed(1)} ms)`);
   } catch (err) {
@@ -736,6 +738,27 @@ initWaveBars();
 setPlayIcon(false);
 setWaveReady(false);
 initUseCaseAudio();
+
+/* Small play buttons on the robot / kiosk wow scenes. */
+function initSceneAudio() {
+  const buttons = Array.from(document.querySelectorAll(".scene-listen"));
+  if (!buttons.length) return;
+  const audio = new Audio();
+  audio.preload = "none";
+  let active = null;
+  const reset = (btn) => { if (!btn) return; btn.classList.remove("is-playing"); btn.textContent = "▶ ฟังเสียง"; };
+  audio.addEventListener("ended", () => { reset(active); active = null; });
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      if (active === btn && !audio.paused) { audio.pause(); reset(btn); active = null; return; }
+      reset(active);
+      active = btn; btn.classList.add("is-playing"); btn.textContent = "■ กำลังเล่น";
+      audio.pause(); audio.src = btn.dataset.sceneAudio; audio.currentTime = 0;
+      try { await audio.play(); } catch (err) { reset(btn); active = null; }
+    });
+  });
+}
+initSceneAudio();
 
 if (ui.wavePlay && ui.audio) {
   ui.wavePlay.addEventListener("click", async () => {

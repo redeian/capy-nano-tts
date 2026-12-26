@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=20261223-6">
+  <link rel="stylesheet" href="styles.css?v=20261226-2">
   <script src="app.js?v=20261226-v024-int8" defer></script>
 </head>
 <body>
@@ -37,6 +37,7 @@
         <span>Mark Digital Academy</span>
       </a>
       <nav class="nav" aria-label="เมนูหน้าเว็บ">
+        <a href="#wow">ทำไม Capy</a>
         <a href="#voices">ลองใช้</a>
         <a href="#uses">ใช้ทำอะไรได้บ้าง</a>
         <a href="#benchmarks">ขนาดและความเร็ว</a>
@@ -63,11 +64,88 @@
       </div>
     </section>
 
+    <!-- WOW: blink test + robot / kiosk scenes -->
+    <section class="section section-ink blink-section" id="wow">
+      <div class="wrap">
+        <div class="section-head light reveal">
+          <p class="kicker">01 / BLINK TEST · STREAMING · 0.99 MB</p>
+          <h2>เร็วกว่า<span class="underline-yellow">กะพริบตา</span></h2>
+          <p class="blink-sub">เสียงแรก <strong>42 ms</strong> · ทั้งโมเดล <strong>0.99 MB</strong> · streaming ออกมาก่อนข้อความจบ</p>
+        </div>
+
+        <div class="blink-stage reveal" id="blink-stage">
+          <div class="blink-eye-wrap">
+            <div class="blink-eye" aria-hidden="true">
+              <span class="blink-iris"><span class="blink-pupil"></span><span class="blink-glint blink-glint-b"></span></span>
+              <span class="blink-lash blink-lash-a"></span>
+              <span class="blink-lash blink-lash-b"></span>
+              <span class="blink-lash blink-lash-c"></span>
+              <span class="blink-eyelid"></span>
+              <span class="blink-spark">✦</span>
+            </div>
+            <p class="blink-caption">กะพริบตา <b>~100–300 ms</b></p>
+          </div>
+          <div class="blink-race">
+            <div class="race-row"><span>กะพริบตา</span><span class="race-track"><i class="race-human"></i></span><b>~200 ms</b></div>
+            <div class="race-row"><span>Capy first sound</span><span class="race-track"><i class="race-capy"></i></span><b>42 ms</b></div>
+          </div>
+          <div class="blink-big-wrap"><span class="blink-big">42<small>ms</small></span><span class="blink-big-label">first sound</span></div>
+        </div>
+
+        <div class="scene-grid reveal">
+          <article class="scene-card scene-robot">
+            <div class="scene-visual robot-visual">
+              <span class="scene-badge">0.99 MB</span>
+              <div class="robot" aria-hidden="true">
+                <span class="robot-antenna"></span>
+                <div class="robot-body">
+                  <span class="robot-gloss"></span>
+                  <span class="robot-cheek robot-cheek-l"></span>
+                  <span class="robot-cheek robot-cheek-r"></span>
+                  <div class="robot-face"><i></i><i></i><b></b></div>
+                  <span class="robot-led"></span>
+                </div>
+                <span class="robot-wheel robot-wheel-l"></span>
+                <span class="robot-wheel robot-wheel-r"></span>
+                <span class="robot-brush"></span>
+              </div>
+              <span class="dust dust-a"></span><span class="dust dust-b"></span><span class="dust dust-c"></span>
+              <div class="speech-bubble robot-bubble">ห้องสะอาดแล้วค่ะ <span class="wave-bars"><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="scene-foot">
+              <h3>หุ่นยนต์ดูดฝุ่นพูดได้</h3>
+              <button type="button" class="scene-listen" data-scene-audio="audio/scenes/robot_vacuum.mp3?v=20261226-v024">▶ ฟังเสียง</button>
+            </div>
+          </article>
+
+          <article class="scene-card scene-kiosk">
+            <div class="scene-visual kiosk-visual">
+              <span class="scene-badge">42 ms</span>
+              <div class="kiosk" aria-hidden="true">
+                <div class="kiosk-screen">
+                  <span class="kiosk-brand">☕</span>
+                  <span class="kiosk-num">42</span>
+                  <span class="kiosk-label">คิวที่</span>
+                </div>
+                <div class="kiosk-neck"></div><div class="kiosk-base"></div>
+              </div>
+              <div class="speech-bubble kiosk-bubble">คิวที่ 42 กรุณามาที่ช่อง 3 ค่ะ <span class="wave-bars"><i></i><i></i><i></i></span></div>
+            </div>
+            <div class="scene-foot">
+              <h3>Kiosk หน้าร้าน</h3>
+              <button type="button" class="scene-listen" data-scene-audio="audio/voices/voice0_queue.mp3?v=20261226-v024">▶ ฟังเสียง</button>
+            </div>
+          </article>
+        </div>
+        <p class="blink-foot reveal">ไม่ใช่งานหนังสือเสียง — streaming TTS สำหรับงานที่ต้องตอบทันที · ไม่ต้องใช้ GPU · ไม่ต้องต่อคลาวด์</p>
+      </div>
+    </section>
+
     <!-- SMALL -->
     <section class="section" id="small">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">01 / เล็กมาก</p>
+          <p class="kicker">02 / เล็กมาก</p>
           <h2>ทั้งเสียงไทย <span class="underline">อยู่ในภาพถ่ายหนึ่งรูป</span></h2>
           <p class="section-lead">ไม่ต้องมี GPU ไม่ต้องมีคลัสเตอร์ ไม่ต้องต่อคลาวด์ เสียงไทยทั้งชุดอยู่ในไฟล์เดียวที่ดาวน์โหลดเก็บไว้ รันบน CPU ได้เลย</p>
         </div>
@@ -116,7 +194,7 @@
     <section class="section section-tinted" id="voices">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">02 / ลองใช้เลย</p>
+          <p class="kicker">03 / ลองใช้เลย</p>
           <h2>รันโมเดล <span class="underline">ในเบราว์เซอร์ของคุณ</span></h2>
           <p class="section-lead">พิมพ์ข้อความไทย (ไม่เกิน <strong>200 ตัวอักษร</strong>) หรือเลือกตัวอย่าง แล้วกด <strong>สร้างเสียง</strong> — ตัว ONNX <strong>0.99 MB</strong> ทำงานในแท็บนี้ผ่าน WebAssembly ไม่มีเซิร์ฟเวอร์ ไม่ต้อง GPU ไม่อัปโหลดอะไรขึ้นไป</p>
         </div>
@@ -172,6 +250,7 @@
               <span><b id="live-time">—</b> ms</span>
               <span><b id="live-audio-sec">—</b> วิ เสียง</span>
               <span><b id="live-rtf">—×</b> เรียลไทม์</span>
+              <span><b id="live-first">—</b> ms first sound</span>
             </div>
             <p class="wave-claim">ทุกเสียงสร้างเสร็จในเสี้ยววินาที บนอุปกรณ์ของคุณ — ไม่ใช้คลาวด์ ไม่มีค่าใช้จ่าย</p>
             <div class="wave-trust" aria-label="ความเป็นส่วนตัวและค่าใช้จ่าย">
@@ -188,7 +267,7 @@
     <section class="section section-ink" id="uses">
       <div class="wrap">
         <div class="section-head light reveal">
-          <p class="kicker">03 / ใช้ทำอะไรได้บ้าง</p>
+          <p class="kicker">04 / ใช้ทำอะไรได้บ้าง</p>
           <h2>เสียงไทยตัวจิ๋ว <span class="underline-yellow">ที่ออกแบบมาเพื่อธุรกิจ SME</span></h2>
           <p class="section-lead">สร้างมาเพื่อข้อความสั้น ๆ ในธุรกิจจริง: เรียกคิว ตอบแชท ไลฟ์ขายของ แจ้งเตือน และโปรโมชั่น — “ฟังรู้เรื่อง เร็ว และเบาเครื่อง”</p>
           <p class="use-tip reveal">🔊 กดปุ่มฟังเสียงในแต่ละการ์ดได้เลย — เลือกฟังเสียงหญิงใสหรือเสียงชายหนุ่มใสได้ทันที</p>
@@ -309,7 +388,7 @@
     <section class="section" id="benchmarks">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">04 / ขนาดและความเร็ว</p>
+          <p class="kicker">05 / ขนาดและความเร็ว</p>
           <h2>เล็กกว่า OmniVoice ≈3,300× <span class="underline">เร็วกว่า ≈263×</span></h2>
           <p class="section-lead">806,015 พารามิเตอร์ · 0.99 MB ONNX INT8 · 205× real-time บน CPU — ออกแบบเพื่อ CPU โดยเฉพาะ เบาพอสำหรับ laptop, มือถือ และบอร์ดเล็ก</p>
         </div>
@@ -379,7 +458,7 @@
     <section class="section section-cream" id="get">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">05 / ดาวน์โหลด</p>
+          <p class="kicker">06 / ดาวน์โหลด</p>
           <h2>เอาโมเดลจิ๋วนี้ไป <span class="underline">รันที่ไหนก็ได้</span></h2>
           <p class="section-lead">ดาวน์โหลด <strong>แพ็กเกจครบชุด v0.2.4</strong> — model 0.99 MB + voices + vocab + G2P + ONNX Runtime Web + offline demo + คู่มือ (ไม่ใช่แค่ model) หรือเลือกเฉพาะ ONNX 0.99 MB</p>
         </div>
@@ -412,7 +491,7 @@
     <section class="section section-tinted" id="references">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">06 / อ้างอิงและเครดิต</p>
+          <p class="kicker">07 / อ้างอิงและเครดิต</p>
           <h2>สร้างโดย <span class="underline">Chatchai Wangwiwattana</span></h2>
         </div>
         <div class="cite-grid">
