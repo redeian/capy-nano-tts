@@ -1,5 +1,7 @@
 # Capy Nano TTS — model card (v0.2)
 
+> **v0.2.4 (2026-12-26, current default):** the shipped browser model is now the **0.99 MB per-row INT8 ONNX** `docs/model/capy_nano_tts_stream_int8_min_perrow.onnx` (E13 MaFai warm-start step49000; `chunk_init=36`, then +8 per step). The complete offline package includes voices/vocab/dependencies/demo/guides. See [V024_INT8_PERROW.md](V024_INT8_PERROW.md). v0.2.3's 3.69 MB FP32 model remains archived in the v0.2.3 release.
+
 > **v0.2.3 (NVDA character echo):** adds complete character-name G2P and a duration-head-only short-utterance fine-tune (3,137 params, 300 steps, lr 1e-4, 296 clips); one 3.69 MB ONNX serves all inputs. See [V023_NVDA.md](V023_NVDA.md).
 
 **Model:** Capy Nano TTS v0.2 (Thai) · **Author:** Chatchai Wangwiwattana / Mark Digital Academy · **Release date:** 2026-12-23
@@ -31,7 +33,7 @@ No Wayu, TSync2, OmniVoice or old v0.1 checkpoint is used in training.
 - **License:** **Apache-2.0** for code, site, docs, weights and ONNX. Dataset text attribution
 (CC-BY-4.0) is in [NOTICE.md](NOTICE.md).
 - **Checkpoint:** `model/capy_nano_tts.pt` — 3.62 MB, 806,015 params, 2 voices
-- **Streaming ONNX:** `docs/model/capy_nano_tts_stream_fp32.onnx` — 3.69 MB FP32
+- **Streaming ONNX (v0.2.4 default):** `docs/model/capy_nano_tts_stream_int8_min_perrow.onnx` — **0.99 MB per-row INT8** (`chunk_init=36`); v0.2.3 3.69 MB FP32 archived
 - **Demo / repo:** [https://redeian.github.io/capy-nano-tts/](https://redeian.github.io/capy-nano-tts/) · [https://github.com/redeian/capy-nano-tts](https://github.com/redeian/capy-nano-tts)
 
 ## Voices

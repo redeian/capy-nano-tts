@@ -1,15 +1,15 @@
 /* Capy Nano TTS — live ONNX Runtime Web demo + page interactions. */
 document.documentElement.classList.add("js");
 
-const MODEL_URL = "model/capy_nano_tts_stream_fp32.onnx";
+const MODEL_URL = "model/capy_nano_tts_stream_int8_min_perrow.onnx";
 const PROMPTS_URL = "model/prompt_ids.json";
 const VOCAB_URL = "model/vocab.json";
-const ORT_URL = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/ort.min.js";
-const ORT_WASM = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.20.1/dist/";
-const MISAKI_JS_URL = "https://cdn.jsdelivr.net/npm/misaki-js@0.2.0/src/index.js";
-const MISAKI_DATA_URL = "https://cdn.jsdelivr.net/npm/misaki-js@0.2.0/data/";
+const ORT_URL = "vendor/onnxruntime-web/ort.min.js";
+const ORT_WASM = new URL("vendor/onnxruntime-web/", document.baseURI).href;
+const MISAKI_JS_URL = new URL("vendor/misaki-js/src/index.js", document.baseURI).href;
+const MISAKI_DATA_URL = new URL("vendor/misaki-js/data/", document.baseURI).href;
 const MAX_CHARS = 200;
-const AUDIO_CACHE_VERSION = "20261223-kioskfix2";
+const AUDIO_CACHE_VERSION = "20261226-v024-int8";
 const VOICE_META = [
   { id: 0, name: "clean_female", label: "หญิงใส", gender: "female" },
   { id: 1, name: "clean_male", label: "ชายหนุ่มใส", gender: "male" }
@@ -274,7 +274,7 @@ function selectVoice(id) {
     updatePromptChips();
   }
   clearOutput();
-  setStatus(modelReady() ? "เปลี่ยนเสียงแล้ว — กด “สร้างเสียง” เพื่อฟังเสียงนี้" : "ยังไม่ได้โหลดโมเดล — กด “สร้างเสียง” ได้เลย ครั้งแรกใช้ประมาณ 3.69 MB");
+  setStatus(modelReady() ? "เปลี่ยนเสียงแล้ว — กด “สร้างเสียง” เพื่อฟังเสียงนี้" : "ยังไม่ได้โหลดโมเดล — กด “สร้างเสียง” ได้เลย ครั้งแรกใช้ประมาณ 0.99 MB");
 }
 
 function resetMetrics() {
@@ -363,7 +363,7 @@ function loadOrt() {
     script.src = ORT_URL;
     script.crossOrigin = "anonymous";
     script.onload = () => window.ort ? resolve(window.ort) : reject(new Error("ไม่พบ ONNX Runtime หลังโหลด"));
-    script.onerror = () => reject(new Error("ดาวน์โหลด ONNX Runtime จาก CDN ไม่สำเร็จ"));
+    script.onerror = () => reject(new Error("โหลด ONNX Runtime ไม่สำเร็จ"));
     document.head.appendChild(script);
   });
   return window.__capyOrtPromise;
@@ -378,7 +378,7 @@ function ensureLoaded() {
     ortLib.env.wasm.wasmPaths = ORT_WASM;
     ortLib.env.wasm.numThreads = 1;
     ortLib.env.logLevel = "error";
-    setStatus("กำลังโหลดโมเดล FP32 3.69 MB และเสียง…");
+    setStatus("กำลังโหลดโมเดล INT8 0.99 MB และเสียง…");
     const [sess, ...voiceBufs] = await Promise.all([
       ortLib.InferenceSession.create(MODEL_URL, { executionProviders: ["wasm"], graphOptimizationLevel: "all" }),
       ...VOICE_META.map((v) => fetch(`model/voices/${v.name}.bin`).then((r) => {
@@ -651,7 +651,7 @@ async function generateSelected() {
     const states = initStates();
     const voiceVec = new ortLib.Tensor("float32", voiceData[selectedVoice], [1, 224]);
     let pos = 0;
-    let chunk = 8;
+    let chunk = 36;
     let firstChunkMs = null;
     const chunks = [];
     let totalSamples = 0;

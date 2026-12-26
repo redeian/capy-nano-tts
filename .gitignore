@@ -8,3 +8,4 @@ out/
 .pytest_cache/
 
 export_onnx/
+dist/

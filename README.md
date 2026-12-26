@@ -6,44 +6,34 @@
 
 **โครงการจาก [Mark Digital Academy](https://markdigitalacademy.com)**
 
-**v0.2 clean baseline · v0.2.3 · clean license Apache‑2.0 · เสียงไทย 2 voices (หญิงใส / ชายหนุ่มใส)**
+**v0.2.4 · 0.99 MB ONNX INT8 per-row · clean license Apache‑2.0 · เสียงไทย 2 voices (หญิงใส / ชายหนุ่มใส)**
 
-> **v0.2.2 = v0.2.1 code-switch weights + G2P fixes**: Thai `ๆ` word segmentation (repeat only the last word), guarded standalone Thai-transliteration lexicon (`iPhone` / `workout` / `Canva` / `Like`), and English code-switch G2P. Model weights and the held-out ASR metrics are unchanged from v0.2.1.
-> **v0.2.3 — NVDA character echo:** complete Thai/Latin character-name G2P; a duration-head-only fine-tune (3,137 params, 300 steps, lr 1e-4) on 296 short clips; single 3.69 MB ONNX for all inputs. Details: [V023_NVDA.md](V023_NVDA.md).
-> **v0.2.3 — proper-name/nickname G2P front-end update:** add a lazy TLTK pseudo-syllable OOV fallback for Thai names (standalone names, names in sentences, whitespace-separated segments). Normal text does not load the extra 2.7 MB gzip OOV data. Details: [V023_NAME_G2P.md](V023_NAME_G2P.md).
+> **v0.2.4 — 0.99 MB per-row INT8 deployment (2026-12-26):** default web demo and model now use `docs/model/capy_nano_tts_stream_int8_min_perrow.onnx` (993,217 bytes, SHA-256 `036ad613…`), exported from E13 MaFai warm-start step49000. The compact file needs **`chunk_init=36`** (then +8 per step; 8-phoneme lookahead) to preserve quality; browser demo + offline package include pinned ORT Web 1.20.1, FastThaiG2P and misaki-js 0.2.0. **Download the complete package** [v0.2.4 release](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.4) — model + voices + vocab + dependencies + offline demo + guides. Details: [V024_INT8_PERROW.md](V024_INT8_PERROW.md). No human MOS; ASR proxy only.
+> **v0.2.3 history:** NVDA character echo + proper-name G2P (3.69 MB FP32) — see [V023_NVDA.md](V023_NVDA.md), [V023_NAME_G2P.md](V023_NAME_G2P.md); remains archived in [release v0.2.3](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.3).
 
+![Capy Nano TTS v0.2 — 0.99 MB ONNX INT8 per-row · 2 voices](docs/assets/hero-banner.jpg?v=20261226-v024)
 
-> **อัปเดต 2026-12-23 — Thai–English code-switch preview:** โมเดลในหน้านี้เพิ่มการอ่านคำอังกฤษปนไทยด้วย
-> **misaki-js 0.2.0** (Apache-2.0) แทนการสะกดตัวอักษรทุกคำ; password/code เท่านั้นที่ยังอ่านเป็นตัวอักษร.
-> ข้อมูลฝึก clean เพิ่ม 1,694 คลิป (847 prompt × 2 voices, 1.71 h) รวม 6,524 คลิป / 6.73 h.
-> Held-out 58 prompt: CER 30.97% → **26.69%**; ชุดธรรมชาติ 20 prompt: 41.86% → **30.31%**;
-> isolated English 30 คำ (Whisper-en proxy): weighted CER **22.85%**; Thai-10 14.75% → **12.52%**;
-> contact 18.0% → **16.63%**. ยังไม่มี human MOS และอังกฤษยังไม่สมบูรณ์ทุกคำ —
-> รายละเอียด/ข้อจำกัด: [CODESWITCH.md](CODESWITCH.md). ไฟล์รุ่นนี้เป็น **[Release v0.2.3](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.3)**.
-
-![Capy Nano TTS v0.2 — 3.69 MB ONNX FP32 · 2 voices](docs/assets/hero-banner.jpg?v=20261223-7)
-
-**806,015 พารามิเตอร์ · 3.6 MB PyTorch · 3.69 MB ONNX FP32 · 2 voices · Apache‑2.0**
+**806,015 พารามิเตอร์ · 0.99 MB ONNX INT8 · 0.99 MB ONNX INT8 per-row · 2 voices · Apache‑2.0**
 สร้างมาเพื่ออุปกรณ์ที่ใช้ CPU — laptop, คอมพิวเตอร์เล็ก ๆ, บอร์ด Raspberry Pi-class ไม่ต้องใช้ GPU ไม่ต้องใช้คลาวด์
 
 ![Live demo](https://img.shields.io/badge/%E2%96%B6%20ลองใช้เลย-ในเบราว์เซอร์-ff6b35)
 ![Params](https://img.shields.io/badge/params-806%2C015-173f35)
-![Size](https://img.shields.io/badge/checkpoint-3.6%20MB-b97745)
-![ONNX](https://img.shields.io/badge/streaming%20ONNX%20FP32-3.69%20MB-173f35)
+![Size](https://img.shields.io/badge/ONNX%20INT8-0.99%20MB-b97745)
+![ONNX](https://img.shields.io/badge/streaming%20ONNX%20INT8-0.99%20MB-173f35)
 ![Speed](https://img.shields.io/badge/CPU-205%C3%97%20contact%20median-173f35)
 ![License](https://img.shields.io/badge/license-Apache--2.0-3b82f6)
 
 [**▶ ลองใช้ในเบราว์เซอร์ →**](https://redeian.github.io/capy-nano-tts/#voices)
-หน้าเว็บรัน ONNX FP32 **3.69 MB** ในแท็บผ่าน WebAssembly
+หน้าเว็บรัน ONNX INT8 per-row **0.99 MB** ในแท็บผ่าน WebAssembly
 
-[**ดาวน์โหลด checkpoint →**](model/capy_nano_tts.pt) ·
-[**ดาวน์โหลด ONNX →**](docs/model/capy_nano_tts_stream_fp32.onnx) ·
-[**Release v0.2 →**](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2)
+[**ดาวน์โหลดแพ็กเกจครบชุด v0.2.4 (0.99 MB model + dependencies + demo + คู่มือ) →**](https://github.com/redeian/capy-nano-tts/releases/download/v0.2.4/capy-nano-tts-v0.2.4-0.99MB.zip) ·
+[**ONNX 0.99 MB →**](docs/model/capy_nano_tts_stream_int8_min_perrow.onnx) ·
+[**Release v0.2.4 →**](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.4)
 
 ## ทำไมต้อง Capy Nano v0.2?
 
-- **clean license** — โมเดล, code, site, docs และ weights อยู่ภายใต้ **Apache‑2.0**; ใช้ Chotu‑TTS v0.3 (Apache‑2.0) เป็น base และ MakHamTTS Kokoro‑82M (Apache‑2.0) เป็น teacher; ข้อมูลข้อความฝึกจาก MakHamTTS-dataset (CC‑BY‑4.0, attribution required) และเทมเพลตของเราเอง 
-- **เล็กมาก** — 806,015 พารามิเตอร์, **3.6 MB** PyTorch, **3.69 MB** streaming ONNX FP32
+- **clean license** — โมเดล, code, site, docs และ weights อยู่ภายใต้ **Apache‑2.0**; ใช้ Chotu‑TTS v0.3 (Apache‑2.0) เป็น base, MakHamTTS Kokoro‑82M (Apache‑2.0) เป็น teacher หลัก; ข้อมูล E13 เพิ่มจาก MaFaiTTS-v1 (Apache‑2.0) + MaFaiTTS-v1-dataset (CC‑BY‑SA‑4.0); ข้อมูลข้อความฝึกจาก MakHamTTS-dataset (CC‑BY‑4.0, attribution required) และเทมเพลตของเราเอง
+- **เล็กมาก** — 806,015 พารามิเตอร์, **0.99 MB** streaming ONNX INT8 per-row
 ขนาดใกล้เคียงภาพถ่ายหนึ่งรูปในมือถือ
 - **เร็วมาก** — **205× contact median** (หญิง) บน Apple M4 CPU 4 thread;
 **238×** Thai‑10 median (หญิง) / **182×** (ชาย); first chunk ≈ **4 ms**
@@ -73,12 +63,12 @@
 
 | โมเดล                  | พารามิเตอร์ | ไฟล์โมเดล                              | RTF (มัธยฐาน) ↑        | เทียบกับ Capy |
 | ---------------------- | -----------: | --------------------------------------: | ----------------------: | -------------: |
-| **Capy Nano TTS v0.2** | **806,015** | **3.6 MB PyTorch · 3.69 MB ONNX FP32** | **205×** CPU (contact) | 1×            |
+| **Capy Nano TTS v0.2** | **806,015** | **0.99 MB ONNX INT8 · 0.99 MB ONNX INT8 per-row** | **205×** CPU (contact) | 1×            |
 | OmniVoice 0.6B         | 600,000,000 | 3.27 GB                                | 0.78× MPS              | ช้ากว่า ≈263× |
 
 
-- **≈886× เล็กกว่า** OmniVoice 0.6B (ONNX 3.69 MB vs 3.27 GB)
-- วิธีวัด Capy v0.2: streaming ONNX FP32, Apple M4 CPU 4 threads — contact held‑out 14 ข้อความ
+- **≈3,300× เล็กกว่า** OmniVoice 0.6B (ONNX 0.99 MB vs 3.27 GB)
+- วิธีวัด Capy v0.2: streaming ONNX INT8 per-row (chunk_init=36), Apple M4 CPU 4 threads — contact held‑out 14 ข้อความ
 (205× หญิง / 155× ชาย), Thai‑10 (238× / 182×)
 - **ASR proxy CER (contact): หญิง 18.0% / ชาย 14.3%**; Thai‑10: 14.75% / 12.52%;
 teacher MakHamTTS: 12.3% / 8.06%
@@ -102,10 +92,10 @@ teacher MakHamTTS: 12.3% / 8.06%
 
 ## ดาวน์โหลด
 
-- [PyTorch checkpoint, 3.62 MB](model/capy_nano_tts.pt) — 806,015 พารามิเตอร์, 2 voices
-- [Streaming ONNX FP32, 3.69 MB](docs/model/capy_nano_tts_stream_fp32.onnx) — ตัวที่ใช้ในเดโม
+- [**แพ็กเกจครบชุด v0.2.4**](https://github.com/redeian/capy-nano-tts/releases/download/v0.2.4/capy-nano-tts-v0.2.4-0.99MB.zip) — model 0.99 MB + voices + vocab + G2P + ORT Web + offline demo + คู่มือ
+- [Streaming ONNX INT8 per-row, 0.99 MB](docs/model/capy_nano_tts_stream_int8_min_perrow.onnx) — ตัวที่ใช้ในเดโม
 - [Vocab](model/vocab.json) · [Model card](MODEL_CARD.md) · [References](REFERENCES.md) · [NOTICE](NOTICE.md)
-- [GitHub Release v0.2](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2)
+- [GitHub Release v0.2.4](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.4)
 
 เดโมในเบราว์เซอร์รองรับข้อความ **ไม่เกิน 200 ตัวอักษร** — ตัวอย่างใช้ phoneme ที่เตรียมไว้
 ส่วนข้อความที่พิมพ์จะโหลดตัวอ่านไทย **FastThaiG2P** และ (เมื่อมีอังกฤษ) ตัวอ่านอังกฤษ **misaki-js 0.2.0**

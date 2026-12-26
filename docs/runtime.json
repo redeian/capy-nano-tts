@@ -1,0 +1,41 @@
+{
+  "version": "0.2.4",
+  "release_date": "2026-12-26",
+  "model": {
+    "file": "model/capy_nano_tts_stream_int8_min_perrow.onnx",
+    "bytes": 993217,
+    "sha256": "036ad6137935a5f79fd70d9ae2528b9cee018eb988cb660415a041a65e3e15e9",
+    "format": "ONNX stateful streaming, per-row INT8 (noise/creak per-row int8 too)",
+    "sample_rate": 24000,
+    "channels": 1,
+    "params": 806015,
+    "state_tensors": ["enc_kv", "dec_kv", "enc_pos", "dec_pos", "stem_buf", "conv_buf", "phase_state", "ola_tail", "noise_pos"]
+  },
+  "runtime": {
+    "chunk_init": 36,
+    "chunk_step": 8,
+    "lookahead_phonemes": 8,
+    "onnxruntime_web": "1.20.1",
+    "browser_threads": 1,
+    "note": "chunk_init=36 then +8 each step is required for the 0.99 MB model quality; chunk_init=8 gives much worse results (v2-22 mean CER 18.56 vs 15.90)."
+  },
+  "assets": {
+    "voices": {
+      "clean_female": {"id": 0, "file": "model/voices/clean_female.bin", "bytes": 896, "sha256": "6374e71f0b69f4589ef481417dac4683c368bffa1e67cb83c8a4bf40dadc361c"},
+      "clean_male": {"id": 1, "file": "model/voices/clean_male.bin", "bytes": 896, "sha256": "6a97c833fa9a38146935c38597c83bfbd5d872ce739bc82173d0e005bc60cdbc"}
+    },
+    "vocab": {"file": "model/vocab.json", "symbols": 115, "vocab_size": 179, "sha256": "73267ab4bc225cd5160cfeff49acd7c5e146cda685e119141ab9aca207618855"},
+    "prompt_ids": {"file": "model/prompt_ids.json", "sha256": "5d627bb346865c86ad7e4119d0e413429963e2f58038c3166330a93d1cc4f544"}
+  },
+  "frontend_dependencies": {
+    "thai_g2p": "vendor/makham-g2p (FastThaiG2P, Apache-2.0)",
+    "english_g2p": "vendor/misaki-js 0.2.0 (US data, Apache-2.0)",
+    "onnxruntime_web": "vendor/onnxruntime-web 1.20.1 (MIT)",
+    "note": "These are bundled locally so the offline demo has no CDN/network dependency and the G2P vocabulary matches training."
+  },
+  "source": {
+    "checkpoint": "E13 MaFai warm-start step49000",
+    "source_manifest": "export_onnx/e13_mafai_step49000/variants_manifest.json",
+    "provenance": "v0.2.3 lineage + MaFai E13 warm-start rows (296 clips x5 + 6,524 base replay); not a from-base MaFai-only model"
+  }
+}

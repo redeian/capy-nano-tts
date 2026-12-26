@@ -1,12 +1,12 @@
 {
   "name": "Capy Nano TTS",
-  "version": "0.2.3",
-  "release_date": "2026-12-24",
-  "release_status": "v0.2.3 (NVDA character echo + proper-name G2P front-end update); clean-license; GitHub release v0.2.3; no human MOS",
+  "version": "0.2.4",
+  "release_date": "2026-12-26",
+  "release_status": "v0.2.4 — 0.99 MB per-row INT8 ONNX; E13 MaFai warm-start step49000; GitHub release v0.2.4; no human MOS",
   "author": "Chatchai Wangwiwattana / Mark Digital Academy",
   "base_model": "Chotu-TTS v0.3 (KingNish) — Apache-2.0",
-  "teacher": "MakHamTTS Kokoro-82M Thai (PyThaiNLP) — Apache-2.0",
-  "training_text": "own templates + own code-switch prompts + MakHamTTS-dataset (CC-BY-4.0 attribution)",
+  "teacher": "MakHamTTS Kokoro-82M Thai (PyThaiNLP) — Apache-2.0; E13 rows: MaFaiTTS-v1 (PyThaiNLP) — Apache-2.0",
+  "training_text": "v0.2.3 lineage (MakHamTTS-dataset CC-BY-4.0 + own templates) + E13 MaFaiTTS-v1 rows (dataset CC-BY-SA-4.0; 296 clips x5 + 6,524 base replay)",
   "task": "Thai text-to-speech, two voices",
   "params": 806015,
   "sample_rate": 24000,
@@ -46,14 +46,7 @@
   "license_code": "Apache-2.0",
   "license_weights": "Apache-2.0",
   "license_onnx": "Apache-2.0",
-  "license_dataset": "MakHamTTS-dataset: CC-BY-4.0 (attribution required)",
-  "onnx_streaming_fp32": {
-    "path": "docs/model/capy_nano_tts_stream_fp32.onnx",
-    "bytes": 3689793,
-    "mb": 3.69,
-    "sha256": "85312ce3b50277953783e257f113b03323b63e90032b43e59343734c5d57c842",
-    "note": "FP32 streaming ONNX from v0.2.3 single duration-head adapter; 9 state tensors; browser demo uses this file."
-  },
+  "license_dataset": "MakHamTTS-dataset: CC-BY-4.0 (attribution required); MaFaiTTS-v1-dataset: CC-BY-SA-4.0 (attribution + share-alike)",
   "browser_demo": "https://redeian.github.io/capy-nano-tts/#voices",
   "source_training_note": "v0.2 baseline: no Wayu, TSync2, OmniVoice or old Capy v0.1 checkpoint. v0.2.1/v0.2.2 add 1,694 own-authored code-switch clips using MakHamTTS + misaki-js; no additional third-party speech/text corpus.",
   "code_switch_preview": {
@@ -84,5 +77,35 @@
     "oov_data_mb": 2.7,
     "trigger": "standalone Thai name or Thai OOV split; normal sentences unchanged",
     "details": "V023_NAME_G2P.md"
-  }
+  },
+  "deployment_model": "0.99 MB ONNX INT8 per-row (E13 MaFai warm-start step49000); chunk_init=36, chunk_step=8",
+  "onnx_streaming_int8_min_perrow": {
+    "path": "docs/model/capy_nano_tts_stream_int8_min_perrow.onnx",
+    "bytes": 993217,
+    "mb": 0.993,
+    "sha256": "036ad6137935a5f79fd70d9ae2528b9cee018eb988cb660415a041a65e3e15e9",
+    "chunk_init": 36,
+    "chunk_step": 8,
+    "lookahead": 8,
+    "note": "v0.2.4 default web/demo model from E13 MaFai warm-start step49000; per-row INT8; requires chunk_init=36.",
+    "pruksa_v2_22": {
+      "mean_cer": 0.15904,
+      "weighted_cer": 0.16489,
+      "english_wer_micro": 0.46377
+    },
+    "pruksa_extra": {
+      "hard24_mean_cer": 0.142,
+      "codeswitch12_mean_cer": 0.1491,
+      "thai10_mean_cer": 0.0881,
+      "english_words30_mean_cer": 0.5987
+    }
+  },
+  "onnx_streaming_fp32_v023_legacy": {
+    "path": "docs/model/capy_nano_tts_stream_fp32.onnx",
+    "bytes": 3689793,
+    "mb": 3.69,
+    "sha256": "85312ce3b50277953783e257f113b03323b63e90032b43e59343734c5d57c842",
+    "note": "FP32 streaming ONNX from v0.2.3 single duration-head adapter; 9 state tensors; browser demo uses this file."
+  },
+  "v024_int8_note": "0.99 MB per-row INT8 default; previous v0.2.3 3.69 MB FP32 model archived in v0.2.3 release; no human MOS."
 }
