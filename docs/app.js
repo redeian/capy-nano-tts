@@ -36,6 +36,7 @@ const ui = {
   voiceCaption: document.getElementById("live-voice-caption"),
   voiceChips: Array.from(document.querySelectorAll("[data-live-voice]")),
   wavePlay: document.getElementById("wave-play-btn"),
+  download: document.getElementById("live-download"),
   waveBars: document.getElementById("wave-bars"),
   waveCurrent: document.getElementById("wave-current"),
   waveDuration: document.getElementById("wave-duration"),
@@ -57,6 +58,7 @@ let voiceData = null;
 let loadingPromise = null;
 let generating = false;
 let lastUrl = null;
+let lastDownloadName = "capy-nano-tts.wav";
 let vocab = null;
 let vocabPromise = null;
 let cleanG2P = null;
@@ -96,6 +98,14 @@ function setPlayIcon(playing) {
 
 function setWaveReady(ready) {
   if (ui.wavePlay) ui.wavePlay.disabled = !ready;
+}
+
+function setDownloadReady(ready) {
+  if (!ui.download) return;
+  ui.download.disabled = !ready;
+  ui.download.title = ready
+    ? `ดาวน์โหลด ${lastDownloadName}`
+    : "สร้างเสียงก่อนเพื่อดาวน์โหลด";
 }
 
 function stopWaveAnim() {
@@ -289,6 +299,11 @@ function clearOutput() {
     ui.audio.removeAttribute("src");
     ui.audio.load();
   }
+  if (lastUrl) {
+    URL.revokeObjectURL(lastUrl);
+    lastUrl = null;
+  }
+  setDownloadReady(false);
   resetMetrics();
   resetWaveUI();
   lastGeneratedText = "";
@@ -697,6 +712,8 @@ async function generateSelected() {
     const wav = encodeWav(merged, 24000);
     if (lastUrl) URL.revokeObjectURL(lastUrl);
     lastUrl = URL.createObjectURL(wav);
+    lastDownloadName = `capy-nano-tts-${voiceMeta(selectedVoice).name}.wav`;
+    setDownloadReady(true);
     ui.audio.src = lastUrl;
     if (ui.waveCurrent) ui.waveCurrent.textContent = "0:00";
     if (ui.waveDuration) ui.waveDuration.textContent = "0:00";
@@ -746,7 +763,21 @@ if (ui.generate && ui.input) {
 initWaveBars();
 setPlayIcon(false);
 setWaveReady(false);
+setDownloadReady(false);
 initUseCaseAudio();
+
+if (ui.download) {
+  ui.download.addEventListener("click", () => {
+    if (!lastUrl) return;
+    const link = document.createElement("a");
+    link.href = lastUrl;
+    link.download = lastDownloadName;
+    link.rel = "noopener";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  });
+}
 
 if (ui.wavePlay && ui.audio) {
   ui.wavePlay.addEventListener("click", async () => {
