@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Capy Nano TTS — เสียงไทยตัวจิ๋วที่รันในเบราว์เซอร์ได้</title>
-  <meta name="description" content="Capy Nano TTS v0.2.5 (Apache-2.0): เสียงพูดไทย–อังกฤษ 804,671 พารามิเตอร์ · 0.99 MB ONNX INT8_MIN · 2 voices (ค่าเริ่มต้นชาย) · พิมพ์ข้อความไทย/อังกฤษได้ไม่เกิน 200 ตัวอักษรแล้วลองใช้ในเบราว์เซอร์">
+  <meta name="description" content="Capy Nano TTS v0.2.5 (Apache-2.0): เสียงพูดไทย–อังกฤษ 804,671 พารามิเตอร์ · 0.99 MB ONNX INT8_MIN · 2 voices (ค่าเริ่มต้นชาย) · พิมพ์ข้อความไทย/อังกฤษได้ไม่เกิน 2,000 ตัวอักษรแล้วลองใช้ในเบราว์เซอร์">
   <meta name="author" content="Chatchai Wangwiwattana">
   <meta name="publisher" content="Mark Digital Academy">
   <meta property="og:title" content="Capy Nano TTS — เสียงไทยตัวจิ๋วที่รันในเบราว์เซอร์ได้">
@@ -21,8 +21,8 @@
   <link rel="preload" href="model/capy_nano_tts_stream_int8_min_perrow.onnx" as="fetch" type="application/octet-stream" crossorigin="anonymous">
   <link rel="preload" href="vendor/onnxruntime-web/ort.min.js" as="script" crossorigin="anonymous">
   <link rel="preload" href="vendor/onnxruntime-web/ort-wasm-simd-threaded.wasm" as="fetch" type="application/wasm" crossorigin="anonymous">
-  <link rel="stylesheet" href="styles.css?v=20261229-v025-download">
-  <script src="app.js?v=20261229-v025-cache" defer></script>
+  <link rel="stylesheet" href="styles.css?v=20261229-v025-long">
+  <script src="app.js?v=20261229-v025-phrases4" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#main">ข้ามไปเนื้อหา</a>
@@ -121,7 +121,7 @@
         <div class="section-head reveal">
           <p class="kicker">02 / ลองใช้เลย</p>
           <h2>รันโมเดล <span class="underline">ในเบราว์เซอร์ของคุณ</span></h2>
-          <p class="section-lead">พิมพ์ข้อความไทย (ไม่เกิน <strong>200 ตัวอักษร</strong>) หรือเลือกตัวอย่าง แล้วกด <strong>สร้างเสียง</strong> — ตัว ONNX <strong>0.99 MB</strong> ทำงานในแท็บนี้ผ่าน WebAssembly ไม่มีเซิร์ฟเวอร์ ไม่ต้อง GPU ไม่อัปโหลดอะไรขึ้นไป</p>
+          <p class="section-lead">พิมพ์ข้อความไทย (ไม่เกิน <strong>2,000 ตัวอักษร</strong>) หรือเลือกตัวอย่าง แล้วกด <strong>สร้างเสียง</strong> — ตัว ONNX <strong>0.99 MB</strong> ทำงานในแท็บนี้ผ่าน WebAssembly ไม่มีเซิร์ฟเวอร์ ไม่ต้อง GPU ไม่อัปโหลดอะไรขึ้นไป</p>
         </div>
         <p class="live-claim reveal"><strong>⚡ เสี้ยววินาที</strong> ทุกเสียงสร้างเสร็จในเวลาไม่ถึงหนึ่งวินาที · <strong>100% ส่วนตัว</strong> ไม่ใช้คลาวด์ · <strong>ฟรี</strong> ไม่มีค่าใช้จ่าย</p>
 
@@ -129,10 +129,10 @@
           <div class="live-controls">
             <div class="live-input-head">
               <label class="picker-label" for="live-input">1 · พิมพ์ข้อความไทยของคุณ</label>
-              <span class="live-char-count" id="live-char-count">0 / 200</span>
+              <span class="live-char-count" id="live-char-count">0 / 2,000</span>
             </div>
-            <textarea id="live-input" class="live-input" rows="3" maxlength="200" spellcheck="false" placeholder="พิมพ์ข้อความภาษาไทยที่นี่…">คิวที่ 42 กรุณามาที่ช่อง 3 ครับ</textarea>
-            <p class="live-input-meta">ภาษาไทย · ตัวเลข เบอร์โทร ที่อยู่ รหัสไปรษณีย์ อ่านอัตโนมัติ · ไม่เกิน 200 ตัวอักษร</p>
+            <textarea id="live-input" class="live-input" rows="5" maxlength="2000" spellcheck="false" placeholder="พิมพ์ข้อความภาษาไทยที่นี่…">คิวที่ 42 กรุณามาที่ช่อง 3 ครับ</textarea>
+            <p class="live-input-meta">ภาษาไทย · ตัวเลข เบอร์โทร ที่อยู่ รหัสไปรษณีย์ อ่านอัตโนมัติ · ไม่เกิน 2,000 ตัวอักษร</p>
 
             <p class="picker-label live-preset-label" id="live-voice-label">2 · เลือกเสียง (ค่าเริ่มต้น: ชายหนุ่มใส)</p>
             <div class="chips voice-chips" role="group" aria-labelledby="live-voice-label">

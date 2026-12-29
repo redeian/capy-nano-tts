@@ -78,7 +78,7 @@ teacher MakHamTTS: 12.3% / 8.06%
 
 ## ฟังเสียง
 
-- [**ลองใช้สดในเบราว์เซอร์ →**](https://redeian.github.io/capy-nano-tts/#voices) — พิมพ์ไทย ≤200 ตัวอักษร หรือเลือกตัวอย่าง
+- [**ลองใช้สดในเบราว์เซอร์ →**](https://redeian.github.io/capy-nano-tts/#voices) — พิมพ์ไทย ≤2,000 ตัวอักษร หรือเลือกตัวอย่าง
 - ตัวเลือกเสียงในเดโม: **ชายหนุ่มใส (ค่าเริ่มต้น)**, **หญิงใส**
 - ตัวอย่างเสียงธุรกิจ:
 [ชายหนุ่มใส — เรียกคิว](docs/audio/voices/voice1_queue.mp3) ·
@@ -99,7 +99,7 @@ teacher MakHamTTS: 12.3% / 8.06%
 - [Vocab](model/vocab.json) · [Model card](MODEL_CARD.md) · [References](REFERENCES.md) · [NOTICE](NOTICE.md)
 - [GitHub Release v0.2.5](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.5)
 
-เดโมในเบราว์เซอร์รองรับข้อความ **ไม่เกิน 200 ตัวอักษร** — ตัวอย่างใช้ phoneme ที่เตรียมไว้
+เดโมในเบราว์เซอร์รองรับข้อความ **ไม่เกิน 2,000 ตัวอักษร** — ตัวอย่างใช้ phoneme ที่เตรียมไว้
 ส่วนข้อความที่พิมพ์จะโหลดตัวอ่านไทย **FastThaiG2P** และ (เมื่อมีอังกฤษ) ตัวอ่านอังกฤษ **misaki-js 0.2.0**
 ตอนใช้งานครั้งแรก; คำอังกฤษทั่วไปอ่านแบบคำ ยกเว้น password/code ที่อ่านทีละตัวอักษร
 

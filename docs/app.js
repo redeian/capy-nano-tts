@@ -8,7 +8,8 @@ const ORT_URL = "vendor/onnxruntime-web/ort.min.js";
 const ORT_WASM = new URL("vendor/onnxruntime-web/", document.baseURI).href;
 const MISAKI_JS_URL = new URL("vendor/misaki-js/src/index.js", document.baseURI).href;
 const MISAKI_DATA_URL = new URL("vendor/misaki-js/data/", document.baseURI).href;
-const MAX_CHARS = 200;
+const MAX_CHARS = 2000;
+const MAX_CHARS_LABEL = MAX_CHARS.toLocaleString("en-US");
 const AUDIO_CACHE_VERSION = "20261229-v025-int8";
 const VOICE_META = [
   { id: 0, name: "clean_female", label: "หญิงใส", gender: "female" },
@@ -57,6 +58,7 @@ let session = null;
 let voiceData = null;
 let loadingPromise = null;
 let generating = false;
+let generationRun = 0;
 let lastUrl = null;
 let lastDownloadName = "capy-nano-tts.wav";
 let vocab = null;
@@ -64,6 +66,8 @@ let vocabPromise = null;
 let cleanG2P = null;
 let cleanG2PPromise = null;
 let oovFallbackPromise = null;
+let phraseSplitter = null;
+let phraseSplitterPromise = null;
 let englishG2P = null;
 let englishG2PPromise = null;
 
@@ -189,7 +193,7 @@ function initUseCaseAudio() {
   useAudio = new Audio();
   useAudio.preload = "none";
   useAudio.addEventListener("ended", () => setActiveUseButton(null));
-  useAudio.addEventListener("play", () => { if (ui.audio) ui.audio.pause(); });
+  useAudio.addEventListener("play", () => { if (ui.audio) ui.audio.pause(); streamPause(); });
   buttons.forEach((btn) => {
     btn.addEventListener("click", async () => {
       const src = `audio/voices/voice${btn.dataset.useVoice}_${btn.dataset.useKey}.mp3?v=${AUDIO_CACHE_VERSION}`;
@@ -219,7 +223,7 @@ function setStatus(message) {
 function updateCharCount() {
   if (!ui.input || !ui.charCount) return;
   const n = Array.from(ui.input.value).length;
-  ui.charCount.textContent = `${n} / ${MAX_CHARS}`;
+  ui.charCount.textContent = `${n.toLocaleString("en-US")} / ${MAX_CHARS_LABEL}`;
   ui.charCount.style.color = n >= MAX_CHARS ? "var(--orange)" : "";
 }
 
@@ -293,7 +297,9 @@ function resetMetrics() {
   if (ui.rtf) ui.rtf.textContent = "—×";
 }
 
-function clearOutput() {
+function clearOutput(cancelRun = true) {
+  if (cancelRun) generationRun++;
+  streamStop();
   if (ui.audio) {
     ui.audio.pause();
     ui.audio.removeAttribute("src");
@@ -323,7 +329,7 @@ function selectPreset(key) {
   clearOutput();
   setStatus(modelReady() ? "เลือกตัวอย่างแล้ว — กำลังสร้างเสียง…" : "ยังไม่ได้โหลดโมเดล — กำลังโหลดและสร้างเสียง…");
   // Clicking a preset should generate and play immediately.
-  window.setTimeout(() => { if (!generating) generateSelected(); }, 0);
+  window.setTimeout(generateSelected, 0);
 }
 
 function handleInput() {
@@ -413,6 +419,27 @@ function ensureLoaded() {
 }
 
 /* ── Text front end: clean FastThaiG2P in the browser ──────────────── */
+// OTPs, PINs and other numeric codes are read digit by digit (482913 -> 4 8 2 9 1 3),
+// also when words stand between "code" and the number: "รหัส OTP ของคุณคือ 482913".
+// Numbers followed by a unit (บาท, นาที, หลัก, ...) are quantities and stay whole.
+const CODE_WORD = "(?:รหัส(?!ไปรษณีย์)|โค้ด|(?<![A-Za-z])(?:OTP|PIN|passcode|password|code)(?![A-Za-z]))";
+const CODE_DIGITS = "(?<![\\d.,])(\\d{3,12}|\\d{2,4}(?:[ -]\\d{2,4}){1,3})(?![\\d,]|\\.\\d|[ -]\\d)(?!\\s*(?:บาท|นาที|วินาที|ชั่วโมง|วัน|เดือน|ปี|ครั้ง|คน|ชิ้น|รายการ|หลัก|ตัว|แต้ม|คะแนน|เปอร์เซ็นต์|%|ดอลลาร์|minutes?|seconds?|hours?|days?|digits?|baht))";
+const CODE_NUMBER_RES = [
+  // "code ... is 482913"
+  new RegExp(`(${CODE_WORD}(?:[^\\d\\n]|\\d\\s*(?:หลัก|ตัว|digits?)){0,40}?(?:คือ|เป็น|ได้แก่|[:：=]|\\bis)\\s*["“'‘]?)${CODE_DIGITS}`, "giu"),
+  // "code 482913", "code OTP ที่ได้รับ 482913", "code 6 หลัก 482913"
+  new RegExp(`(${CODE_WORD}(?:\\s*(?:OTP|PIN|ผ่าน|ยืนยัน|ตรวจสอบ|เปิดใช้งาน|สินค้า|ส่วนลด|ของ(?:คุณ|ท่าน|ลูกค้า)|ที่(?:คุณ|ท่าน)?ได้รับ|นี้|\\d\\s*(?:หลัก|ตัว)))*\\s*["“'‘]?)${CODE_DIGITS}`, "giu"),
+];
+// "482913 คือรหัส OTP ของคุณ", "ใช้ 482913 เป็นรหัสยืนยัน", "482913 is your OTP"
+const NUMBER_THEN_CODE_RE = new RegExp(`${CODE_DIGITS}(?=\\s*(?:คือ|เป็น|is(?:\\s+your)?)\\s*(?:[A-Za-z]+\\s+)?${CODE_WORD})`, "giu");
+
+function spellNumericCodes(text) {
+  const spell = (n) => [...n.replace(/\D/g, "")].join(" ");
+  let s = text;
+  for (const re of CODE_NUMBER_RES) s = s.replace(re, (m, before, n) => before + spell(n));
+  return s.replace(NUMBER_THEN_CODE_RE, (m, n) => spell(n));
+}
+
 function normalizeForSpeech(text) {
   let s = text.normalize("NFC").replace(/[\u200B-\u200D\uFEFF]/g, "");
   // Phone numbers written with spaces are common in Thai input. Convert the
@@ -426,6 +453,7 @@ function normalizeForSpeech(text) {
   if (/(รหัสไปรษณีย์|ที่อยู่|ส่งของมาที่|จัดส่ง|จังหวัด|อำเภอ|เขต|แขวง|ตำบล|กรุงเทพ|นคร|เชียง|ภูเก็ต|ขอนแก่น|ชลบุรี|ระยอง|สงขลา)/.test(s)) {
     s = s.replace(/(?<!\d)(\d{5})(?!\d)/g, (m) => [...m].join(" "));
   }
+  s = spellNumericCodes(s);
   // Spoken Thai time is commonly written as 14.30 น. Convert the dot form to
   // the colon form only when a time marker follows, so prices/decimals stay
   // decimals (14.30 บาท must remain "14 point 30").
@@ -507,7 +535,7 @@ function ensureEnglishG2P() {
 /* English words use misaki-js (the same G2P the clean teacher used for the
  * code-switch training data). Only codes/passwords are spelled out. */
 const ENGLISH_SPAN_RE = /[A-Za-z]+(?:[ '\-][A-Za-z]+)*/g;
-const CODE_TRIGGER_RE = /(?:\b(?:password|pass\s*code|passcode|verification\s*code|activation\s*code|security\s*code|product\s*code|coupon\s*code|promo\s*code|access\s*code|OTP|PIN|code)\b|รหัสผ่าน|รหัส(?:\s*(?:OTP|PIN|ยืนยัน|ตรวจสอบ|เปิดใช้งาน|สินค้า|ส่วนลด))?)\s*(?:คือ|เป็น|:|：|=|is)?\s*["“'‘]?([A-Za-z0-9][A-Za-z0-9@._\-!#$%&*+]{1,31})/giu;
+const CODE_TRIGGER_RE = /(?:\b(?:password|pass\s*code|passcode|verification\s*code|activation\s*code|security\s*code|product\s*code|coupon\s*code|promo\s*code|access\s*code|OTP|PIN|code)\b|รหัสผ่าน|รหัส(?:\s*(?:OTP|PIN|ยืนยัน|ตรวจสอบ|เปิดใช้งาน|สินค้า|ส่วนลด))?(?:\s*ของ(?:คุณ|ท่าน|ลูกค้า)(?=\s*(?:คือ|เป็น|[:：=])))?)\s*(?:คือ|เป็น|:|：|=|is)?\s*["“'‘]?([A-Za-z0-9][A-Za-z0-9@._\-!#$%&*+]{1,31})/giu;
 const CODE_STOPWORDS = new Set([
   "please", "is", "are", "was", "not", "wrong", "incorrect", "expired",
   "reset", "change", "forgot", "required", "correct", "your", "the"
@@ -567,13 +595,14 @@ function phonemesForPlainText(text, g2p, englishG2P) {
   return out.replace(/\s+/g, " ").trim();
 }
 
-async function idsForTypedText(text) {
+async function idsForTypedText(text, allowNames = true) {
   const preset = presetForText(text);
   if (preset && promptText(preset, selectedVoice) === text) return promptIds(preset, selectedVoice);
   await ensureVocab();
   await ensureG2P();
   const speechText = normalizeForSpeech(text);
   if (/[A-Za-z]/.test(speechText)) await ensureEnglishG2P();
+  if (!allowNames) return idsFromDictionary(speechText);
   await ensureOovFallback(speechText);
   if (cleanG2P.isStandaloneName(speechText)) {
     const ph = cleanG2P.convertStandaloneName(speechText);
@@ -582,7 +611,17 @@ async function idsForTypedText(text) {
     ids.push(0);
     if (ids.length > 2) return ids;
   }
+  return idsForSpeechText(speechText);
+}
 
+// Dictionary reading only, even when an earlier text has loaded the name parser.
+function idsFromDictionary(speechText) {
+  const fallback = cleanG2P.oovFallback;
+  cleanG2P.setOovFallback(null);
+  try { return idsForSpeechText(speechText); } finally { cleanG2P.setOovFallback(fallback); }
+}
+
+function idsForSpeechText(speechText) {
   let phonemes = "";
   let last = 0;
   for (const span of collectCodeSpans(speechText)) {
@@ -602,6 +641,44 @@ async function idsForTypedText(text) {
   ids.push(0);
   if (ids.length <= 2) throw new Error("ไม่พบข้อความที่อ่านออกเสียงได้ — ลองพิมพ์ข้อความไทยหรืออังกฤษ");
   return ids;
+}
+
+// Phrase breaks are rules, not model weights: long text is split into phrases,
+// each phrase is synthesised on its own, and the parts are joined with a short gap.
+function ensurePhraseSplitter() {
+  if (phraseSplitter) return Promise.resolve(phraseSplitter);
+  if (!phraseSplitterPromise) {
+    phraseSplitterPromise = (async () => {
+      const g2p = await ensureG2P();
+      const mod = await import(new URL("phrase-split.js?v=20261229-2", document.baseURI).href);
+      const syllables = (s) => Math.max(1, (g2p.convert(s).match(/[↑↓→↗↘]/g) || []).length + (s.match(/[A-Za-z]{3,}/g) || []).length);
+      phraseSplitter = {
+        split: (text) => mod.splitPhrases(text, { tokenize: (s) => g2p.tokenizer.tokenize(s), syllables }),
+        createJoiner: mod.createJoiner,
+        concatSamples: mod.concatSamples
+      };
+      return phraseSplitter;
+    })().catch((err) => { phraseSplitterPromise = null; throw err; });
+  }
+  return phraseSplitterPromise;
+}
+
+async function phraseIdsForTypedText(text) {
+  const splitter = await ensurePhraseSplitter();
+  // Normalise first: phone numbers and postcodes are recognised from the words around them.
+  // A line break always starts a new phrase.
+  const phrases = text.split(/\n+/).filter((line) => line.trim()).flatMap((line) => splitter.split(normalizeForSpeech(line)));
+  if (phrases.length < 2) return [await idsForTypedText(text)];
+  // A short phrase without spaces looks like a proper name to the G2P. Decide from the
+  // whole text, so that a phrase is read the same way as before it was split.
+  const out = [];
+  if (cleanG2P.needsOovFallback(phrases.join(" "))) {
+    await ensureOovFallback(phrases.join(" "));
+    for (const phrase of phrases) out.push(await idsForTypedText(phrase));
+    return out;
+  }
+  for (const phrase of phrases) out.push(await idsForTypedText(phrase, false));
+  return out;
 }
 
 /* ── ONNX stateful streaming + WAV output ───────────────────────────── */
@@ -644,18 +721,134 @@ function encodeWav(samples, sampleRate = 24000) {
   return new Blob([buffer], { type: "audio/wav" });
 }
 
+async function synthesizeIds(ids, voiceVec) {
+  const states = initStates();
+  let pos = 0;
+  let chunk = 36;
+  const chunks = [];
+  let totalSamples = 0;
+  while (pos < ids.length) {
+    const commit = Math.min(chunk, ids.length - pos);
+    const windowIds = ids.slice(pos, Math.min(ids.length, pos + commit + 8));
+    const feeds = {
+      phoneme_chunk: new ortLib.Tensor("int64", BigInt64Array.from(windowIds, (x) => BigInt(x)), [1, windowIds.length]),
+      voice_vec: voiceVec,
+      commit_len: new ortLib.Tensor("int64", BigInt64Array.from([BigInt(commit)]), [1])
+    };
+    for (const name of Object.keys(states)) feeds[name] = states[name];
+    const out = await session.run(feeds);
+    const audioTensor = out.audio_chunk;
+    if (!audioTensor) throw new Error("ONNX ไม่ได้คืน audio_chunk");
+    const samples = new Float32Array(audioTensor.data);
+    chunks.push(samples);
+    totalSamples += samples.length;
+    for (const [name] of STATE_SPECS) {
+      const next = out[`new_${name}`];
+      if (next) states[name] = next;
+    }
+    pos += commit;
+    chunk += 8;
+  }
+  const merged = new Float32Array(totalSamples);
+  let offset = 0;
+  for (const part of chunks) { merged.set(part, offset); offset += part.length; }
+  return merged;
+}
+
+/* ── Play while generating ──────────────────────────────────────────── */
+// Finished phrases are queued on the Web Audio clock. The <audio> element takes over for
+// replay once the whole WAV exists. Pausing suspends the clock, so nothing is skipped.
+const stream = { active: false, done: false, paused: false, nodes: [], segments: [], nextAt: 0, seconds: 0, timer: null };
+
+function streamPosition() {
+  const now = audioCtx.currentTime;
+  let pos = 0;
+  for (const seg of stream.segments) if (seg.at <= now) pos = seg.offset + Math.min(seg.length, now - seg.at);
+  return pos;
+}
+
+function streamStart() {
+  streamStop();
+  if (!setupAudioGraph()) return false;
+  if (ui.audio) ui.audio.pause();
+  if (useAudio) useAudio.pause();
+  setActiveUseButton(null);
+  Object.assign(stream, { active: true, done: false, paused: false, nodes: [], segments: [], nextAt: 0, seconds: 0 });
+  audioCtx.resume().catch(() => {});
+  setWaveReady(true);
+  setPlayIcon(true);
+  startWave();
+  stream.timer = window.setInterval(() => {
+    if (ui.waveCurrent) ui.waveCurrent.textContent = formatTime(streamPosition());
+    // The browser may block sound until the next click: show "play" instead of pretending.
+    setPlayIcon(audioCtx.state === "running" && !stream.paused);
+    if (stream.done && audioCtx.currentTime >= stream.nextAt) streamStop();
+  }, 150);
+  return true;
+}
+
+function streamPush(samples) {
+  if (!stream.active || !samples.length) return;
+  const buffer = audioCtx.createBuffer(1, samples.length, 24000);
+  buffer.copyToChannel(samples, 0);
+  const node = audioCtx.createBufferSource();
+  node.buffer = buffer;
+  node.connect(analyser);
+  const at = Math.max(stream.nextAt, audioCtx.currentTime + 0.03);
+  node.start(at);
+  stream.nodes.push(node);
+  stream.segments.push({ at, offset: stream.seconds, length: buffer.duration });
+  stream.nextAt = at + buffer.duration;
+  stream.seconds += buffer.duration;
+  if (ui.waveDuration) ui.waveDuration.textContent = formatTime(stream.seconds);
+}
+
+function streamStop() {
+  if (!stream.active) return;
+  stream.active = false;
+  window.clearInterval(stream.timer);
+  for (const node of stream.nodes) { try { node.stop(); } catch (err) { /* already ended */ } node.disconnect(); }
+  stream.nodes = [];
+  setPlayIcon(false);
+  stopWaveAnim();
+  if (ui.waveCurrent) ui.waveCurrent.textContent = "0:00";
+}
+
+function streamPause() {
+  if (!stream.active || stream.paused) return;
+  stream.paused = true;
+  audioCtx.suspend();
+  setPlayIcon(false);
+  stopWaveAnim();
+}
+
+function streamToggle() {
+  if (!stream.paused && audioCtx.state === "running") { streamPause(); return; }
+  stream.paused = false;
+  if (useAudio) useAudio.pause();
+  setActiveUseButton(null);
+  audioCtx.resume().catch(() => {});
+  setPlayIcon(true);
+  startWave();
+}
+
 async function generateSelected() {
-  if (generating) return;
   if (!ui.input) return;
   const rawText = ui.input.value.trim();
   if (!rawText) {
-    setStatus("พิมพ์ข้อความไทยก่อน (ไม่เกิน 200 ตัวอักษร) หรือเลือกตัวอย่าง");
+    setStatus(`พิมพ์ข้อความไทยก่อน (ไม่เกิน ${MAX_CHARS_LABEL} ตัวอักษร) หรือเลือกตัวอย่าง`);
     return;
   }
   if (Array.from(rawText).length > MAX_CHARS) {
-    setStatus(`กรุณาย่อข้อความให้ไม่เกิน ${MAX_CHARS} ตัวอักษร`);
+    setStatus(`กรุณาย่อข้อความให้ไม่เกิน ${MAX_CHARS_LABEL} ตัวอักษร`);
     return;
   }
+  // Must happen inside the click, before any await, or browsers keep the sound blocked.
+  if (setupAudioGraph() && audioCtx.state === "suspended") audioCtx.resume().catch(() => {});
+  const run = ++generationRun;  // a newer run, or clearOutput(), cancels this one
+  const cancelled = () => run !== generationRun;
+  while (generating) await new Promise((resolve) => setTimeout(resolve, 10));
+  if (cancelled()) return;
   generating = true;
   ui.generate.disabled = true;
   const originalLabel = ui.generate.innerHTML;
@@ -663,72 +856,66 @@ async function generateSelected() {
   try {
     setStatus("กำลังโหลดโมเดล (ถ้ายังไม่ได้โหลด)…");
     await ensureLoaded();
+    if (cancelled()) return;
     setStatus("กำลังเตรียมข้อความบนเครื่องนี้…");
     if (ui.text) ui.text.textContent = rawText;
-    let ids;
+    const t0 = performance.now();
+    let phraseIds;
     try {
-      ids = await idsForTypedText(rawText);
+      phraseIds = await phraseIdsForTypedText(rawText);
     } catch (err) {
-      setStatus(`เตรียมข้อความไม่สำเร็จ: ${err.message}`);
+      if (!cancelled()) setStatus(`เตรียมข้อความไม่สำเร็จ: ${err.message}`);
       return;
     }
-    setStatus("กำลังสร้างเสียงบนเครื่องนี้ (WebAssembly, single thread)…");
-    await new Promise((resolve) => setTimeout(resolve, 20));  // let the status paint
-    const states = initStates();
+    if (cancelled()) return;
+    clearOutput(false);  // the previous result is replaced from here on
+    lastGeneratedText = ui.input.value;
+    const total = phraseIds.length;
     const voiceVec = new ortLib.Tensor("float32", voiceData[selectedVoice], [1, 224]);
-    let pos = 0;
-    let chunk = 36;
-    let firstChunkMs = null;
-    const chunks = [];
-    let totalSamples = 0;
-    const t0 = performance.now();
-    while (pos < ids.length) {
-      const commit = Math.min(chunk, ids.length - pos);
-      const windowIds = ids.slice(pos, Math.min(ids.length, pos + commit + 8));
-      const feeds = {
-        phoneme_chunk: new ortLib.Tensor("int64", BigInt64Array.from(windowIds, (x) => BigInt(x)), [1, windowIds.length]),
-        voice_vec: voiceVec,
-        commit_len: new ortLib.Tensor("int64", BigInt64Array.from([BigInt(commit)]), [1])
-      };
-      for (const name of Object.keys(states)) feeds[name] = states[name];
-      const out = await session.run(feeds);
-      const audioTensor = out.audio_chunk;
-      if (!audioTensor) throw new Error("ONNX ไม่ได้คืน audio_chunk");
-      const samples = new Float32Array(audioTensor.data);
-      if (firstChunkMs === null) firstChunkMs = performance.now() - t0;
-      chunks.push(samples);
-      totalSamples += samples.length;
-      for (const [name] of STATE_SPECS) {
-        const next = out[`new_${name}`];
-        if (next) states[name] = next;
+    const { createJoiner, concatSamples } = await ensurePhraseSplitter();
+    if (cancelled()) return;
+    const joiner = createJoiner(24000);
+    const parts = [];
+    let wallMs = 0;
+    let startMs = null;
+    const streaming = streamStart();
+    for (let i = 0; i < total; i++) {
+      const t = performance.now();
+      const samples = joiner.push(await synthesizeIds(phraseIds[i], voiceVec), i === total - 1);
+      wallMs += performance.now() - t;
+      if (cancelled()) return;
+      parts.push(samples);
+      if (streaming) streamPush(samples);
+      if (startMs === null) {
+        startMs = performance.now() - t0;
+        if (total > 1) setStatus("เล่นวรรคแรกแล้ว — กำลังสร้างส่วนที่เหลือต่อ ปุ่มดาวน์โหลดจะเปิดเมื่อครบ");
       }
-      pos += commit;
-      chunk += 8;
+      if (total > 1) {
+        ui.generate.textContent = `กำลังสร้าง ${i + 1}/${total} วรรค…`;
+        await new Promise((resolve) => setTimeout(resolve, 0));  // keep the page responsive
+        if (cancelled()) return;
+      }
     }
-    const wallMs = performance.now() - t0;
-    const merged = new Float32Array(totalSamples);
-    let offset = 0;
-    for (const part of chunks) { merged.set(part, offset); offset += part.length; }
-    const wav = encodeWav(merged, 24000);
-    if (lastUrl) URL.revokeObjectURL(lastUrl);
-    lastUrl = URL.createObjectURL(wav);
+    stream.done = true;
+    const merged = concatSamples(parts);
+    lastUrl = URL.createObjectURL(encodeWav(merged, 24000));
     lastDownloadName = `capy-nano-tts-${voiceMeta(selectedVoice).name}.wav`;
     setDownloadReady(true);
     ui.audio.src = lastUrl;
-    if (ui.waveCurrent) ui.waveCurrent.textContent = "0:00";
-    if (ui.waveDuration) ui.waveDuration.textContent = "0:00";
     setWaveReady(true);
     ui.audio.load();
-    ui.audio.play().catch(() => {});
-    const audioSec = totalSamples / 24000;
+    if (!streaming) ui.audio.play().catch(() => {});
+    const audioSec = merged.length / 24000;
     const rtf = audioSec / (wallMs / 1000);
     ui.time.textContent = wallMs.toFixed(0);
     ui.audioSec.textContent = audioSec.toFixed(2);
     ui.rtf.textContent = `${rtf.toFixed(0)}×`;
-    lastGeneratedText = rawText;
-    setStatus(`สร้างเสียงบนเครื่องนี้ใน ${wallMs.toFixed(0)} ms — ยาว ${audioSec.toFixed(2)} วินาที (${rtf.toFixed(0)}× เรียลไทม์, first chunk ${firstChunkMs.toFixed(1)} ms)`);
+    setStatus(`สร้างครบแล้ว ดาวน์โหลดได้ — เสียงยาว ${audioSec.toFixed(2)} วินาที ใช้เวลาสร้าง ${wallMs.toFixed(0)} ms (${rtf.toFixed(0)}× เรียลไทม์, เริ่มเล่นหลัง ${startMs.toFixed(0)} ms)`);
   } catch (err) {
-    setStatus(`เกิดข้อผิดพลาด: ${err.message}`);
+    if (!cancelled()) {
+      clearOutput();  // no half-finished audio and no download
+      setStatus(`เกิดข้อผิดพลาด: ${err.message}`);
+    }
     console.error(err);
   } finally {
     generating = false;
@@ -781,6 +968,7 @@ if (ui.download) {
 
 if (ui.wavePlay && ui.audio) {
   ui.wavePlay.addEventListener("click", async () => {
+    if (stream.active) { streamToggle(); return; }
     if (!ui.audio.src) return;
     if (ui.audio.paused) {
       try { await ui.audio.play(); } catch (err) { setStatus(`เล่นเสียงไม่สำเร็จ: ${err.message}`); }
@@ -789,10 +977,10 @@ if (ui.wavePlay && ui.audio) {
     }
   });
   ui.audio.addEventListener("play", () => { if (useAudio) useAudio.pause(); setActiveUseButton(null); setPlayIcon(true); startWave(); });
-  ui.audio.addEventListener("pause", () => { setPlayIcon(false); stopWaveAnim(); });
+  ui.audio.addEventListener("pause", () => { if (stream.active) return; setPlayIcon(false); stopWaveAnim(); });
   ui.audio.addEventListener("ended", () => { setPlayIcon(false); stopWaveAnim(); if (ui.waveCurrent) ui.waveCurrent.textContent = "0:00"; });
   ui.audio.addEventListener("loadedmetadata", () => { if (ui.waveDuration) ui.waveDuration.textContent = formatTime(ui.audio.duration); });
-  ui.audio.addEventListener("timeupdate", () => { if (ui.waveCurrent) ui.waveCurrent.textContent = formatTime(ui.audio.currentTime); });
+  ui.audio.addEventListener("timeupdate", () => { if (ui.waveCurrent && !stream.active) ui.waveCurrent.textContent = formatTime(ui.audio.currentTime); });
 }
 
 /* One player at a time. */
