@@ -6,7 +6,7 @@
   "author": "Chatchai Wangwiwattana / Mark Digital Academy",
   "base_model": "Chotu-TTS v0.3 (KingNish) — Apache-2.0",
   "teacher": "MakHamTTS Kokoro-82M Thai (PyThaiNLP) — Apache-2.0; E13 rows: MaFaiTTS-v1 (PyThaiNLP) — Apache-2.0",
-  "training_text": "v0.2.3 lineage (MakHamTTS-dataset CC-BY-4.0 + own templates) + E13 MaFaiTTS-v1 rows (dataset CC-BY-SA-4.0; 296 clips x5 + 6,524 base replay); v0.2.5 uses the same corpus for a vocoder-only fine-tune with -8 dB female target HF shelf (no new text corpus)",
+  "training_text": "v0.2.3 lineage (MakHamTTS-dataset CC-BY-4.0 + own templates) + E13 MaFaiTTS-v1 (Apache-2.0) teacher outputs: 296 clips x5 + 6,524 base replay; MaFaiTTS-v1-dataset not used directly; v0.2.5 adds a vocoder-only fine-tune with -8 dB female HF shelf (no new text corpus)",
   "task": "Thai text-to-speech, two voices",
   "params": 804671,
   "sample_rate": 24000,
@@ -48,7 +48,7 @@
   "license_code": "Apache-2.0",
   "license_weights": "Apache-2.0",
   "license_onnx": "Apache-2.0",
-  "license_dataset": "MakHamTTS-dataset: CC-BY-4.0 (attribution required); MaFaiTTS-v1-dataset: CC-BY-SA-4.0 (attribution + share-alike)",
+  "license_dataset": "MakHamTTS-dataset: CC-BY-4.0 (attribution required). MaFaiTTS-v1 model: Apache-2.0 (its upstream CC-BY-SA-4.0 dataset was not used directly).",
   "browser_demo": "https://redeian.github.io/capy-nano-tts/#voices",
   "source_training_note": "v0.2 baseline: no Wayu, TSync2, OmniVoice or old Capy v0.1 checkpoint. v0.2.1/v0.2.2 add 1,694 own-authored code-switch clips using MakHamTTS + misaki-js; no additional third-party speech/text corpus.",
   "code_switch_preview": {
@@ -165,5 +165,6 @@
       "note": "B4 (-10 dB) regressed versus B3 in these proxies and was not selected."
     }
   },
-  "v025_note": "v0.2.5 = v0.2.4 + B3 female-only HF shelf -8 dB vocoder fine-tune (predictor frozen, 4,000 vocoder-only steps across B1-B3) + frontend normalization fixes. Default browser voice is clean_male. No new dependency, no Vocos/Mini-Vocos, no distillation. v0.2.4 full benchmark is retained as baseline only; v0.2.5 uses a smaller held-out evaluation."
+  "v025_note": "v0.2.5 = v0.2.4 + B3 female-only HF shelf -8 dB vocoder fine-tune (predictor frozen, 4,000 vocoder-only steps across B1-B3) + frontend normalization fixes. Default browser voice is clean_male. No new dependency, no Vocos/Mini-Vocos, no distillation. v0.2.4 full benchmark is retained as baseline only; v0.2.5 uses a smaller held-out evaluation.",
+  "license_note": "v0.2.4/v0.2.5 code+weights Apache-2.0. E13 used outputs of the Apache-2.0 MaFaiTTS-v1 model (only 296 clips x5); no MaFaiTTS-v1-dataset audio/text was used directly. Attribution in NOTICE.md. Provenance assessment, not legal advice."
 }

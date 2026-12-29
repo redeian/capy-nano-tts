@@ -33,7 +33,7 @@
 
 ## ทำไมต้อง Capy Nano v0.2?
 
-- **clean license** — โมเดล, code, site, docs และ weights อยู่ภายใต้ **Apache‑2.0**; ใช้ Chotu‑TTS v0.3 (Apache‑2.0) เป็น base, MakHamTTS Kokoro‑82M (Apache‑2.0) เป็น teacher หลัก; ข้อมูล E13 เพิ่มจาก MaFaiTTS-v1 (Apache‑2.0) + MaFaiTTS-v1-dataset (CC‑BY‑SA‑4.0); ข้อมูลข้อความฝึกจาก MakHamTTS-dataset (CC‑BY‑4.0, attribution required) และเทมเพลตของเราเอง
+- **clean license** — โมเดล, code, site, docs และ weights อยู่ภายใต้ **Apache‑2.0**; ใช้ Chotu‑TTS v0.3 (Apache‑2.0) เป็น base, MakHamTTS Kokoro‑82M (Apache‑2.0) เป็น teacher หลัก; ข้อมูล E13 เพิ่มจาก MaFaiTTS-v1 (Apache‑2.0; ใช้ model outputs ไม่ได้ใช้ dataset โดยตรง); ข้อมูลข้อความฝึกจาก MakHamTTS-dataset (CC‑BY‑4.0, attribution required) และเทมเพลตของเราเอง
 - **เล็กมาก** — 804,671 พารามิเตอร์, **0.99 MB** streaming ONNX INT8_MIN
 ขนาดใกล้เคียงภาพถ่ายหนึ่งรูปในมือถือ
 - **เร็วมาก** — **205× contact median** (หญิง, v0.2.4 benchmark) บน Apple M4 CPU 4 thread;

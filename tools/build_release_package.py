@@ -64,7 +64,8 @@ Model SHA-256: `4e7fd0e39d0f02c5d531dd57c99847c2da1a2354691844a0677cc30bf65490e5
   ASR proxy and informal owner listening; no full v0.2.4 benchmark re-run. Results are in
   `V025_B3_HF.md`.
 - v0.2.5 is the v0.2.4 / E13 MaFai warm-start step49000 checkpoint with vocoder-only
-  fine-tuning. MaFaiTTS-v1 dataset is CC-BY-SA-4.0 (attribution/share-alike obligations);
+  fine-tuning. E13 audio came from the Apache-2.0 **MaFaiTTS-v1 model** (model outputs
+  only; its upstream `MaFaiTTS-v1-dataset` CC-BY-SA-4.0 was not used directly).
   MakHamTTS-dataset text is CC-BY-4.0 (attribution).
 - No Xajja, Wayu, Pruksa, Vocos or Mini-Vocos training data/weights are added. Pruksa is
   an ASR evaluation proxy only.
