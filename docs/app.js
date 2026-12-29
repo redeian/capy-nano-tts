@@ -843,3 +843,12 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 } else {
   revealEls.forEach((el) => el.classList.add("is-visible"));
 }
+
+/* Cache static assets for fast repeat visits (first install still downloads once). */
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("sw.js", { scope: "./" }).catch((err) => {
+      console.warn("Service worker registration failed:", err);
+    });
+  });
+}
