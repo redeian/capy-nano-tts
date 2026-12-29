@@ -1,6 +1,10 @@
 # Capy Nano TTS v0.2.4 — 0.99 MB per-row INT8 release (2026-12-26)
 
-**Current default model is the 0.99 MB ONNX INT8 per-row model** exported from the
+> **Historical release.** The current default is v0.2.5 (B3 female HF -8 dB vocoder
+> fine-tune + INT8_MIN, 992,441 bytes): see
+> [`V025_B3_HF.md`](V025_B3_HF.md). This file documents v0.2.4 only.
+
+**The v0.2.4 default model was the 0.99 MB ONNX INT8 per-row model** exported from the
 E13 MaFai warm-start step49000 checkpoint. The previous v0.2.3 3.69 MB FP32 ONNX
 remains archived in the v0.2.3 release.
 

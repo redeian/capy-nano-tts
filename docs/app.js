@@ -9,7 +9,7 @@ const ORT_WASM = new URL("vendor/onnxruntime-web/", document.baseURI).href;
 const MISAKI_JS_URL = new URL("vendor/misaki-js/src/index.js", document.baseURI).href;
 const MISAKI_DATA_URL = new URL("vendor/misaki-js/data/", document.baseURI).href;
 const MAX_CHARS = 200;
-const AUDIO_CACHE_VERSION = "20261226-v024-int8";
+const AUDIO_CACHE_VERSION = "20261229-v025-int8";
 const VOICE_META = [
   { id: 0, name: "clean_female", label: "หญิงใส", gender: "female" },
   { id: 1, name: "clean_male", label: "ชายหนุ่มใส", gender: "male" }
@@ -49,7 +49,7 @@ const ui = {
 let prompts = {};
 let promptLoadPromise = null;
 let selectedPrompt = "queue";
-let selectedVoice = 0;
+let selectedVoice = 1; // website default: clean_male (ชายหนุ่มใส); switchable to clean_female
 let lastGeneratedText = "";
 let ortLib = null;
 let session = null;
@@ -378,7 +378,7 @@ function ensureLoaded() {
     ortLib.env.wasm.wasmPaths = ORT_WASM;
     ortLib.env.wasm.numThreads = 1;
     ortLib.env.logLevel = "error";
-    setStatus("กำลังโหลดโมเดล INT8 0.99 MB และเสียง…");
+    setStatus("กำลังโหลดโมเดล INT8_MIN 0.99 MB และเสียง…");
     const [sess, ...voiceBufs] = await Promise.all([
       ortLib.InferenceSession.create(MODEL_URL, { executionProviders: ["wasm"], graphOptimizationLevel: "all" }),
       ...VOICE_META.map((v) => fetch(`model/voices/${v.name}.bin`).then((r) => {
@@ -400,10 +400,21 @@ function ensureLoaded() {
 /* ── Text front end: clean FastThaiG2P in the browser ──────────────── */
 function normalizeForSpeech(text) {
   let s = text.normalize("NFC").replace(/[\u200B-\u200D\uFEFF]/g, "");
+  // Phone numbers written with spaces are common in Thai input. Convert the
+  // digit groups to the hyphenated form understood by the MakHam normalizer,
+  // but only in an explicit phone context (never for prices or order numbers).
+  s = s.replace(
+    /((?:โทร(?:ศัพท์)?|เบอร์|ติดต่อ|call|tel)\s*[:.]?\s*)(0\d{1,2})[\s-]?(\d{3})[\s-]?(\d{4})(?!\d)/gi,
+    (m, prefix, a, b, c) => prefix + a + "-" + b + "-" + c
+  );
   // Thai postcodes must be spoken digit-by-digit: 1 0 3 3 0, not as one big integer.
-  if (/(รหัสไปรษณีย์|ที่อยู่|ส่งของมาที่|จัดส่ง)/.test(s)) {
+  if (/(รหัสไปรษณีย์|ที่อยู่|ส่งของมาที่|จัดส่ง|จังหวัด|อำเภอ|เขต|แขวง|ตำบล|กรุงเทพ|นคร|เชียง|ภูเก็ต|ขอนแก่น|ชลบุรี|ระยอง|สงขลา)/.test(s)) {
     s = s.replace(/(?<!\d)(\d{5})(?!\d)/g, (m) => [...m].join(" "));
   }
+  // Spoken Thai time is commonly written as 14.30 น. Convert the dot form to
+  // the colon form only when a time marker follows, so prices/decimals stay
+  // decimals (14.30 บาท must remain "14 point 30").
+  s = s.replace(/\b([01]?\d|2[0-3])\.([0-5]\d)(?=\s*(?:น\.|นาฬิกา))/g, (m, h, mi) => h + ":" + mi);
   return s.replace(/\s+/g, " ").trim();
 }
 

@@ -176,5 +176,7 @@
   ],
   "model": "capy_nano_tts_stream_int8_min_perrow.onnx",
   "chunk_init": 36,
-  "note": "Regenerated 2026-12-26 with the shipped 0.99 MB per-row INT8 model (chunk_init=36)."
+  "note": "Regenerated 2026-12-29 with the shipped v0.2.5 0.99 MB INT8_MIN model (chunk_init=36); website default voice clean_male.",
+  "default_voice": "clean_male",
+  "model_version": "0.2.5"
 }

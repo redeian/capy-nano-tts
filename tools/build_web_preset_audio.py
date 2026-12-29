@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Regenerate docs/audio preset MP3s from the shipped 0.99 MB ONNX model.
+"""Regenerate docs/audio preset MP3s from the shipped 0.99 MB INT8_MIN ONNX model.
 
 Uses prompt_ids.json (same phoneme IDs as the browser) with chunk_init=36 and +8 per step,
 matching docs/app.js. Requires onnxruntime, numpy and ffmpeg.
@@ -72,7 +72,7 @@ def main():
     m["files"] = merged
     m["model"] = "capy_nano_tts_stream_int8_min_perrow.onnx"
     m["chunk_init"] = 36
-    m["note"] = "Regenerated 2026-12-26 with the shipped 0.99 MB per-row INT8 model (chunk_init=36)."
+    m["note"] = "Regenerated 2026-12-29 with the shipped v0.2.5 0.99 MB INT8_MIN model (chunk_init=36); website default voice clean_male."
     args.manifest.write_text(json.dumps(m, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("wrote", len(files), "mp3 files")
 

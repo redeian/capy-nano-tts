@@ -1,30 +1,32 @@
 {
   "name": "Capy Nano TTS",
-  "version": "0.2.4",
-  "release_date": "2026-12-26",
-  "release_status": "v0.2.4 — 0.99 MB per-row INT8 ONNX; E13 MaFai warm-start step49000; GitHub release v0.2.4; no human MOS",
+  "version": "0.2.5",
+  "release_date": "2026-12-29",
+  "release_status": "v0.2.5 — B3 female HF -8 dB vocoder fine-tune + INT8_MIN 0.99 MB ONNX; default web voice clean_male; no human MOS",
   "author": "Chatchai Wangwiwattana / Mark Digital Academy",
   "base_model": "Chotu-TTS v0.3 (KingNish) — Apache-2.0",
   "teacher": "MakHamTTS Kokoro-82M Thai (PyThaiNLP) — Apache-2.0; E13 rows: MaFaiTTS-v1 (PyThaiNLP) — Apache-2.0",
-  "training_text": "v0.2.3 lineage (MakHamTTS-dataset CC-BY-4.0 + own templates) + E13 MaFaiTTS-v1 rows (dataset CC-BY-SA-4.0; 296 clips x5 + 6,524 base replay)",
+  "training_text": "v0.2.3 lineage (MakHamTTS-dataset CC-BY-4.0 + own templates) + E13 MaFaiTTS-v1 rows (dataset CC-BY-SA-4.0; 296 clips x5 + 6,524 base replay); v0.2.5 uses the same corpus for a vocoder-only fine-tune with -8 dB female target HF shelf (no new text corpus)",
   "task": "Thai text-to-speech, two voices",
-  "params": 806015,
+  "params": 804671,
   "sample_rate": 24000,
   "channels": 1,
   "checkpoint": "capy_nano_tts.pt",
-  "checkpoint_bytes": 3630039,
+  "checkpoint_bytes": 3625815,
   "checkpoint_mb": 3.63,
-  "sha256": "5bec7c54d258551cb4ab6b6e5606802d9a52de064a4f58de9ec469a200bb551d",
+  "sha256": "532d883447f0bf2e3ae19616c44ad0ba2d54761aa056ff29edd7185e81216280",
   "voices": [
     {
       "id": 0,
       "name": "clean_female",
-      "gender": "female"
+      "gender": "female",
+      "default_web": false
     },
     {
       "id": 1,
       "name": "clean_male",
-      "gender": "male"
+      "gender": "male",
+      "default_web": true
     }
   ],
   "training_data_clips": 6524,
@@ -78,16 +80,32 @@
     "trigger": "standalone Thai name or Thai OOV split; normal sentences unchanged",
     "details": "V023_NAME_G2P.md"
   },
-  "deployment_model": "0.99 MB ONNX INT8 per-row (E13 MaFai warm-start step49000); chunk_init=36, chunk_step=8",
+  "deployment_model": "0.99 MB ONNX INT8_MIN (B3 female HF -8 dB vocoder fine-tune from E13 MaFai warm-start step49000); chunk_init=36, chunk_step=8; default browser voice clean_male",
   "onnx_streaming_int8_min_perrow": {
     "path": "docs/model/capy_nano_tts_stream_int8_min_perrow.onnx",
-    "bytes": 993217,
-    "mb": 0.993,
-    "sha256": "036ad6137935a5f79fd70d9ae2528b9cee018eb988cb660415a041a65e3e15e9",
+    "bytes": 992441,
+    "mb": 0.992,
+    "sha256": "4e7fd0e39d0f02c5d531dd57c99847c2da1a2354691844a0677cc30bf65490e5",
     "chunk_init": 36,
     "chunk_step": 8,
     "lookahead": 8,
-    "note": "v0.2.4 default web/demo model from E13 MaFai warm-start step49000; per-row INT8; requires chunk_init=36.",
+    "note": "v0.2.5 default web/demo model: B3 female HF -8 dB vocoder-only fine-tune of v0.2.4/E13 step49000, exported with the standard Chotu exporter to INT8_MIN (not v0.2.4 per-row noise/creak quantization). Requires chunk_init=36; no new runtime dependency.",
+    "format": "ONNX stateful streaming, INT8_MIN hybrid (11 INT8 tables, 86 FP16 tables); filename retained for v0.2.4 compatibility"
+  },
+  "onnx_streaming_fp32_v023_legacy": {
+    "path": "docs/model/capy_nano_tts_stream_fp32.onnx",
+    "bytes": 3689793,
+    "mb": 3.69,
+    "sha256": "85312ce3b50277953783e257f113b03323b63e90032b43e59343734c5d57c842",
+    "note": "FP32 streaming ONNX from v0.2.3 single duration-head adapter; 9 state tensors; archived legacy — current browser demo uses the 0.99 MB v0.2.5 INT8_MIN file."
+  },
+  "v024_int8_note": "v0.2.4 historical: 0.99 MB per-row INT8 (993,217 bytes). v0.2.5 instead uses the standard exporter INT8_MIN hybrid (992,441 bytes); the filename is retained for compatibility.",
+  "default_web_voice": "clean_male",
+  "v024_int8_benchmark": {
+    "description": "v0.2.4 full benchmark (Pruksa-Stream, voice 0, per-row INT8, chunk_init=36). Retained as a baseline; not re-run for v0.2.5.",
+    "path": "v0.2.4 release: docs/model/capy_nano_tts_stream_int8_min_perrow.onnx",
+    "bytes": 993217,
+    "sha256": "036ad6137935a5f79fd70d9ae2528b9cee018eb988cb660415a041a65e3e15e9",
     "pruksa_v2_22": {
       "mean_cer": 0.15904,
       "weighted_cer": 0.16489,
@@ -100,12 +118,52 @@
       "english_words30_mean_cer": 0.5987
     }
   },
-  "onnx_streaming_fp32_v023_legacy": {
-    "path": "docs/model/capy_nano_tts_stream_fp32.onnx",
-    "bytes": 3689793,
-    "mb": 3.69,
-    "sha256": "85312ce3b50277953783e257f113b03323b63e90032b43e59343734c5d57c842",
-    "note": "FP32 streaming ONNX from v0.2.3 single duration-head adapter; 9 state tensors; archived legacy — current browser demo uses the 0.99 MB v0.2.4 INT8 per-row file."
+  "v025_metrics": {
+    "scope": "Small held-out 16 prompts (8 female + 8 male) and 3 long prompts; Pruksa-Stream ASR proxy. Not the v0.2.4 full benchmark sets.",
+    "heldout_16": {
+      "base_v024_pytorch": 0.0333,
+      "b1_pytorch": 0.0326,
+      "b2_pytorch": 0.0173,
+      "b3_pytorch": 0.0173,
+      "b3_onnx_fp32_ci36": 0.0269,
+      "b3_onnx_int8_ci36": 0.0309,
+      "b3_onnx_int8_min_ci36": 0.0325,
+      "b3_pytorch_female": 0.0094,
+      "b3_pytorch_male": 0.0253,
+      "b3_onnx_int8_min_female": 0.022,
+      "b3_onnx_int8_min_male": 0.043,
+      "note": "The shipped INT8_MIN small-set mean is 0.0325, close to the v0.2.4 base 0.0333; the B3 PyTorch 0.0173 is not the shipped file. The male INT8_MIN proxy is 0.0430; do not claim a male improvement from this metric."
+    },
+    "long_3": {
+      "base_v024_pytorch": 0.2816,
+      "b1_pytorch": 0.2545,
+      "b2_pytorch": 0.2647,
+      "b3_pytorch": 0.2635,
+      "b3_onnx_fp32_ci36": 0.2647,
+      "b3_onnx_int8_ci36": 0.2726,
+      "b3_onnx_int8_min_ci36": 0.2704
+    },
+    "female_hf_ratio_heldout_05_08": {
+      "base": [
+        0.00323,
+        0.00198
+      ],
+      "b3_pytorch": [
+        0.00064,
+        0.00047
+      ],
+      "male_b3_pytorch": [
+        0.00128,
+        0.00104
+      ]
+    },
+    "p80_frame_hop_modulation": "Did not clearly improve (female 05 base 10.06 -> B3 11.05; 08 base 7.78 -> B3 7.63). The measured gain is mainly lower female HF/brightness.",
+    "human_listening": "Informal owner listening only: B1 tiny improvement; B2/B3 crackle reduced; B3 preferred; INT8_MIN still clear; B4 rejected. No controlled MOS/human study.",
+    "b4_rejected": {
+      "heldout_16": 0.0326,
+      "long_3": 0.3042,
+      "note": "B4 (-10 dB) regressed versus B3 in these proxies and was not selected."
+    }
   },
-  "v024_int8_note": "0.99 MB per-row INT8 default; previous v0.2.3 3.69 MB FP32 model archived in v0.2.3 release; no human MOS."
+  "v025_note": "v0.2.5 = v0.2.4 + B3 female-only HF shelf -8 dB vocoder fine-tune (predictor frozen, 4,000 vocoder-only steps across B1-B3) + frontend normalization fixes. Default browser voice is clean_male. No new dependency, no Vocos/Mini-Vocos, no distillation. v0.2.4 full benchmark is retained as baseline only; v0.2.5 uses a smaller held-out evaluation."
 }

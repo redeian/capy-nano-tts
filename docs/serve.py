@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline static server for the Capy Nano TTS v0.2.4 browser demo.
+"""Offline static server for the Capy Nano TTS v0.2.5 browser demo.
 
 Run from the package root:  python3 serve.py
 Then open:                  http://127.0.0.1:8000/

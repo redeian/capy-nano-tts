@@ -1,13 +1,13 @@
 cff-version: 1.2.0
-message: "If you use Capy Nano TTS v0.2, please cite this software entry and the upstream works in REFERENCES.md / NOTICE.md."
+message: "If you use Capy Nano TTS v0.2.5, please cite this software entry and the upstream works in REFERENCES.md / NOTICE.md."
 title: "Capy Nano TTS: a 0.8M-parameter Thai-first text-to-speech model"
-version: "0.2"
+version: "0.2.5"
 type: software
 authors:
   - family-names: Wangwiwattana
     given-names: Chatchai
     affiliation: Mark Digital Academy
-date-released: "2026-12-23"
+date-released: "2026-12-29"
 repository-code: "https://github.com/redeian/capy-nano-tts"
 url: "https://redeian.github.io/capy-nano-tts/"
 license: Apache-2.0
@@ -20,14 +20,17 @@ keywords:
   - clean-license
   - two-voices
 abstract: >-
-  Capy Nano TTS v0.2 is an 806,015-parameter, 24 kHz Thai text-to-speech model with two
-  voices (clean_female and clean_male). It starts from the Apache-2.0 Chotu-TTS v0.3 base
-  and is distilled from the Apache-2.0 MakHamTTS Kokoro-82M teacher on 2,546 clean synthetic
-  clips (2.52 h) built from our own business/number/address/email templates and filtered
-  MakHamTTS-dataset texts (CC-BY-4.0, attribution). It runs on CPU with streaming ONNX FP32
-  (3.69 MB); ASR-proxy contact CER is 18.0% female / 14.3% male and Thai-10 CER is 14.75% /
-  12.52% (no human MOS). The release is Apache-2.0; dataset attribution and third-party
-  licenses remain in NOTICE.md and REFERENCES.md.
+  Capy Nano TTS v0.2.5 is an 804,671-parameter (2-voice export), 24 kHz Thai
+  text-to-speech model with two voices (clean_male is the default web voice; clean_female
+  remains selectable). It starts from the Apache-2.0 Chotu-TTS v0.3 base, is distilled
+  from the Apache-2.0 MakHamTTS Kokoro-82M teacher, and adds E13 MaFaiTTS-v1
+  (Apache-2.0 weights, CC-BY-SA-4.0 dataset) rows. v0.2.5 freezes the predictor and
+  applies a vocoder-only female HF -8 dB fine-tune; it ships a 992,441-byte INT8_MIN
+  streaming ONNX (chunk_init=36). On a small 16-prompt held-out ASR proxy, CER is 3.33%
+  for the v0.2.4 base, 1.73% for B3 PyTorch, and 3.25% for the shipped INT8_MIN; long-3
+  CER is 28.16% -> 27.04%. There is no full v0.2.4 benchmark re-run and no formal human
+  MOS. The release is Apache-2.0; dataset attribution and third-party licenses remain in
+  NOTICE.md and REFERENCES.md.
 references:
   - type: software
     title: "Chotu-TTS v0.3"
@@ -49,6 +52,18 @@ references:
       - name: PyThaiNLP
     year: 2026
     url: "https://huggingface.co/datasets/pythainlp/MakHamTTS-dataset"
+  - type: software
+    title: "MaFaiTTS-v1"
+    authors:
+      - name: PyThaiNLP
+    year: 2026
+    url: "https://huggingface.co/pythainlp/MaFaiTTS-v1"
+  - type: dataset
+    title: "MaFaiTTS-v1-dataset"
+    authors:
+      - name: PyThaiNLP
+    year: 2026
+    url: "https://huggingface.co/datasets/pythainlp/MaFaiTTS-v1-dataset"
   - type: software
     title: "FastThaiG2P"
     authors:

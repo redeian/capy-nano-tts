@@ -1,14 +1,24 @@
-# Capy Nano TTS — model card (v0.2)
+# Capy Nano TTS — model card (v0.2.5)
 
-> **v0.2.4 (2026-12-26, current default):** the shipped browser model is now the **0.99 MB per-row INT8 ONNX** `docs/model/capy_nano_tts_stream_int8_min_perrow.onnx` (E13 MaFai warm-start step49000; `chunk_init=36`, then +8 per step). The complete offline package includes voices/vocab/dependencies/demo/guides. See [V024_INT8_PERROW.md](V024_INT8_PERROW.md). v0.2.3's 3.69 MB FP32 model remains archived in the v0.2.3 release.
+> **v0.2.5 (2026-12-29, current default):** the shipped browser model is the **0.99 MB
+> INT8_MIN ONNX** `docs/model/capy_nano_tts_stream_int8_min_perrow.onnx` (992,441 bytes,
+> SHA-256 `4e7fd0e3…`). It is a **vocoder-only** fine-tune of the v0.2.4 / E13 MaFai
+> warm-start step49000 model with a **-8 dB female HF shelf** above ~4 kHz (B3);
+> the predictor is frozen and male targets are unchanged. The website default voice is
+> now **`clean_male`**; `clean_female` remains selectable. The 2-voice export has
+> **804,671 params**. Runtime requires **`chunk_init=36`**, then +8 per step. No Vocos /
+> Mini-Vocos, distillation or new runtime dependency is in the shipped path. See
+> [V025_B3_HF.md](V025_B3_HF.md). No full v0.2.4 benchmark re-run and no formal human MOS;
+> v0.2.5 uses a small held-out/long ASR proxy plus informal owner listening.
+
+> **v0.2.4 (2026-12-26, previous default):** the shipped browser model was the **0.99 MB per-row INT8 ONNX** `docs/model/capy_nano_tts_stream_int8_min_perrow.onnx` (993,217 bytes, E13 MaFai warm-start step49000; `chunk_init=36`, then +8 per step). The complete offline package includes voices/vocab/dependencies/demo/guides. See [V024_INT8_PERROW.md](V024_INT8_PERROW.md). v0.2.3's 3.69 MB FP32 model remains archived in the v0.2.3 release.
 
 > **v0.2.3 (NVDA character echo):** adds complete character-name G2P and a duration-head-only short-utterance fine-tune (3,137 params, 300 steps, lr 1e-4, 296 clips); one 3.69 MB ONNX serves all inputs. See [V023_NVDA.md](V023_NVDA.md).
 
-**Model:** Capy Nano TTS v0.2 (Thai) · **Author:** Chatchai Wangwiwattana / Mark Digital Academy · **Release date:** 2026-12-23
+**Model:** Capy Nano TTS v0.2.5 (Thai) · **Author:** Chatchai Wangwiwattana / Mark Digital Academy · **Release date:** 2026-12-29
 
-> **Code-switch preview update (2026-12-23):** the browser/ONNX files currently in
-> `docs/model/` are the **v0.2.2 code-switch preview**, not the v0.2-only weights.
-> It adds clean Thai–English code-switch data, a misaki-js English front end, and
+> **Historical code-switch preview (v0.2.2, 2026-12-23; not the current files):** the
+> v0.2.2 preview added clean Thai–English code-switch data, a misaki-js English front end, and
 > password/code-only letter spelling. 806,015 params, 2 voices, 24 kHz and the same
 > streaming graph are unchanged. Held-out 58-prompt CER 30.97% → **26.69%**;
 > natural 20-prompt mean CER 41.86% → **30.31%**; isolated English 30-word
@@ -19,8 +29,10 @@
 
 ## Overview
 
-Capy Nano TTS is an **806,015-parameter, 24 kHz Thai-first text-to-speech** model with
-**two voices: `clean_female` and `clean_male`**. It is a clean-license rebuild of Capy Nano
+Capy Nano TTS is an **804,671-parameter (shipped 2-voice export), 24 kHz Thai-first
+text-to-speech** model with **two voices: `clean_female` and `clean_male`**; the website
+default is `clean_male`. The v0.2.4 card's 806,015 counted eight speaker rows. It is a
+clean-license rebuild of Capy Nano
 TTS starting from the Apache-2.0 **Chotu-TTS v0.3** base.
 
 - **Teacher:** [MakHamTTS](https://huggingface.co/pythainlp/MakHamTTS) Kokoro-82M Thai
@@ -32,8 +44,8 @@ from [MakHamTTS-dataset](https://huggingface.co/datasets/pythainlp/MakHamTTS-dat
 No Wayu, TSync2, OmniVoice or old v0.1 checkpoint is used in training.
 - **License:** **Apache-2.0** for code, site, docs, weights and ONNX. Dataset text attribution
 (CC-BY-4.0) is in [NOTICE.md](NOTICE.md).
-- **Checkpoint:** `model/capy_nano_tts.pt` — 3.62 MB, 806,015 params, 2 voices
-- **Streaming ONNX (v0.2.4 default):** `docs/model/capy_nano_tts_stream_int8_min_perrow.onnx` — **0.99 MB per-row INT8** (`chunk_init=36`); v0.2.3 3.69 MB FP32 archived
+- **Checkpoint:** `model/capy_nano_tts.pt` — 3.63 MB, 804,671 params, 2 voices (v0.2.5 B3 state)
+- **Streaming ONNX (v0.2.5 default):** `docs/model/capy_nano_tts_stream_int8_min_perrow.onnx` — **992,441 bytes (0.992 MB) INT8_MIN** (`chunk_init=36`); v0.2.4 per-row INT8 and v0.2.3 3.69 MB FP32 remain archived
 - **Demo / repo:** [https://redeian.github.io/capy-nano-tts/](https://redeian.github.io/capy-nano-tts/) · [https://github.com/redeian/capy-nano-tts](https://github.com/redeian/capy-nano-tts)
 
 ## Voices
@@ -41,8 +53,8 @@ No Wayu, TSync2, OmniVoice or old v0.1 checkpoint is used in training.
 
 | ID  | Name           | Gender            | Training clips |
 | ---: | -------------- | ----------------- | --------------: |
-| 0   | `clean_female` | female — featured | 1,273          |
-| 1   | `clean_male`   | male — featured   | 1,273          |
+| 0   | `clean_female` | female — selectable | 1,273       |
+| 1   | `clean_male`   | male — **default web voice** | 1,273 |
 
 
 The model was not trained on the removed old voices `f_young_clear`, `f_mid_clear`,
@@ -78,6 +90,24 @@ small discriminator.
 only the lean 2-voice checkpoint and ONNX are shipped.
 - Vocab: 115 phoneme symbols; MakHam high tone `↑` → Chotu unused slot 7; vocab size 179.
 
+### v0.2.5 B3 vocoder fine-tune (no new model/dependency)
+
+- Starting point: v0.2.4 / E13 MaFai warm-start step49000, 2 voices.
+- **Predictor frozen; vocoder only** fine-tuned with the existing
+  `chotu-tts/training/train_vocoder.py` and `--freeze-pred-steps` (GT features).
+- Female training-target WAVs were replaced with a zero-phase FFT high shelf:
+  **B1 -4 dB (1,000 steps) → B2 -6 dB (+1,500 steps) → B3 -8 dB (+1,500 steps)** above
+  ~4 kHz; male targets were unchanged. Total **4,000 vocoder-only steps**.
+- B4 (-10 dB) was tried and rejected: held-out 16 CER 0.0326 vs B3 0.0173; long-3 CER
+  0.3042 vs B3 0.2635.
+- The selected B3 state was exported with the existing Chotu `export_onnx.py` to
+  FP32, INT8 and **INT8_MIN** ONNX. The shipped file is the standard exporter INT8_MIN
+  hybrid (11 INT8 tables, 86 FP16 tables), not v0.2.4's per-row noise/creak recipe;
+  the `_perrow` filename is retained for compatibility.
+- **No Vocos/Mini-Vocos, adversarial Mini-Vocos, noise-gain alpha, distillation or new
+  runtime dependency** is in the v0.2.5 shipped path. Vocos was a research reference
+  only.
+
 ## Size and speed (v0.2.3 history)
 
 
@@ -101,6 +131,35 @@ Held-out contact/SME set: 14 prompts never in training (queue, 3 phones, 3 addre
 large-v3-turbo MLX, language=th, same normalization; UTMOS22-strong (SpeechMOS, non-Thai
 proxy).
 
+### v0.2.5 B3/INT8_MIN — small held-out and long set
+
+Pruksa-Stream ASR proxy on **16 held-out prompts (8 female + 8 male)** and **3 long
+prompts**. These are not the v0.2.4 full-benchmark sets below; **no full v0.2.4
+benchmark re-run** was performed for v0.2.5.
+
+| Model | Held-out 16 mean CER | Long-3 mean CER |
+|---|---:|---:|
+| v0.2.4 base (PyTorch FP32) | 0.0333 | 0.2816 |
+| B1 (-4 dB, PyTorch) | 0.0326 | 0.2545 |
+| B2 (-6 dB, PyTorch) | 0.0173 | 0.2647 |
+| **B3 (-8 dB, PyTorch)** | **0.0173** | **0.2635** |
+| B3 ONNX FP32 (chunk_init=36) | 0.0269 | 0.2647 |
+| B3 ONNX INT8 (chunk_init=36) | 0.0309 | 0.2726 |
+| **B3 ONNX INT8_MIN (shipped, chunk_init=36)** | **0.0325** | **0.2704** |
+| B4 (-10 dB, PyTorch) — rejected | 0.0326 | 0.3042 |
+
+- B3 PyTorch per-voice held-out CER: female 0.0094 / male 0.0253.
+- Shipped INT8_MIN per-voice held-out CER: female 0.0220 / male 0.0430. The small-set
+  male proxy is not evidence of a male improvement; no controlled listening study.
+- Female HF ratio (>6 kHz) on held-out 05/08: base 0.00323 / 0.00198 → B3
+  **0.00064 / 0.00047** (male 0.00128 / 0.00104, unchanged targets).
+- P80 frame-hop modulation did not clearly improve (female 05 base 10.06 → B3 11.05;
+  08 base 7.78 → B3 7.63); the measured gain is mainly lower female HF/brightness.
+- Informal owner listening: B2/B3 crackle reduced; B3 preferred; **INT8_MIN still
+  clear**; B4 rejected. **No formal MOS.**
+
+### v0.2 baseline benchmark (historical)
+
 
 | System                       | Voice      | Contact CER | Thai-10 CER | UTMOS (contact) |
 | ---------------------------- | ---------- | -----------: | -----------: | ---------------: |
@@ -115,19 +174,20 @@ proxy).
 - Contact category breakdown for ONNX FP32 is in the internal benchmark:
 phone 2.3%/3.4%, address 21.8%/19.6%, email 30.1%/25.3%, number 5.2%/0.0% (female/male).
 - v0.2.3 tested int8-min (0.99 MB, contact CER 21.8% / 17.8%) and used FP32 3.69 MB.
-  v0.2.4 ships a different per-row INT8 E13 model (0.99 MB, 993,217 bytes; see top note);
-  it is not this older quantized file.
+  v0.2.4 shipped a different per-row INT8 E13 model (0.99 MB, 993,217 bytes);
+  v0.2.5 ships the B3 INT8_MIN hybrid (992,441 bytes). Neither is this older quantized file.
 
 - Evaluation Thai-10 prompts are from the prior fixed eval set (used for comparison only;
 not used for v0.2 training). Contact held-out prompts are ours.
 
-## ONNX build (v0.2.3 history)
+## ONNX build (v0.2.3/v0.2.4 history; v0.2.5 current)
 
 Streaming ONNX bundle exported from clean v2 checkpoint with Chotu's exporter:
 
-- fp32 **3.69 MB** (v0.2.3 archived; browser demo now uses v0.2.4 0.99 MB INT8 per-row)
+- fp32 **3.69 MB** (v0.2.3 archived; B3 FP32 export is also 3.69 MB)
 - int8 1.2 MB (tested, not shipped)
-- int8-min 0.99 MB (tested in v0.2.3; superseded by v0.2.4 per-row INT8)
+- int8-min 0.99 MB (tested in v0.2.3; v0.2.4 used per-row INT8; **v0.2.5 ships the
+  B3 INT8_MIN hybrid, 992,441 bytes**)
 Dynamic phoneme\_chunk input, 9 state tensors, audio\_chunk output. Voice bins:
 `clean_female.bin`, `clean_male.bin` (224 float32 each, 896 B).
 
@@ -149,6 +209,9 @@ and teacher. More data/training is needed to close the gap.
 announcements or emergency/medical contexts.
 - Apache-2.0 applies to our release; dataset attribution CC-BY-4.0 and third-party licenses
 still apply (NOTICE.md, REFERENCES.md, THIRD\_PARTY\_LICENSES/README.md).
+- **v0.2.5 limitations:** no full v0.2.4 benchmark re-run; small 16-prompt held-out and
+  3-long prompt ASR proxy only; no formal MOS; 0.5 MB target not reached; P80/frame-hop
+  modulation not clearly improved; the small-set male INT8_MIN proxy is 0.0430.
 
 ## Intended use
 
@@ -163,7 +226,7 @@ to present synthetic audio as a human recording. Not for emergency or medical ad
   author  = {Wangwiwattana, Chatchai},
   title   = {Capy Nano TTS: a 0.8M-parameter Thai-first text-to-speech model},
   year    = {2026},
-  version = {0.2},
+  version = {0.2.5},
   url     = {https://github.com/redeian/capy-nano-tts},
   note    = {Apache-2.0}
 }
