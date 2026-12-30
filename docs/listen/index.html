@@ -28,7 +28,7 @@ ul{padding-left:1.2em;margin:.6em 0}.box{background:#fffaf0;border-radius:18px;p
 <script>
 "use strict";
 // Address of the owner's collector (collector.gs). Empty = trial mode: nothing leaves this browser.
-const ENDPOINT = "";
+const ENDPOINT = "https://script.google.com/macros/s/AKfycbxaW1wKRdiWf2WKM1mtRujNY58f1rwV8CB0upaBm8uspo4hvaMF76UlPniWYRwUyuSx/exec";
 const VERSION = "pilot-1", $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], v = $("#v"), bar = $(".bar");
 const shuffle = (a) => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.floor(Math.random() * i--); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
@@ -82,11 +82,16 @@ function comment() {
 }
 async function send(record) {
   if (!ENDPOINT) return "trial";
-  try { const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(record) }); return r.ok && (await r.text()) === "ok" ? "sent" : "failed"; } catch { return "failed"; }
+  const body = JSON.stringify(record);   // a repeated send keeps the same session id, so doubles can be removed
+  for (let k = 0; k < 3; k++) {
+    try { const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain" }, body }); if (r.ok && (await r.text()) === "ok") return "sent"; } catch {}
+    if (k < 2) await new Promise((f) => setTimeout(f, 2000));
+  }
+  return "failed";
 }
 async function finish() {
   const pairs = answers.trials.filter((t) => t.task === "pair"), wins = pairs.filter((t) => t.clear === "new").length;
-  const record = { version: VERSION, session: crypto.randomUUID?.() || String(Math.random()).slice(2), repeat: store.get("capy-listen") ? 1 : 0, screen: innerWidth < 700 ? "small" : "large", ...answers };
+  const record = { version: location.search === "?test" ? "test" : VERSION, session: crypto.randomUUID?.() || String(Math.random()).slice(2), repeat: store.get("capy-listen") ? 1 : 0, screen: innerWidth < 700 ? "small" : "large", ...answers };
   v.innerHTML = `<h2>กำลังส่งคำตอบ…</h2>`; let state = await send(record); if (state !== "failed") store.set("capy-listen", "1");
   const show = () => {
     v.innerHTML = state === "failed" ? `<h2>ส่งไม่สำเร็จ</h2><p>คำตอบยังอยู่ในหน้านี้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้งครับ</p><button class="go">ส่งอีกครั้ง</button>`
