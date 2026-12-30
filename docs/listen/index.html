@@ -33,6 +33,8 @@ const VERSION = "pilot-1", $ = (q, r = document) => r.querySelector(q), $$ = (q,
 const shuffle = (a) => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.floor(Math.random() * i--); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, x) => { try { localStorage.setItem(k, x); } catch {} } };
+const query = new URLSearchParams(location.search), forDownload = query.get("from") === "download";   // opened by the download button of the main page
+$("main > .home").hidden = forDownload;   // the main page with the finished sound is in the other tab
 let items, steps = [], at = 0, audio = null; const answers = { profile: {}, trials: [] };
 
 function sound(button, src, onEnd) {
@@ -50,6 +52,7 @@ function next() { if (audio) audio.pause(); bar.hidden = false; $("i", bar).styl
 function intro() {
   v.innerHTML = `<p class="k">งานวิจัยเสียงพูดภาษาไทย</p><h1>ขอยืมหูคุณ 3 นาที<br>ช่วยให้คอมพูดไทยชัดขึ้น</h1>
   <p>ฟังเสียงสั้น ๆ 9 ข้อ แล้วเลือกว่าอันไหนชัดกว่า ไม่มีคำตอบถูกหรือผิด ใช้หูฟังได้ยิ่งดี</p>
+  ${forDownload ? `<p class="box"><b>ทำครบแล้วดาวน์โหลดเสียงของคุณได้เลย</b> เสียงที่สร้างไว้รออยู่ในแท็บเดิม</p>` : ""}
   <div class="box s"><b>ก่อนเริ่ม</b><ul><li>เข้าร่วมด้วยความสมัครใจ ปิดหน้านี้เมื่อไรก็ได้ และเราจะไม่ได้รับคำตอบที่ยังทำไม่จบ</li><li>ไม่ถามชื่อ อีเมล หรือเบอร์โทร</li><li>เก็บเฉพาะคำตอบ เวลาที่ใช้ จำนวนครั้งที่ฟัง และชนิดอุปกรณ์</li><li>ใช้เพื่อการวิจัยและอาจเผยแพร่เป็นผลรวมในบทความวิชาการ</li></ul></div>
   ${ENDPOINT ? "" : `<p class="box"><b>หน้านี้ยังเป็นรุ่นทดลอง</b> ลองทำได้ครบทุกข้อ แต่ยังไม่มีการเก็บคำตอบ</p>`}
   <button class="go">ฉันอายุ 18 ปีขึ้นไปและยินดีเข้าร่วม</button>`;
@@ -91,11 +94,13 @@ async function send(record) {
 }
 async function finish() {
   const pairs = answers.trials.filter((t) => t.task === "pair"), wins = pairs.filter((t) => t.clear === "new").length;
-  const record = { version: location.search === "?test" ? "test" : VERSION, session: crypto.randomUUID?.() || String(Math.random()).slice(2), repeat: store.get("capy-listen") ? 1 : 0, screen: innerWidth < 700 ? "small" : "large", ...answers };
+  const record = { version: query.has("test") ? "test" : VERSION, from: forDownload ? "download" : "open", session: crypto.randomUUID?.() || String(Math.random()).slice(2), repeat: store.get("capy-listen") ? 1 : 0, screen: innerWidth < 700 ? "small" : "large", ...answers };
+  store.set("capy-listen-done", "1");   // opens the download on the main page, also when sending fails
   v.innerHTML = `<h2>กำลังส่งคำตอบ…</h2>`; let state = await send(record); if (state !== "failed") store.set("capy-listen", "1");
   const show = () => {
     v.innerHTML = state === "failed" ? `<h2>ส่งไม่สำเร็จ</h2><p>คำตอบยังอยู่ในหน้านี้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้งครับ</p><button class="go">ส่งอีกครั้ง</button>`
-    : `<p class="k">ขอบคุณมากครับ</p><h1>คุณเลือกรุ่นใหม่ว่าชัดกว่า</h1><p class="res">${wins} / ${pairs.length}</p><p>หูของคุณช่วยบอกเราว่าควรแก้เสียงตรงไหนต่อ ส่งให้เพื่อนช่วยฟังอีกคนได้นะครับ</p><button class="go">คัดลอกลิงก์ให้เพื่อน</button><p><a class="home" href="../">กลับไปหน้าหลัก Capy Nano TTS →</a></p>${ENDPOINT ? "" : `<div class="box s"><b>โหมดทดลอง ยังไม่ได้ส่งข้อมูลออกไปไหน</b><p>ข้อมูลที่จะเก็บต่อ 1 คน</p><pre>${esc(JSON.stringify(record, null, 1))}</pre></div>`}`;
+    : `<p class="k">ขอบคุณมากครับ</p><h1>คุณเลือกรุ่นใหม่ว่าชัดกว่า</h1><p class="res">${wins} / ${pairs.length}</p><p>หูของคุณช่วยบอกเราว่าควรแก้เสียงตรงไหนต่อ ส่งให้เพื่อนช่วยฟังอีกคนได้นะครับ</p>${forDownload ? `<button class="go" id="back">กลับไปดาวน์โหลดเสียง</button><p class="s" id="hint" hidden>ปิดแท็บนี้แล้วกลับไปแท็บเดิมได้เลยครับ ถ้าปิดแท็บเดิมไปแล้ว <a class="home" href="../">เปิดหน้าหลักแล้วสร้างเสียงใหม่</a></p>` : `<button class="go">คัดลอกลิงก์ให้เพื่อน</button>`}${forDownload ? "" : `<p><a class="home" href="../">กลับไปหน้าหลัก Capy Nano TTS →</a></p>`}${ENDPOINT ? "" : `<div class="box s"><b>โหมดทดลอง ยังไม่ได้ส่งข้อมูลออกไปไหน</b><p>ข้อมูลที่จะเก็บต่อ 1 คน</p><pre>${esc(JSON.stringify(record, null, 1))}</pre></div>`}`;
+    const back = $("#back"); if (back) { back.onclick = () => { window.close(); $("#hint").hidden = false; }; return; }
     $(".go").onclick = async (e) => { if (state === "failed") { e.target.disabled = true; state = await send(record); if (state === "sent") store.set("capy-listen", "1"); show(); } else { try { await navigator.clipboard.writeText(location.href.split("?")[0]); e.target.textContent = "คัดลอกแล้ว ✓"; } catch { e.target.textContent = location.href.split("?")[0]; } } };
   };
   show();

@@ -81,10 +81,27 @@ function setWaveReady(ready) {
 function setDownloadReady(ready) {
   if (!ui.download) return;
   ui.download.disabled = !ready;
+  ui.download.lastChild.textContent = testDone() ? " ดาวน์โหลดเสียง WAV" : " ช่วยฟัง 3 นาที แล้วดาวน์โหลด WAV";
   ui.download.title = ready
     ? `ดาวน์โหลด ${lastDownloadName}`
     : "สร้างเสียงก่อนเพื่อดาวน์โหลด";
 }
+
+/* Test phase: the WAV opens after the listening test (listen/), which leaves this mark in the same browser. */
+function testDone() {
+  try { return !!(localStorage.getItem("capy-listen-done") || localStorage.getItem("capy-listen")); }
+  catch (err) { return true; }  // no storage: the mark could never arrive, so do not lock anyone out
+}
+let waitingForTest = false;
+function checkTest() {
+  if (!waitingForTest || !testDone()) return;
+  waitingForTest = false;
+  setDownloadReady(!!lastUrl);
+  if (lastUrl) setStatus("ขอบคุณที่ช่วยฟังครับ ดาวน์โหลดเสียงของคุณได้แล้ว");
+}
+window.addEventListener("storage", checkTest);
+window.addEventListener("focus", checkTest);
+document.addEventListener("visibilitychange", checkTest);
 
 function stopWaveAnim() {
   if (waveRaf !== null) { cancelAnimationFrame(waveRaf); waveRaf = null; }
@@ -528,7 +545,7 @@ async function generateSelected() {
       if (cancelled()) return;
       parts.push(samples);
       if (streaming) streamPush(samples);
-      if (!startMs) { startMs = performance.now() - t0; setStatus("เริ่มเล่นแล้ว กำลังสร้างส่วนที่เหลือ ปุ่มดาวน์โหลดจะเปิดเมื่อครบ"); }
+      if (!startMs) { startMs = performance.now() - t0; setStatus("เริ่มเล่นแล้ว กำลังสร้างส่วนที่เหลือ"); }
     });
     if (cancelled() || !result) return;
     if (!parts.length) throw new Error("ไม่พบข้อความที่อ่านออกเสียงได้");
@@ -549,7 +566,7 @@ async function generateSelected() {
     ui.time.textContent = result.ms.toFixed(0);
     ui.audioSec.textContent = audioSec.toFixed(2);
     ui.rtf.textContent = `${rtf.toFixed(0)}×`;
-    setStatus(`สร้างครบแล้ว ดาวน์โหลดได้ — เสียงยาว ${audioSec.toFixed(2)} วินาที ใช้เวลาสร้าง ${result.ms.toFixed(0)} ms (เร็วกว่าเวลาจริง ${rtf.toFixed(0)} เท่า)`);
+    setStatus(`${testDone() ? "สร้างครบแล้ว ดาวน์โหลดได้" : "สร้างครบแล้ว ช่วยทำแบบทดสอบฟัง 3 นาที แล้วดาวน์โหลดได้เลย"} — เสียงยาว ${audioSec.toFixed(2)} วินาที ใช้เวลาสร้าง ${result.ms.toFixed(0)} ms (เร็วกว่าเวลาจริง ${rtf.toFixed(0)} เท่า)`);
   } catch (err) {
     if (!cancelled()) {
       clearOutput();  // no half-finished audio and no download
@@ -593,9 +610,31 @@ setWaveReady(false);
 setDownloadReady(false);
 initUseCaseAudio();
 
+try {  // back from the test after the browser dropped this page
+  const draft = JSON.parse(sessionStorage.getItem("capy-draft"));
+  sessionStorage.removeItem("capy-draft");
+  if (draft && ui.input) {
+    selectVoice(draft.voice);
+    ui.input.value = draft.text;
+    handleInput();
+    setStatus("ข้อความของคุณยังอยู่ กด “สร้างเสียง” อีกครั้งเพื่อดาวน์โหลด");
+  }
+} catch (err) { /* nothing saved */ }
+
 if (ui.download) {
   ui.download.addEventListener("click", () => {
     if (!lastUrl) return;
+    if (!testDone()) {
+      waitingForTest = true;
+      ui.audio.pause();
+      if (stream.active) { streamStop(); setPlayIcon(false); stopWaveAnim(); }
+      // a phone may drop this page while the test is open: keep the text
+      try { sessionStorage.setItem("capy-draft", JSON.stringify({ text: ui.input.value, voice: selectedVoice })); } catch (err) { /* private mode */ }
+      const tab = window.open("listen/?from=download", "capy-listen");
+      setStatus(tab ? "แบบทดสอบเปิดในแท็บใหม่ ทำเสร็จแล้วกลับมาหน้านี้ ปุ่มดาวน์โหลดจะเปิดให้เอง อย่าเพิ่งปิดหน้านี้นะครับ"
+        : "เบราว์เซอร์ไม่ให้เปิดแท็บใหม่ กรุณาอนุญาตป๊อปอัปแล้วกดอีกครั้ง");
+      return;
+    }
     const link = document.createElement("a");
     link.href = lastUrl;
     link.download = lastDownloadName;
