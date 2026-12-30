@@ -9,7 +9,7 @@
 body{margin:0;min-height:100vh;background:#f7efdf;color:#173f35;font:18px/1.6 "IBM Plex Sans Thai",sans-serif}
 main{max-width:620px;margin:auto;padding:28px 20px 60px}
 h1{font-size:clamp(28px,7vw,38px);line-height:1.3;margin:.3em 0}h2{font-size:24px;line-height:1.45;margin:0 0 6px;text-wrap:balance}
-p{margin:.5em 0}.s{color:#3d5d54;font-size:16px}.k{font-weight:600;color:#b63f17;font-size:16px;margin:0}
+p{margin:.5em 0}.home{display:inline-block;color:#173f35;font-weight:600;font-size:16px;margin-bottom:18px;padding:6px 0}.s{color:#3d5d54;font-size:16px}.k{font-weight:600;color:#b63f17;font-size:16px;margin:0}
 .bar{height:8px;border-radius:9px;background:#e3d3b8;overflow:hidden;margin-bottom:26px}.bar i{display:block;height:100%;width:0;background:#ff6b35;transition:width .3s}
 button,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid #ff6b35;outline-offset:3px}
 .go{width:100%;border:0;border-radius:16px;background:#173f35;color:#fff8e8;padding:15px;font-weight:600;font-size:20px;margin-top:22px}.go:disabled{background:#cfc4ae;color:#6d6656;cursor:default}
@@ -24,7 +24,7 @@ ul{padding-left:1.2em;margin:.6em 0}.box{background:#fffaf0;border-radius:18px;p
 .res{font:800 74px/1.1 "Bricolage Grotesque";color:#e5552a}pre{white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.45;max-height:260px;overflow:auto}
 </style>
 </head>
-<body><main><div class="bar" hidden><i></i></div><div id="v"></div></main>
+<body><main><a class="home" href="../">← Capy Nano TTS</a><div class="bar" hidden><i></i></div><div id="v"></div></main>
 <script>
 "use strict";
 // Address of the owner's collector (collector.gs). Empty = trial mode: nothing leaves this browser.
@@ -90,7 +90,7 @@ async function finish() {
   v.innerHTML = `<h2>กำลังส่งคำตอบ…</h2>`; let state = await send(record); if (state !== "failed") store.set("capy-listen", "1");
   const show = () => {
     v.innerHTML = state === "failed" ? `<h2>ส่งไม่สำเร็จ</h2><p>คำตอบยังอยู่ในหน้านี้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้งครับ</p><button class="go">ส่งอีกครั้ง</button>`
-    : `<p class="k">ขอบคุณมากครับ</p><h1>คุณเลือกรุ่นใหม่ว่าชัดกว่า</h1><p class="res">${wins} / ${pairs.length}</p><p>หูของคุณช่วยบอกเราว่าควรแก้เสียงตรงไหนต่อ ส่งให้เพื่อนช่วยฟังอีกคนได้นะครับ</p><button class="go">คัดลอกลิงก์ให้เพื่อน</button>${ENDPOINT ? "" : `<div class="box s"><b>โหมดทดลอง ยังไม่ได้ส่งข้อมูลออกไปไหน</b><p>ข้อมูลที่จะเก็บต่อ 1 คน</p><pre>${esc(JSON.stringify(record, null, 1))}</pre></div>`}`;
+    : `<p class="k">ขอบคุณมากครับ</p><h1>คุณเลือกรุ่นใหม่ว่าชัดกว่า</h1><p class="res">${wins} / ${pairs.length}</p><p>หูของคุณช่วยบอกเราว่าควรแก้เสียงตรงไหนต่อ ส่งให้เพื่อนช่วยฟังอีกคนได้นะครับ</p><button class="go">คัดลอกลิงก์ให้เพื่อน</button><p><a class="home" href="../">กลับไปหน้าหลัก Capy Nano TTS →</a></p>${ENDPOINT ? "" : `<div class="box s"><b>โหมดทดลอง ยังไม่ได้ส่งข้อมูลออกไปไหน</b><p>ข้อมูลที่จะเก็บต่อ 1 คน</p><pre>${esc(JSON.stringify(record, null, 1))}</pre></div>`}`;
     $(".go").onclick = async (e) => { if (state === "failed") { e.target.disabled = true; state = await send(record); if (state === "sent") store.set("capy-listen", "1"); show(); } else { try { await navigator.clipboard.writeText(location.href.split("?")[0]); e.target.textContent = "คัดลอกแล้ว ✓"; } catch { e.target.textContent = location.href.split("?")[0]; } } };
   };
   show();
