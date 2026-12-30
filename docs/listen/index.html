@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>ช่วยฟังเสียงไทย 3 นาที | Capy Nano TTS</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;background:#f7efdf;color:#173f35;font:18px/1.6 "IBM Plex Sans Thai",sans-serif}
+main{max-width:620px;margin:auto;padding:28px 20px 60px}
+h1{font-size:clamp(28px,7vw,38px);line-height:1.3;margin:.3em 0}h2{font-size:24px;line-height:1.45;margin:0 0 6px;text-wrap:balance}
+p{margin:.5em 0}.s{color:#3d5d54;font-size:16px}.k{font-weight:600;color:#b63f17;font-size:16px;margin:0}
+.bar{height:8px;border-radius:9px;background:#e3d3b8;overflow:hidden;margin-bottom:26px}.bar i{display:block;height:100%;width:0;background:#ff6b35;transition:width .3s}
+button,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-visible,textarea:focus-visible{outline:3px solid #ff6b35;outline-offset:3px}
+.go{width:100%;border:0;border-radius:16px;background:#173f35;color:#fff8e8;padding:15px;font-weight:600;font-size:20px;margin-top:22px}.go:disabled{background:#cfc4ae;color:#6d6656;cursor:default}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:20px 0}
+.play{border:2px solid #173f35;background:#fffaf0;border-radius:22px;padding:20px 8px 14px;font-weight:600;position:relative;overflow:hidden}
+.play b{display:block;font:800 44px/1.1 "Bricolage Grotesque"}.play.on{background:#ffcf40}.play.done::after{content:"ฟังแล้ว ✓";position:absolute;right:12px;top:8px;font-size:14px;color:#2d6a3f}
+.play u{position:absolute;left:0;bottom:0;height:6px;width:0;background:#ff6b35}
+fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:600;font-size:20px;padding:0;margin-bottom:8px}
+.c{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.c.n2{grid-template-columns:1fr 1fr}.c button{min-height:54px;border:2px solid #cdbd9f;background:#fffaf0;border-radius:14px;padding:8px 4px}.c button[aria-pressed=true]{background:#173f35;border-color:#173f35;color:#fff8e8}.c button:disabled{opacity:.45;cursor:default}
+textarea{width:100%;min-height:96px;border:2px solid #cdbd9f;border-radius:16px;background:#fffaf0;padding:14px;resize:vertical}
+ul{padding-left:1.2em;margin:.6em 0}.box{background:#fffaf0;border-radius:18px;padding:16px 20px;margin-top:18px}
+.res{font:800 74px/1.1 "Bricolage Grotesque";color:#e5552a}pre{white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.45;max-height:260px;overflow:auto}
+</style>
+</head>
+<body><main><div class="bar" hidden><i></i></div><div id="v"></div></main>
+<script>
+"use strict";
+// Address of the owner's collector (collector.gs). Empty = trial mode: nothing leaves this browser.
+const ENDPOINT = "";
+const VERSION = "pilot-1", $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], v = $("#v"), bar = $(".bar");
+const shuffle = (a) => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.floor(Math.random() * i--); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
+const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, x) => { try { localStorage.setItem(k, x); } catch {} } };
+let items, steps = [], at = 0, audio = null; const answers = { profile: {}, trials: [] };
+
+function sound(button, src, onEnd) {
+  if (audio) { audio.pause(); $$(".play").forEach((b) => b.classList.remove("on")); }
+  const a = audio = new Audio("clips/" + src), line = $("u", button); button.classList.add("on");
+  a.ontimeupdate = () => { line.style.width = 100 * a.currentTime / (a.duration || 1) + "%"; };
+  a.onended = () => { button.classList.remove("on"); button.classList.add("done"); line.style.width = 0; onEnd(); };
+  a.onerror = () => { button.classList.remove("on"); alert("โหลดเสียงไม่ได้ ลองกดอีกครั้งครับ"); };
+  a.play().catch(() => button.classList.remove("on"));
+}
+const choices = (name, title, list) => `<fieldset data-q="${name}"><legend>${title}</legend><div class="c${list.length === 2 ? " n2" : ""}">${list.map(([k, t]) => `<button type="button" data-a="${k}" aria-pressed="false">${t}</button>`).join("")}</div></fieldset>`;
+function wire(done) { const got = {}; $$("fieldset").forEach((f) => $$("button", f).forEach((b) => b.onclick = () => { $$("button", f).forEach((x) => x.setAttribute("aria-pressed", x === b)); got[f.dataset.q] = b.dataset.a; done(got); })); return got; }
+function next() { if (audio) audio.pause(); bar.hidden = false; $("i", bar).style.width = 100 * at / steps.length + "%"; scrollTo(0, 0); const s = steps[at++]; s ? s() : finish(); }
+
+function intro() {
+  v.innerHTML = `<p class="k">งานวิจัยเสียงพูดภาษาไทย</p><h1>ขอยืมหูคุณ 3 นาที<br>ช่วยให้คอมพูดไทยชัดขึ้น</h1>
+  <p>ฟังเสียงสั้น ๆ 9 ข้อ แล้วเลือกว่าอันไหนชัดกว่า ไม่มีคำตอบถูกหรือผิด ใช้หูฟังได้ยิ่งดี</p>
+  <div class="box s"><b>ก่อนเริ่ม</b><ul><li>เข้าร่วมด้วยความสมัครใจ ปิดหน้านี้เมื่อไรก็ได้ และเราจะไม่ได้รับคำตอบที่ยังทำไม่จบ</li><li>ไม่ถามชื่อ อีเมล หรือเบอร์โทร</li><li>เก็บเฉพาะคำตอบ เวลาที่ใช้ จำนวนครั้งที่ฟัง และชนิดอุปกรณ์</li><li>ใช้เพื่อการวิจัยและอาจเผยแพร่เป็นผลรวมในบทความวิชาการ</li></ul></div>
+  ${ENDPOINT ? "" : `<p class="box"><b>หน้านี้ยังเป็นรุ่นทดลอง</b> ลองทำได้ครบทุกข้อ แต่ยังไม่มีการเก็บคำตอบ</p>`}
+  <button class="go">ฉันอายุ 18 ปีขึ้นไปและยินดีเข้าร่วม</button>`;
+  $(".go").onclick = next;
+}
+function profile() {
+  v.innerHTML = `<h2>ขอถามสั้น ๆ 3 ข้อ</h2>` + choices("native", "ภาษาไทยเป็นภาษาแม่ของคุณไหม", [["yes", "ใช่"], ["no", "ไม่ใช่"]]) + choices("device", "ตอนนี้ฟังผ่านอะไร", [["headphones", "หูฟัง"], ["speaker", "ลำโพง"]]) + choices("hearing", "มีปัญหาการได้ยินไหม", [["no", "ไม่มี"], ["yes", "มี"], ["skip", "ไม่ขอตอบ"]]) + `<button class="go" disabled>ต่อไป</button>`;
+  wire((g) => { answers.profile = g; $(".go").disabled = Object.keys(g).length < 3; }); $(".go").onclick = next;
+}
+const typing = (q, n) => () => {
+  const version = Math.random() < .5 ? "old" : "new", t0 = Date.now(); let plays = 0;
+  v.innerHTML = `<p class="k">ข้อ ${n} จาก 9</p><h2>ฟังแล้วพิมพ์ตามที่ได้ยิน</h2><p class="s">ฟังได้ไม่เกิน 2 ครั้ง ฟังไม่ออกตรงไหนข้ามได้ ไม่ต้องเดา</p><div class="two" style="grid-template-columns:1fr"><button class="play"><b>▶</b>กดฟัง<u></u></button></div><textarea aria-label="ข้อความที่ได้ยิน" placeholder="พิมพ์ที่นี่ คำอังกฤษจะพิมพ์ไทยหรืออังกฤษก็ได้" disabled></textarea><button class="go" disabled>ต่อไป</button>`;
+  const b = $(".play"), t = $("textarea"), go = $(".go");
+  b.onclick = () => { if (b.classList.contains("on") || plays >= 2) return; plays++; t.disabled = go.disabled = false; sound(b, q[version], () => { if (plays >= 2) b.disabled = true; }); };
+  go.onclick = () => { answers.trials.push({ n, task: "type", id: q.id, kind: q.kind, voice: q.voice, version, heard: t.value.trim().slice(0, 300), plays, ms: Date.now() - t0 }); next(); };
+};
+const pair = (q, n) => () => {
+  const a = Math.random() < .5 ? "old" : "new", side = { A: a, B: a === "old" ? "new" : "old" }, t0 = Date.now(), plays = { A: 0, B: 0 }, heard = {}; let got = {};
+  v.innerHTML = `<p class="k">ข้อ ${n} จาก 9</p><h2>“${esc(q.text)}”</h2><p class="s">ฟังให้จบทั้งสองเสียง แล้วเลือก</p><div class="two">${["A", "B"].map((s) => `<button class="play" data-s="${s}" aria-label="ฟังเสียง ${s}"><b>${s}</b>▶ กดฟัง<u></u></button>`).join("")}</div>`
+    + choices("clear", "เสียงไหนฟังออกชัดกว่า", [["A", "A"], ["same", "เท่ากัน"], ["B", "B"]]) + choices("natural", "เสียงไหนเหมือนคนพูดกว่า", [["A", "A"], ["same", "เท่ากัน"], ["B", "B"]]) + `<button class="go" disabled>ต่อไป</button>`;
+  const lock = (x) => $$("fieldset button").forEach((b) => b.disabled = x); lock(true);
+  wire((g) => { got = g; $(".go").disabled = !(g.clear && g.natural); });
+  $$(".play").forEach((b) => b.onclick = () => { const s = b.dataset.s; plays[s]++; sound(b, q[side[s]], () => { heard[s] = 1; if (heard.A && heard.B) lock(false); }); });
+  const real = (x) => side[x] || "same";
+  $(".go").onclick = () => { answers.trials.push({ n, task: q.kind === "check" ? "check" : "pair", id: q.id, kind: q.kind, voice: q.voice, left: a, clear: real(got.clear), natural: real(got.natural), plays, ms: Date.now() - t0 }); next(); };
+};
+function comment() {
+  v.innerHTML = `<h2>มีคำไหนที่ฟังแล้วแปลกหรือไม่ชัดไหม</h2><p class="s">ไม่ตอบก็ได้ และกรุณาอย่าใส่ชื่อหรือข้อมูลส่วนตัว</p><textarea aria-label="ความเห็น" maxlength="500"></textarea><button class="go">ส่งคำตอบ</button>`;
+  $(".go").onclick = () => { answers.comment = $("textarea").value.trim(); next(); };
+}
+async function send(record) {
+  if (!ENDPOINT) return "trial";
+  try { const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "text/plain" }, body: JSON.stringify(record) }); return r.ok && (await r.text()) === "ok" ? "sent" : "failed"; } catch { return "failed"; }
+}
+async function finish() {
+  const pairs = answers.trials.filter((t) => t.task === "pair"), wins = pairs.filter((t) => t.clear === "new").length;
+  const record = { version: VERSION, session: crypto.randomUUID?.() || String(Math.random()).slice(2), repeat: store.get("capy-listen") ? 1 : 0, screen: innerWidth < 700 ? "small" : "large", ...answers };
+  v.innerHTML = `<h2>กำลังส่งคำตอบ…</h2>`; let state = await send(record); if (state !== "failed") store.set("capy-listen", "1");
+  const show = () => {
+    v.innerHTML = state === "failed" ? `<h2>ส่งไม่สำเร็จ</h2><p>คำตอบยังอยู่ในหน้านี้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้งครับ</p><button class="go">ส่งอีกครั้ง</button>`
+    : `<p class="k">ขอบคุณมากครับ</p><h1>คุณเลือกรุ่นใหม่ว่าชัดกว่า</h1><p class="res">${wins} / ${pairs.length}</p><p>หูของคุณช่วยบอกเราว่าควรแก้เสียงตรงไหนต่อ ส่งให้เพื่อนช่วยฟังอีกคนได้นะครับ</p><button class="go">คัดลอกลิงก์ให้เพื่อน</button>${ENDPOINT ? "" : `<div class="box s"><b>โหมดทดลอง ยังไม่ได้ส่งข้อมูลออกไปไหน</b><p>ข้อมูลที่จะเก็บต่อ 1 คน</p><pre>${esc(JSON.stringify(record, null, 1))}</pre></div>`}`;
+    $(".go").onclick = async (e) => { if (state === "failed") { e.target.disabled = true; state = await send(record); if (state === "sent") store.set("capy-listen", "1"); show(); } else { try { await navigator.clipboard.writeText(location.href.split("?")[0]); e.target.textContent = "คัดลอกแล้ว ✓"; } catch { e.target.textContent = location.href.split("?")[0]; } } };
+  };
+  show();
+}
+fetch(`items-${VERSION}.json`).then((r) => r.json()).then((x) => {
+  items = x; const pick = (a, k, n) => shuffle(a.filter((q) => q.kind === k)).slice(0, n);
+  const typed = shuffle([...pick(x.type, "th", 1), ...pick(x.type, "mix", 1)]), pairs = shuffle([...pick(x.pairs, "th", 2), ...pick(x.pairs, "mix", 2), ...pick(x.pairs, "en", 2)]);
+  pairs.splice(2 + Math.floor(Math.random() * 4), 0, x.check);   // attention check, never first or last
+  steps = [profile, ...typed.map((q, i) => typing(q, i + 1)), ...pairs.map((q, i) => pair(q, i + 3)), comment]; intro();
+}).catch(() => { v.innerHTML = "<h2>โหลดแบบทดสอบไม่ได้ ลองเปิดหน้านี้ใหม่ครับ</h2>"; });
+</script></body></html>

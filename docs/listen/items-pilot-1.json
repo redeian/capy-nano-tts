@@ -1,0 +1,270 @@
+{
+ "pairs": [
+  {
+   "id": "new_16",
+   "kind": "th",
+   "voice": 0,
+   "text": "พี่สาวเพิ่งเรียนจบและกำลังหางานทำที่เชียงใหม่",
+   "old": "c4141.mp3",
+   "new": "c5087.mp3"
+  },
+  {
+   "id": "new_07",
+   "kind": "th",
+   "voice": 1,
+   "text": "หมอแนะนำให้ดื่มน้ำมากๆ และพักผ่อนให้เพียงพอ",
+   "old": "c3694.mp3",
+   "new": "c8490.mp3"
+  },
+  {
+   "id": "new_04",
+   "kind": "th",
+   "voice": 0,
+   "text": "เด็กนักเรียนช่วยกันปลูกต้นไม้ริมรั้วโรงเรียนในวันสิ่งแวดล้อม",
+   "old": "c4182.mp3",
+   "new": "c9908.mp3"
+  },
+  {
+   "id": "new_18",
+   "kind": "th",
+   "voice": 1,
+   "text": "คุณตาตื่นมารดน้ำผักสวนครัวทุกเช้าก่อนพระอาทิตย์ขึ้น",
+   "old": "c2738.mp3",
+   "new": "c4702.mp3"
+  },
+  {
+   "id": "new_20",
+   "kind": "th",
+   "voice": 0,
+   "text": "น้องหมาวิ่งไล่จับผีเสื้ออยู่ในสนามหญ้าอย่างสนุกสนาน",
+   "old": "c6456.mp3",
+   "new": "c8493.mp3"
+  },
+  {
+   "id": "new_19",
+   "kind": "th",
+   "voice": 1,
+   "text": "ขนมไทยหลายอย่างทำจากแป้ง น้ำตาล และกะทิ",
+   "old": "c6766.mp3",
+   "new": "c5316.mp3"
+  },
+  {
+   "id": "new_13",
+   "kind": "th",
+   "voice": 0,
+   "text": "ชาวประมงออกเรือตั้งแต่เช้ามืดเพื่อหาปลาไปขายที่ท่าเรือ",
+   "old": "c6383.mp3",
+   "new": "c8046.mp3"
+  },
+  {
+   "id": "new_08",
+   "kind": "th",
+   "voice": 1,
+   "text": "แมวสีส้มตัวนั้นชอบนอนอาบแดดบนหลังคาบ้านข้างๆ",
+   "old": "c5698.mp3",
+   "new": "c8669.mp3"
+  },
+  {
+   "id": "ho_f_ho_mix24",
+   "kind": "mix",
+   "voice": 0,
+   "text": "หนังเรื่องนี้ได้คะแนน review ดีมาก",
+   "old": "c8014.mp3",
+   "new": "c6679.mp3"
+  },
+  {
+   "id": "v2_v2_01",
+   "kind": "mix",
+   "voice": 1,
+   "text": "วันนี้ร้านเรามี promotion ซื้อหนึ่งแถมหนึ่งนะคะ",
+   "old": "c6878.mp3",
+   "new": "c4511.mp3"
+  },
+  {
+   "id": "v2_v2_21",
+   "kind": "mix",
+   "voice": 0,
+   "text": "รหัส OTP ของคุณคือ 4 8 2 9 1 3 นะคะ",
+   "old": "c1447.mp3",
+   "new": "c1630.mp3"
+  },
+  {
+   "id": "new_43",
+   "kind": "mix",
+   "voice": 1,
+   "text": "ระบบจะส่ง notification เตือนก่อนถึง deadline หนึ่งวัน",
+   "old": "c2693.mp3",
+   "new": "c6861.mp3"
+  },
+  {
+   "id": "ho_f_ho_mix20",
+   "kind": "mix",
+   "voice": 0,
+   "text": "กาแฟแก้วนี้หอมมาก เป็น single origin จากเชียงราย",
+   "old": "c7675.mp3",
+   "new": "c5897.mp3"
+  },
+  {
+   "id": "ho_f_ho_mix21",
+   "kind": "mix",
+   "voice": 1,
+   "text": "คุณหมอนัด follow up อีกครั้งเดือนหน้าค่ะ",
+   "old": "c7318.mp3",
+   "new": "c2716.mp3"
+  },
+  {
+   "id": "v2_v2_06",
+   "kind": "mix",
+   "voice": 0,
+   "text": "รบกวน check-in ที่ front desk แล้วรับ QR code นะคะ",
+   "old": "c9405.mp3",
+   "new": "c5632.mp3"
+  },
+  {
+   "id": "new_36",
+   "kind": "mix",
+   "voice": 1,
+   "text": "ฉันลืม charger ไว้ที่ office เมื่อวานนี้",
+   "old": "c2688.mp3",
+   "new": "c6871.mp3"
+  },
+  {
+   "id": "new_49",
+   "kind": "en",
+   "voice": 0,
+   "text": "Rice is often served in round bowls.",
+   "old": "c2339.mp3",
+   "new": "c9710.mp3"
+  },
+  {
+   "id": "ho_f_ho_en18",
+   "kind": "en",
+   "voice": 1,
+   "text": "Could you turn down the volume a little bit?",
+   "old": "c4384.mp3",
+   "new": "c1805.mp3"
+  },
+  {
+   "id": "new_58",
+   "kind": "en",
+   "voice": 0,
+   "text": "Kick the ball straight and follow through.",
+   "old": "c2125.mp3",
+   "new": "c4792.mp3"
+  },
+  {
+   "id": "ho_f_ho_en17",
+   "kind": "en",
+   "voice": 1,
+   "text": "Your package will arrive between nine and eleven.",
+   "old": "c8217.mp3",
+   "new": "c4539.mp3"
+  },
+  {
+   "id": "ho_f_ho_en15",
+   "kind": "en",
+   "voice": 0,
+   "text": "The doctor said I need more sleep and less stress.",
+   "old": "c8712.mp3",
+   "new": "c9232.mp3"
+  },
+  {
+   "id": "ho_f_ho_en12",
+   "kind": "en",
+   "voice": 1,
+   "text": "Remember to charge your phone before the flight.",
+   "old": "c5154.mp3",
+   "new": "c1185.mp3"
+  },
+  {
+   "id": "ho_f_ho_en00",
+   "kind": "en",
+   "voice": 0,
+   "text": "The weather is beautiful today, so let's go for a walk in the park.",
+   "old": "c3202.mp3",
+   "new": "c5053.mp3"
+  },
+  {
+   "id": "new_54",
+   "kind": "en",
+   "voice": 1,
+   "text": "A large size in stockings is hard to sell.",
+   "old": "c7418.mp3",
+   "new": "c3865.mp3"
+  }
+ ],
+ "type": [
+  {
+   "id": "new_09",
+   "kind": "th",
+   "voice": 0,
+   "text": "นักวิทยาศาสตร์ค้นพบแมลงชนิดใหม่ในป่าลึกทางภาคใต้",
+   "old": "c8078.mp3",
+   "new": "c5827.mp3"
+  },
+  {
+   "id": "new_26",
+   "kind": "th",
+   "voice": 1,
+   "text": "การออกกำลังกายวันละครึ่งชั่วโมงช่วยให้หัวใจแข็งแรง",
+   "old": "c8194.mp3",
+   "new": "c3149.mp3"
+  },
+  {
+   "id": "new_12",
+   "kind": "th",
+   "voice": 0,
+   "text": "ครูสอนดนตรีเล่นขลุ่ยได้ไพเราะจนทุกคนในห้องเงียบฟัง",
+   "old": "c4040.mp3",
+   "new": "c2260.mp3"
+  },
+  {
+   "id": "new_21",
+   "kind": "th",
+   "voice": 1,
+   "text": "พนักงานส่งของโทรมาบอกว่าจะถึงบ้านภายในสิบนาที",
+   "old": "c7926.mp3",
+   "new": "c1113.mp3"
+  },
+  {
+   "id": "v2_v2_08",
+   "kind": "mix",
+   "voice": 0,
+   "text": "วันนี้มี flash sale เฉพาะ member เท่านั้นนะคะ",
+   "old": "c5914.mp3",
+   "new": "c1251.mp3"
+  },
+  {
+   "id": "ho_f_ho_mix19",
+   "kind": "mix",
+   "voice": 1,
+   "text": "ระบบจะส่ง notification ให้ทันทีที่ของมาถึง",
+   "old": "c6360.mp3",
+   "new": "c7847.mp3"
+  },
+  {
+   "id": "ho_f_ho_mix09",
+   "kind": "mix",
+   "voice": 0,
+   "text": "ขอ password ของ guest wifi หน่อยได้ไหมคะ",
+   "old": "c8977.mp3",
+   "new": "c8817.mp3"
+  },
+  {
+   "id": "ho_f_ho_mix10",
+   "kind": "mix",
+   "voice": 1,
+   "text": "ทีม marketing กำลังทำ campaign ใหม่อยู่ค่ะ",
+   "old": "c9646.mp3",
+   "new": "c6130.mp3"
+  }
+ ],
+ "check": {
+  "id": "new_10",
+  "kind": "check",
+  "voice": 0,
+  "text": "ถ้าไม่รีบออกจากบ้านตอนนี้ เราคงไปไม่ทันเครื่องบินแน่ๆ",
+  "old": "c7068.mp3",
+  "new": "c6014.mp3"
+ }
+}
