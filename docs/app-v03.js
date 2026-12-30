@@ -405,7 +405,7 @@ function encodeWav(samples, sampleRate = 24000) {
 /* ── Play while generating ──────────────────────────────────────────── */
 // Finished pieces are queued on the Web Audio clock. The <audio> element takes over for
 // replay once the whole WAV exists. Pausing suspends the clock, so nothing is skipped.
-const stream = { active: false, done: false, paused: false, nodes: [], segments: [], nextAt: 0, seconds: 0, timer: null };
+const stream = { active: false, done: false, paused: false, nodes: [], segments: [], pending: [], waiting: 0, nextAt: 0, seconds: 0, timer: null };
 
 function streamPosition() {
   const now = audioCtx.currentTime;
@@ -420,7 +420,7 @@ function streamStart() {
   if (ui.audio) ui.audio.pause();
   if (useAudio) useAudio.pause();
   setActiveUseButton(null);
-  Object.assign(stream, { active: true, done: false, paused: false, nodes: [], segments: [], nextAt: 0, seconds: 0 });
+  Object.assign(stream, { active: true, done: false, paused: false, nodes: [], segments: [], pending: [], waiting: 0, nextAt: 0, seconds: 0 });
   audioCtx.resume().catch(() => {});
   setWaveReady(true);
   setPlayIcon(true);
@@ -429,15 +429,29 @@ function streamStart() {
     if (ui.waveCurrent) ui.waveCurrent.textContent = formatTime(streamPosition());
     // The browser may block sound until the next click: show "play" instead of pretending.
     setPlayIcon(audioCtx.state === "running" && !stream.paused);
+    if (stream.nextAt - audioCtx.currentTime < 0.5) streamFlush();  // slow device: do not hold sound back
     if (stream.done && audioCtx.currentTime >= stream.nextAt) streamStop();
   }, 150);
   return true;
 }
 
+// The engine sends about 80 pieces per second of speech. One audio node per piece overloads the
+// browser on long texts, so pieces are joined: small ones while the queue is short, then 2 seconds each.
 function streamPush(samples) {
   if (!stream.active || !samples.length) return;
-  const buffer = audioCtx.createBuffer(1, samples.length, 24000);
-  buffer.copyToChannel(samples, 0);
+  stream.pending.push(samples);
+  stream.waiting += samples.length / 24000;
+  const ahead = stream.nextAt - audioCtx.currentTime;
+  if (stream.waiting >= (ahead < 1 ? 0.1 : 2)) streamFlush();
+}
+
+function streamFlush() {
+  if (!stream.active || !stream.pending.length) return;
+  const buffer = audioCtx.createBuffer(1, stream.pending.reduce((n, a) => n + a.length, 0), 24000);
+  let filled = 0;
+  for (const a of stream.pending) { buffer.copyToChannel(a, 0, filled); filled += a.length; }
+  stream.pending = [];
+  stream.waiting = 0;
   const node = audioCtx.createBufferSource();
   node.buffer = buffer;
   node.connect(analyser);
@@ -518,6 +532,7 @@ async function generateSelected() {
     });
     if (cancelled() || !result) return;
     if (!parts.length) throw new Error("ไม่พบข้อความที่อ่านออกเสียงได้");
+    streamFlush();
     stream.done = true;
     const merged = new Float32Array(parts.reduce((n, a) => n + a.length, 0));
     let at = 0;
@@ -660,7 +675,9 @@ if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-mot
 /* Cache static assets for fast repeat visits (first install still downloads once). */
 if ("serviceWorker" in navigator) {
   // A visitor whose browser still holds an older version: reload once when the new files are in place
-  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => location.reload(), { once: true });
+  if (navigator.serviceWorker.controller) navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!engine) location.reload();  // the engine starts when someone uses the page: never interrupt that
+  }, { once: true });
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("sw.js", { scope: "./" }).catch((err) => {
       console.warn("Service worker registration failed:", err);
