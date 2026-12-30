@@ -3,26 +3,33 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Capy Nano TTS — เสียงไทยตัวจิ๋วที่รันในเบราว์เซอร์ได้</title>
-  <meta name="description" content="Capy Nano TTS v0.2.5 (Apache-2.0): เสียงพูดไทย–อังกฤษ 804,671 พารามิเตอร์ · 0.99 MB ONNX INT8_MIN · 2 voices (ค่าเริ่มต้นชาย) · พิมพ์ข้อความไทย/อังกฤษได้ไม่เกิน 2,000 ตัวอักษรแล้วลองใช้ในเบราว์เซอร์">
-  <meta name="author" content="Chatchai Wangwiwattana">
+  <title>Capy Nano TTS โมเดลเสียงพูดไทย–อังกฤษขนาด 0.72 MB โดย ดร.ชัชชัย หวังวิวัฒนา</title>
+  <meta name="description" content="Capy Nano TTS v0.3 เปลี่ยนข้อความเป็นเสียงพูดไทยและอังกฤษ โมเดล 0.72 MB ทำงานในเบราว์เซอร์ ไม่ต้องใช้ GPU หรือคลาวด์ พัฒนาโดย ผศ. ดร.ชัชชัย หวังวิวัฒนา มหาวิทยาลัยหอการค้าไทย">
+  <meta name="author" content="ชัชชัย หวังวิวัฒนา (Chatchai Wangwiwattana)">
+  <link rel="canonical" href="https://redeian.github.io/capy-nano-tts/">
+  <meta property="og:locale" content="th_TH">
+  <meta name="twitter:card" content="summary_large_image">
   <meta name="publisher" content="Mark Digital Academy">
-  <meta property="og:title" content="Capy Nano TTS — เสียงไทยตัวจิ๋วที่รันในเบราว์เซอร์ได้">
-  <meta property="og:description" content="804,671 พารามิเตอร์ · 0.99 MB ONNX INT8_MIN · v0.2.5 · 2 voices (ค่าเริ่มต้นชาย) · Apache-2.0">
+  <meta property="og:title" content="Capy Nano TTS โมเดลเสียงพูดไทย–อังกฤษขนาด 0.72 MB โดย ดร.ชัชชัย หวังวิวัฒนา">
+  <meta property="og:description" content="Capy Nano TTS v0.3 เปลี่ยนข้อความเป็นเสียงพูดไทยและอังกฤษ โมเดล 0.72 MB ทำงานในเบราว์เซอร์ ไม่ต้องใช้ GPU หรือคลาวด์ พัฒนาโดย ผศ. ดร.ชัชชัย หวังวิวัฒนา มหาวิทยาลัยหอการค้าไทย">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://redeian.github.io/capy-nano-tts/">
-  <meta property="og:image" content="https://redeian.github.io/capy-nano-tts/assets/hero-banner.jpg?v=20261229-v025">
+  <meta property="og:image" content="https://redeian.github.io/capy-nano-tts/assets/hero-banner.jpg?v=0.3.0">
   <meta property="og:image:width" content="1920">
   <meta property="og:image:height" content="1080">
   <link rel="icon" href="assets/markdigital-logo.png" type="image/png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
-  <link rel="preload" href="model/capy_nano_tts_stream_int8_min_perrow.onnx" as="fetch" type="application/octet-stream" crossorigin="anonymous">
-  <link rel="preload" href="vendor/onnxruntime-web/ort.min.js" as="script" crossorigin="anonymous">
-  <link rel="preload" href="vendor/onnxruntime-web/ort-wasm-simd-threaded.wasm" as="fetch" type="application/wasm" crossorigin="anonymous">
-  <link rel="stylesheet" href="styles.css?v=20261229-v025-long">
-  <script src="app.js?v=20261229-v025-phrases4" defer></script>
+  <link rel="stylesheet" href="styles-v03.css?v=0.3.0">
+  <script src="app-v03.js?v=0.3.0" defer></script>
+  <script src="show.js?v=0.3.0" defer></script>
+  <script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"SoftwareApplication","name":"Capy Nano TTS","softwareVersion":"0.3.0","applicationCategory":"MultimediaApplication","operatingSystem":"Web browser, Node.js 18+","inLanguage":["th","en"],"url":"https://redeian.github.io/capy-nano-tts/","description":"โมเดลเปลี่ยนข้อความเป็นเสียงพูดไทยและอังกฤษขนาด 0.72 MB ทำงานในเบราว์เซอร์","license":"https://www.apache.org/licenses/LICENSE-2.0","offers":{"@type":"Offer","price":"0","priceCurrency":"THB"},"author":{"@id":"https://www.chatchaiwang.com/#person"}},
+{"@type":"Person","@id":"https://www.chatchaiwang.com/#person","name":"ชัชชัย หวังวิวัฒนา","alternateName":["Chatchai Wangwiwattana","ดร.ชัชชัย หวังวิวัฒนา"],"honorificPrefix":"ผศ. ดร.","jobTitle":"รองอธิการบดีฝ่ายเทคโนโลยีสารสนเทศ","worksFor":{"@type":"CollegeOrUniversity","name":"มหาวิทยาลัยหอการค้าไทย","alternateName":"University of the Thai Chamber of Commerce","url":"https://www.utcc.ac.th/"},"url":"https://www.chatchaiwang.com/","sameAs":["https://github.com/redeian","https://orcid.org/0000-0002-2922-6498","https://scholar.google.com/citations?user=jJaSRS4AAAAJ"]}
+]}
+  </script>
 </head>
 <body>
   <a class="skip-link" href="#main">ข้ามไปเนื้อหา</a>
@@ -40,9 +47,9 @@
         <span>Mark Digital Academy</span>
       </a>
       <nav class="nav" aria-label="เมนูหน้าเว็บ">
-        <a href="#voices">ลองใช้</a>
-        <a href="#uses">ใช้ทำอะไรได้บ้าง</a>
-        <a href="#benchmarks">ขนาดและความเร็ว</a>
+        <a href="#compare">ฟังเทียบ</a>
+        <a href="#voices">ลองพิมพ์</a>
+        <a href="#uses">ใช้งานจริง</a>
         <a href="#get">ดาวน์โหลด</a>
         <a href="listen/">ช่วยทดสอบเสียง</a>
       </nav>
@@ -52,94 +59,140 @@
 
   <main id="main">
 
-    <!-- HERO BANNER -->
-    <section class="banner-hero" id="top">
-      <div class="wrap">
-        <h1 class="sr-only">Capy Nano TTS — โมเดลเสียงพูดภาษาไทยตัวจิ๋วที่รันบน CPU ได้เร็วมาก</h1>
-        <figure class="banner-frame reveal">
-          <img src="assets/hero-banner.jpg?v=20261229-v025" width="1920" height="1080" alt="Capy Nano TTS v0.2.5 — 0.99 MB ONNX INT8_MIN 804,671 พารามิเตอร์ 2 voices ค่าเริ่มต้นชายหนุ่มใสและหญิงใส รันบนเครื่องเอง">
-        </figure>
-        <div class="banner-cta reveal">
-          <a class="btn btn-orange" href="#uses">ดูไอเดียการใช้งาน <span aria-hidden="true">↓</span></a>
-          <a class="btn btn-outline-light" href="#voices">ลองใช้ในเบราว์เซอร์</a>
-          <a class="btn btn-outline-light" href="listen/">ช่วยฟังรุ่นใหม่ 3 นาที</a>
-          <p class="banner-note"><strong>0.99 MB</strong> streaming ONNX <span>·</span> <strong>205×</strong> real-time CPU <span>·</span> <strong>804,671</strong> พารามิเตอร์</p>
+    <!-- HERO -->
+    <section class="hero3" id="top">
+      <div class="wrap hero3-grid">
+        <div class="hero3-copy">
+          <p class="hero3-tag">Capy Nano TTS <b>v0.3</b></p>
+          <h1>พูดไทยปน English<br><em>ชัดในเสียงเดียว</em></h1>
+          <p class="hero3-lead">เปลี่ยนข้อความเป็นเสียงพูดในเครื่องของคุณ โมเดลทั้งตัวเล็กกว่ารูปถ่ายหนึ่งใบ ไม่ต้องใช้ GPU ไม่ต้องต่อคลาวด์</p>
+          <div class="hero3-cta">
+            <button type="button" class="btn btn-orange hero3-play" id="hero-play" aria-pressed="false"><span class="hero3-icon" aria-hidden="true">▶</span> <span class="hero3-label">ฟัง Capy พูด</span></button>
+            <a class="btn btn-outline-light" href="#voices">พิมพ์เองเลย</a>
+            <a class="btn btn-outline-light" href="listen/">ช่วยประเมินเสียง 3 นาที</a>
+          </div>
+          <p class="hero3-say" id="hero-say" aria-live="polite"></p>
+          <p class="hero3-by">พัฒนาโดย <a href="about.html">ดร.ชัชชัย หวังวิวัฒนา</a> มหาวิทยาลัยหอการค้าไทย</p>
+        </div>
+        <div class="hero3-art">
+          <img src="assets/hero-capy.jpg?v=0.3.0" width="760" height="954" alt="มาสคอต Capy ใส่หูฟัง" fetchpriority="high">
+          <canvas id="hero-wave" aria-hidden="true"></canvas>
         </div>
       </div>
     </section>
 
-    <!-- SMALL -->
-    <section class="section" id="small">
+    <!-- LISTEN -->
+    <section class="section" id="compare">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">01 / เล็กมาก</p>
-          <h2>ทั้งเสียงไทย <span class="underline">อยู่ในภาพถ่ายหนึ่งรูป</span></h2>
-          <p class="section-lead">ไม่ต้องมี GPU ไม่ต้องมีคลัสเตอร์ ไม่ต้องต่อคลาวด์ เสียงไทยทั้งชุดอยู่ในไฟล์เดียวที่ดาวน์โหลดเก็บไว้ รันบน CPU ได้เลย</p>
+          <p class="kicker">01 / ฟังความต่าง</p>
+          <h2>ประโยคเดียวกัน <span class="underline"><span style="white-space:nowrap">รุ่นเก่ากับรุ่นใหม่</span></span></h2>
+          <p class="section-lead">กดเล่นแล้วดูว่าเครื่องถอดเสียงฟังออกเป็นคำว่าอะไร คำที่ฟังผิดจะเป็นสีแดง</p>
         </div>
-
-        <div class="big-cards">
-          <article class="big-card card-cream reveal">
-            <p class="big-num">0.99 <small>MB</small></p>
-            <h3>ทั้งโมเดล</h3>
-            <p>804,671 พารามิเตอร์ ในไฟล์ ONNX INT8_MIN 0.99 MB (992,441 bytes) — vocabulary และ voice bins เป็นไฟล์เสริมขนาดเล็ก</p>
-            <span class="card-tag">≈ 1 รูปถ่าย</span>
-          </article>
-          <article class="big-card card-orange reveal">
-            <p class="big-num">205<span class="times">×</span></p>
-            <h3>เร็วกว่าเวลาจริง</h3>
-            <p>contact held-out 14 ข้อความ: 205× (หญิง) / 155× (ชาย); Thai-10: 238× / 182× บน Apple M4 CPU 4 thread · ONNX INT8_MIN (v0.2.4 benchmark) — CPU-only ไม่ต้องมี GPU</p>
-            <span class="card-tag">CPU · ไม่ต้องใช้ GPU</span>
-          </article>
-        </div>
-
-        <div class="size-panel reveal" aria-labelledby="size-title">
-          <div class="size-head">
-            <div>
-              <p class="kicker">ขนาดเดียวกัน ต่างกันหลายร้อยเท่า</p>
-              <h3 id="size-title">เล็กแค่ไหนกัน?</h3>
+        <div class="ab reveal" id="ab">
+          <div class="ab-tabs" role="group" aria-label="เลือกประโยค">
+            <button type="button" data-tab="mix" aria-pressed="true">ไทยปนอังกฤษ</button><button type="button" data-tab="th" aria-pressed="false">ภาษาไทย</button><button type="button" data-tab="en" aria-pressed="false">English</button>
+          </div>
+          <p class="ab-target"><span>ข้อความที่ให้อ่าน</span><strong id="ab-target"></strong></p>
+          <div class="ab-lanes">
+            <div class="ab-lane is-old">
+              <button type="button" class="ab-play" data-ab="v022" aria-label="เล่นเสียง v0.2.2"><span aria-hidden="true">▶</span></button>
+              <div class="ab-main"><p class="ab-ver">v0.2.2</p><canvas class="ab-wave" data-wave="v022" aria-hidden="true"></canvas>
+              <p class="ab-heard"><span>เครื่องฟังได้ยินว่า</span><q data-heard="v022"></q></p></div>
             </div>
-            <p class="size-note">สเกลเชิงเส้นของจำนวนพารามิเตอร์<br>Capy Nano คือเส้นบาง ๆ ทางซ้าย</p>
+            <div class="ab-lane is-new">
+              <button type="button" class="ab-play" data-ab="v03" aria-label="เล่นเสียง v0.3"><span aria-hidden="true">▶</span></button>
+              <div class="ab-main"><p class="ab-ver">v0.3</p><canvas class="ab-wave" data-wave="v03" aria-hidden="true"></canvas>
+              <p class="ab-heard"><span>เครื่องฟังได้ยินว่า</span><q data-heard="v03"></q></p></div>
+            </div>
           </div>
-          <div class="size-row">
-            <span class="size-name">Capy Nano TTS</span>
-            <span class="size-track"><span class="size-bar bar-capy" style="width:0.3%"></span></span>
-            <span class="size-val"><b>804,671</b></span>
-          </div>
-          <div class="size-row">
-            <span class="size-name">OmniVoice 0.6B</span>
-            <span class="size-track"><span class="size-bar bar-omni" style="width:100%"></span></span>
-            <span class="size-val">600,000,000</span>
-          </div>
-          <p class="size-foot"><strong>เล็กกว่า OmniVoice 0.6B ประมาณ 3,300×</strong> และ <strong>เร็วกว่า ≈263×</strong> — เสียงไทยทั้งชุดใน 0.99 MB ONNX INT8_MIN<br>
-            <span class="size-disclaimer">205× contact median (หญิง, v0.2.4 benchmark) บน Apple M4 CPU 4 thread · 0.99 MB ONNX INT8_MIN</span>
-          </p>
+          <button type="button" class="btn btn-orange ab-both" id="ab-both">▶ เล่นเทียบกันทั้งสองรุ่น</button>
         </div>
+        <p class="table-note reveal">ตัวอย่างนี้เลือกประโยคที่ความต่างเห็นชัด ผลเฉลี่ยจากทั้งชุดทดสอบอยู่ด้านล่าง ปรับความดังของสองรุ่นให้เท่ากันแล้ว</p>
+
+        <h3 class="dots-title reveal">เฉลี่ยทั้งชุดทดสอบ ผิดกี่จุดใน 100</h3>
+        <div class="dots-grid reveal" id="dots">
+          <article class="dots-card" data-old="22.9" data-new="3.1"><h4>English</h4><p>ทุก 100 คำ</p></article>
+          <article class="dots-card" data-old="19.5" data-new="11.9"><h4>ไทยปนอังกฤษ</h4><p>ทุก 100 ตัวอักษร</p></article>
+          <article class="dots-card" data-old="4.2" data-new="2.7"><h4>ภาษาไทย</h4><p>ทุก 100 ตัวอักษร</p></article>
+        </div>
+        <details class="numbers reveal"><summary>ดูตัวเลขทั้งหมดและวิธีวัด</summary>
+        <div class="table-wrap" style="margin-top:28px">
+          <table class="bench-table">
+            <caption>ผลวัดด้วยวิธีเดียวกันทั้งสองรุ่น วันที่ 30 ธันวาคม 2026</caption>
+            <thead><tr><th scope="col">รายการ</th><th scope="col">v0.2.2</th><th scope="col">v0.3</th><th scope="col">ความต่าง</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">พารามิเตอร์</th><td>806,015</td><td class="new"><strong>646,997</strong></td><td>น้อยลง 20%</td></tr>
+              <tr><th scope="row">ไฟล์โมเดล</th><td>3.69 MB</td><td class="new"><strong>0.72 MB</strong></td><td>เล็กลง 80%</td></tr>
+              <tr><th scope="row">ไฟล์ทั้งหมดที่ใช้พูดไทยและอังกฤษ</th><td>12.4 MB</td><td class="new"><strong>1.9 MB</strong></td><td>เล็กลง 84%</td></tr>
+              <tr><th scope="row">ความผิดพลาด ภาษาไทย (CER)</th><td>4.2%</td><td class="new"><strong>2.7%</strong></td><td>ลดลง 36%</td></tr>
+              <tr><th scope="row">ความผิดพลาด ไทยปนอังกฤษ (CER)</th><td>19.5%</td><td class="new"><strong>11.9%</strong></td><td>ลดลง 39%</td></tr>
+              <tr><th scope="row">ความผิดพลาด ภาษาอังกฤษ (WER)</th><td>22.9%</td><td class="new"><strong>3.1%</strong></td><td>ลดลง 86%</td></tr>
+              <tr><th scope="row">ความเร็วในเบราว์เซอร์ 1 เธรด</th><td>91×</td><td class="new"><strong>89×</strong></td><td>เท่าเดิม</td></tr>
+              <tr><th scope="row">ข้อความต่อครั้งบนเว็บ</th><td>200 ตัวอักษร</td><td class="new"><strong>2,000 ตัวอักษร</strong></td><td>เล่นได้ระหว่างสร้าง</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="table-note">ความผิดพลาดวัดโดยให้โปรแกรมรู้จำเสียงถอดข้อความกลับ (ยิ่งน้อยยิ่งดี) จาก 217 ประโยค × 2 เสียง: Pruksa-Stream สำหรับไทยและไทยปนอังกฤษ, Whisper large-v3-turbo สำหรับอังกฤษ ค่านี้ใช้แทนความชัดโดยประมาณ ยังไม่มีการทดสอบด้วยผู้ฟังจำนวนมาก ความเร็ววัดบน Apple M4 รายละเอียดใน <a href="https://github.com/redeian/capy-nano-tts/blob/main/docs/v0.3/MODEL_CARD.md">Model Card</a></p>
+        </details>
       </div>
     </section>
 
-    <!-- LIVE BROWSER APP -->
+    <!-- RACE -->
+    <section class="section section-ink" id="race">
+      <div class="wrap">
+        <div class="section-head light reveal">
+          <p class="kicker">02 / ความเร็ว</p>
+          <h2>แข่งกันอ่าน <span class="underline-yellow">เสียงยาว 30 วินาที</span></h2>
+          <p class="section-lead">กดปล่อยตัวแล้วดูตามเวลาจริง ใครสร้างเสียงเสร็จก่อน</p>
+        </div>
+        <div class="race reveal" id="race-box">
+          <div class="race-lane is-new" data-speed="89"><p><strong>Capy v0.3</strong><span>0.65 ล้านพารามิเตอร์</span></p><div class="race-track"><i></i></div><output>พร้อม</output></div>
+          <div class="race-lane" data-speed="5"><p><strong>โมเดลไทยทั่วไป</strong><span>82 ล้านพารามิเตอร์</span></p><div class="race-track"><i></i></div><output>พร้อม</output></div>
+          <button type="button" class="btn btn-orange" id="race-go">ปล่อยตัว</button>
+        </div>
+        <p class="table-note reveal">ผลเบื้องต้นบน CPU ของ Apple M4 ใช้ 1 เธรด: v0.3 วัดในเบราว์เซอร์ได้ 89 เท่าของเวลาจริง ส่วน <a href="https://huggingface.co/wayu-ai/wayu-paxa-tts-edge">Wayu-Paxa-TTS-Edge</a> วัดบน PyTorch ได้ราว 5 เท่า โมเดลนั้นมี 12 เสียงและออกแบบมาคนละเป้าหมาย ความเร็วของ v0.3 เท่ากับ v0.2.2 (91 เท่า) ทั้งที่ไฟล์เล็กลงและพูดชัดขึ้น</p>
+      </div>
+    </section>
+
+    <!-- SIZE -->
+    <section class="section" id="small">
+      <div class="wrap scale-grid">
+        <div class="section-head reveal">
+          <p class="kicker">03 / ขนาด</p>
+          <h2>จุดสีส้มนั่นแหละ<br><span class="underline">คือ v0.3 ทั้งชุด</span></h2>
+          <p class="section-lead">พื้นที่ในภาพเป็นสัดส่วนจริงของขนาดไฟล์ ยิ่งเล็ก คนเปิดเว็บยิ่งไม่ต้องรอ</p>
+          <ul class="scale-list">
+            <li class="k-new"><strong>1.9 MB</strong><span>v0.3 รวมตัวอ่านข้อความและตัวรัน</span><em>โหลดบนเน็ต 20 Mbps ราว 0.8 วินาที</em></li>
+            <li class="k-old"><strong>12.4 MB</strong><span>v0.2.2 ครบชุดแบบเดียวกัน</span><em>ราว 5 วินาที</em></li>
+            <li class="k-gen"><strong>327 MB</strong><span>โมเดลไทยทั่วไป 82 ล้านพารามิเตอร์ เฉพาะไฟล์โมเดล</span><em>ราว 131 วินาที</em></li>
+          </ul>
+        </div>
+        <div class="scale-box reveal" role="img" aria-label="สี่เหลี่ยมเทียบขนาดไฟล์: โมเดลทั่วไป 327 MB, v0.2.2 12.4 MB, v0.3 1.9 MB"><span class="sq-gen">327 MB</span><span class="sq-old" style="width:19.5%"></span><span class="sq-new" style="width:7.7%"></span></div>
+      </div>
+    </section>
+
     <section class="section section-tinted" id="voices">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">02 / ลองใช้เลย</p>
-          <h2>รันโมเดล <span class="underline">ในเบราว์เซอร์ของคุณ</span></h2>
-          <p class="section-lead">พิมพ์ข้อความไทย (ไม่เกิน <strong>2,000 ตัวอักษร</strong>) หรือเลือกตัวอย่าง แล้วกด <strong>สร้างเสียง</strong> — ตัว ONNX <strong>0.99 MB</strong> ทำงานในแท็บนี้ผ่าน WebAssembly ไม่มีเซิร์ฟเวอร์ ไม่ต้อง GPU ไม่อัปโหลดอะไรขึ้นไป</p>
+          <p class="kicker">04 / ลองพิมพ์เอง</p>
+          <h2>พิมพ์อะไรก็ได้ <span class="underline">แล้วฟังเลย</span></h2>
+          <p class="section-lead">พิมพ์ข้อความไทย อังกฤษ หรือผสมกัน (ไม่เกิน <strong>2,000 ตัวอักษร</strong>) หรือเลือกตัวอย่าง แล้วกด <strong>สร้างเสียง</strong> โมเดลทำงานในแท็บนี้ ข้อความไม่ถูกส่งออกไปไหน</p>
         </div>
-        <p class="live-claim reveal"><strong>⚡ เสี้ยววินาที</strong> ทุกเสียงสร้างเสร็จในเวลาไม่ถึงหนึ่งวินาที · <strong>100% ส่วนตัว</strong> ไม่ใช้คลาวด์ · <strong>ฟรี</strong> ไม่มีค่าใช้จ่าย</p>
 
         <div class="live-app reveal" id="live-app">
           <div class="live-controls">
             <div class="live-input-head">
-              <label class="picker-label" for="live-input">1 · พิมพ์ข้อความไทยของคุณ</label>
+              <label class="picker-label" for="live-input">1 · พิมพ์ข้อความของคุณ</label>
               <span class="live-char-count" id="live-char-count">0 / 2,000</span>
             </div>
-            <textarea id="live-input" class="live-input" rows="5" maxlength="2000" spellcheck="false" placeholder="พิมพ์ข้อความภาษาไทยที่นี่…">คิวที่ 42 กรุณามาที่ช่อง 3 ครับ</textarea>
-            <p class="live-input-meta">ภาษาไทย · ตัวเลข เบอร์โทร ที่อยู่ รหัสไปรษณีย์ อ่านอัตโนมัติ · ไม่เกิน 2,000 ตัวอักษร</p>
+            <textarea id="live-input" class="live-input" rows="5" maxlength="2000" spellcheck="false" placeholder="พิมพ์ข้อความไทยหรืออังกฤษที่นี่…">คิวที่ 42 กรุณามาที่ช่อง 3 ครับ</textarea>
+            <p class="live-input-meta">ไทยและอังกฤษ · อ่านตัวเลข ราคา วันที่ เบอร์โทร และรหัส OTP ให้อัตโนมัติ · ไม่เกิน 2,000 ตัวอักษร</p>
 
-            <p class="picker-label live-preset-label" id="live-voice-label">2 · เลือกเสียง (ค่าเริ่มต้น: ชายหนุ่มใส)</p>
+            <p class="picker-label live-preset-label" id="live-voice-label">2 · เลือกเสียง</p>
             <div class="chips voice-chips" role="group" aria-labelledby="live-voice-label">
-              <button type="button" class="chip is-active" data-live-voice="1" aria-pressed="true"><span class="chip-dot"></span>ชายหนุ่มใส</button>
-              <button type="button" class="chip" data-live-voice="0" aria-pressed="false"><span class="chip-dot"></span>หญิงใส</button>
+              <button type="button" class="chip is-active" data-live-voice="1" aria-pressed="true"><span class="chip-dot"></span>เสียงชาย</button>
+              <button type="button" class="chip" data-live-voice="0" aria-pressed="false"><span class="chip-dot"></span>เสียงหญิง</button>
             </div>
 
             <p class="picker-label live-preset-label" id="live-prompt-label">3 · หรือเริ่มจากตัวอย่างธุรกิจ</p>
@@ -155,13 +208,13 @@
               <button type="button" class="chip" data-live-prompt="device" aria-pressed="false">อุปกรณ์ IoT</button>
             </div>
             <button type="button" class="btn btn-orange live-generate" id="live-generate">สร้างเสียงจากข้อความของฉัน <span aria-hidden="true">▶</span></button>
-            <p class="live-status" id="live-status" role="status" aria-live="polite">ยังไม่ได้โหลดโมเดล — กด “สร้างเสียง” ได้เลย ครั้งแรกใช้ประมาณ 0.99 MB</p>
-            <p class="board-hint">ทำงานบนอุปกรณ์คุณ 100%: ONNX Runtime Web + WebAssembly เสียงถูกสร้างสดโดยโมเดล ไม่ใช่ไฟล์ที่อัดไว้ล่วงหน้า ข้อความตัวอย่างใช้สรรพนามหญิง/ชายตามเสียงที่เลือก ส่วนข้อความที่พิมพ์จะโหลดตัวอ่านไทย FastThaiG2P เพิ่มครั้งเดียว</p>
+            <p class="live-status" id="live-status" role="status" aria-live="polite">ยังไม่ได้โหลดโมเดล กด “สร้างเสียง” ได้เลย ครั้งแรกดาวน์โหลดประมาณ 1.9 MB</p>
+            <p class="board-hint">เสียงสร้างสดบนอุปกรณ์ของคุณ และเริ่มเล่นได้ก่อนสร้างครบทั้งข้อความ</p>
           </div>
 
           <div class="player-card">
             <p class="player-kicker">ผลลัพธ์สด · เสียงที่เลือก</p>
-            <p class="player-voice" id="live-voice-caption">เสียง 1 · clean_male — ชายหนุ่มใส</p>
+            <p class="player-voice" id="live-voice-caption">เสียงชาย</p>
             <div class="wave-player" id="wave-player">
               <button type="button" class="wave-play" id="wave-play-btn" aria-label="เล่นเสียง" disabled>
                 <svg class="wave-icon-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5l12 7-12 7z" fill="currentColor"/></svg>
@@ -181,14 +234,12 @@
               <span><b id="live-audio-sec">—</b> วิ เสียง</span>
               <span><b id="live-rtf">—×</b> เรียลไทม์</span>
             </div>
-            <p class="wave-claim">ทุกเสียงสร้างเสร็จในเสี้ยววินาที บนอุปกรณ์ของคุณ — ไม่ใช้คลาวด์ ไม่มีค่าใช้จ่าย</p>
             <div class="wave-trust" aria-label="ความเป็นส่วนตัวและค่าใช้จ่าย">
               <span>ไม่ใช้คลาวด์</span><span>ไม่ส่งข้อมูลออก</span><span>ไม่มีค่าใช้จ่าย</span>
             </div>
           </div>
         </div>
 
-        <p class="footnote reveal">เดโมในเบราว์เซอร์: <strong>0.99 MB</strong> INT8_MIN ONNX เลือกเสียงได้ 2 แบบ (ค่าเริ่มต้นชายหนุ่มใส/หญิงใส) วัดเวลาบนอุปกรณ์นี้หลังโมเดลถูก cache แล้ว ข้อความที่พิมพ์จะโหลดตัวอ่านไทย FastThaiG2P เพิ่มหนึ่งครั้ง — แพ็กเกจ offline + dependencies ดาวน์โหลดได้ด้านล่าง</p>
       </div>
     </section>
 
@@ -196,10 +247,10 @@
     <section class="section section-ink" id="uses">
       <div class="wrap">
         <div class="section-head light reveal">
-          <p class="kicker">03 / ใช้ทำอะไรได้บ้าง</p>
+          <p class="kicker">05 / ใช้ทำอะไรได้บ้าง</p>
           <h2>เสียงไทยตัวจิ๋ว <span class="underline-yellow">ที่ออกแบบมาเพื่อธุรกิจ SME</span></h2>
-          <p class="section-lead">สร้างมาเพื่อข้อความสั้น ๆ ในธุรกิจจริง: เรียกคิว ตอบแชท ไลฟ์ขายของ แจ้งเตือน และโปรโมชั่น — “ฟังรู้เรื่อง เร็ว และเบาเครื่อง”</p>
-          <p class="use-tip reveal">🔊 กดปุ่มฟังเสียงในแต่ละการ์ดได้เลย — เลือกฟังเสียงหญิงใสหรือเสียงชายหนุ่มใสได้ทันที</p>
+          <p class="section-lead">เรียกคิว ตอบแชท ไลฟ์ขายของ แจ้งเตือน และประกาศโปรโมชั่น ทำงานในเครื่องของร้านได้โดยไม่มีค่าบริการรายครั้ง</p>
+          <p class="use-tip reveal">กดปุ่มในแต่ละการ์ดเพื่อฟังเสียงที่สร้างจาก v0.3</p>
         </div>
 
         <div class="use-grid">
@@ -211,8 +262,8 @@
             <span class="use-tag">คิวและออเดอร์</span>
           
             <div class="use-audio" role="group" aria-label="ฟังเสียงตัวอย่าง">
-              <button type="button" class="use-listen" data-use-key="queue" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิงใส</button>
-              <button type="button" class="use-listen" data-use-key="queue" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชายหนุ่มใส</button>
+              <button type="button" class="use-listen" data-use-key="queue" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิง</button>
+              <button type="button" class="use-listen" data-use-key="queue" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชาย</button>
             </div>
           </article>
           <article class="use-card reveal">
@@ -223,8 +274,8 @@
             <span class="use-tag">ไลฟ์สด</span>
           
             <div class="use-audio" role="group" aria-label="ฟังเสียงตัวอย่าง">
-              <button type="button" class="use-listen" data-use-key="live" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิงใส</button>
-              <button type="button" class="use-listen" data-use-key="live" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชายหนุ่มใส</button>
+              <button type="button" class="use-listen" data-use-key="live" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิง</button>
+              <button type="button" class="use-listen" data-use-key="live" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชาย</button>
             </div>
           </article>
           <article class="use-card reveal">
@@ -235,8 +286,8 @@
             <span class="use-tag">ตอบกลับอัตโนมัติ</span>
           
             <div class="use-audio" role="group" aria-label="ฟังเสียงตัวอย่าง">
-              <button type="button" class="use-listen" data-use-key="chat" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิงใส</button>
-              <button type="button" class="use-listen" data-use-key="chat" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชายหนุ่มใส</button>
+              <button type="button" class="use-listen" data-use-key="chat" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิง</button>
+              <button type="button" class="use-listen" data-use-key="chat" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชาย</button>
             </div>
           </article>
           <article class="use-card reveal">
@@ -247,8 +298,8 @@
             <span class="use-tag">นัดหมาย</span>
           
             <div class="use-audio" role="group" aria-label="ฟังเสียงตัวอย่าง">
-              <button type="button" class="use-listen" data-use-key="appointment" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิงใส</button>
-              <button type="button" class="use-listen" data-use-key="appointment" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชายหนุ่มใส</button>
+              <button type="button" class="use-listen" data-use-key="appointment" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิง</button>
+              <button type="button" class="use-listen" data-use-key="appointment" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชาย</button>
             </div>
           </article>
           <article class="use-card reveal">
@@ -259,8 +310,8 @@
             <span class="use-tag">ป้ายเสียงหน้าร้าน</span>
           
             <div class="use-audio" role="group" aria-label="ฟังเสียงตัวอย่าง">
-              <button type="button" class="use-listen" data-use-key="promo" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิงใส</button>
-              <button type="button" class="use-listen" data-use-key="promo" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชายหนุ่มใส</button>
+              <button type="button" class="use-listen" data-use-key="promo" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิง</button>
+              <button type="button" class="use-listen" data-use-key="promo" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชาย</button>
             </div>
           </article>
           <article class="use-card reveal">
@@ -271,8 +322,8 @@
             <span class="use-tag">ออฟไลน์</span>
           
             <div class="use-audio" role="group" aria-label="ฟังเสียงตัวอย่าง">
-              <button type="button" class="use-listen" data-use-key="kiosk" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิงใส</button>
-              <button type="button" class="use-listen" data-use-key="kiosk" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชายหนุ่มใส</button>
+              <button type="button" class="use-listen" data-use-key="kiosk" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิง</button>
+              <button type="button" class="use-listen" data-use-key="kiosk" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชาย</button>
             </div>
           </article>
           <article class="use-card reveal">
@@ -283,103 +334,24 @@
             <span class="use-tag">แจ้งงานเสร็จ</span>
           
             <div class="use-audio" role="group" aria-label="ฟังเสียงตัวอย่าง">
-              <button type="button" class="use-listen" data-use-key="service" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิงใส</button>
-              <button type="button" class="use-listen" data-use-key="service" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชายหนุ่มใส</button>
+              <button type="button" class="use-listen" data-use-key="service" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิง</button>
+              <button type="button" class="use-listen" data-use-key="service" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชาย</button>
             </div>
           </article>
           <article class="use-card reveal">
             <span class="use-no">08</span>
             <h3>อุปกรณ์ฝังตัว · IoT · หุ่นยนต์</h3>
-            <p>เสียงตอบรับ/แจ้งเตือนในอุปกรณ์หรือหุ่นยนต์ ใช้ ONNX แค่ 0.99 MB ฝังในบอร์ด Raspberry Pi-class ได้</p>
+            <p>เสียงตอบรับ/แจ้งเตือนในอุปกรณ์หรือหุ่นยนต์ ทั้งโมเดลมีขนาด 0.72 MB</p>
             <blockquote class="use-say">“อุปกรณ์พร้อมใช้งานแล้วค่ะ อุณหภูมิปัจจุบัน 25 องศาเซลเซียส”</blockquote>
-            <span class="use-tag">embedded · 0.99 MB</span>
+            <span class="use-tag">โมเดล 0.72 MB</span>
           
             <div class="use-audio" role="group" aria-label="ฟังเสียงตัวอย่าง">
-              <button type="button" class="use-listen" data-use-key="device" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิงใส</button>
-              <button type="button" class="use-listen" data-use-key="device" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชายหนุ่มใส</button>
+              <button type="button" class="use-listen" data-use-key="device" data-use-voice="0" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงหญิง</button>
+              <button type="button" class="use-listen" data-use-key="device" data-use-voice="1" aria-pressed="false"><span class="use-listen-icon" aria-hidden="true">▶</span> ฟังเสียงชาย</button>
             </div>
           </article>
         </div>
 
-        <div class="use-strip reveal">
-          <div><span class="use-strip-num">0.99 MB</span><span>ONNX ทั้งโมเดล</span></div>
-          <div><span class="use-strip-num">205×</span><span>เร็วกว่าเวลาจริงบน CPU 4 thread</span></div>
-          <div><span class="use-strip-num">0 ฿</span><span>ไม่มีค่า API หรือคลาวด์</span></div>
-          <div><span class="use-strip-num">ออฟไลน์</span><span>ไม่ต้องต่อเน็ตก็ใช้ได้</span></div>
-        </div>
-        <p class="use-foot reveal">ลองนึกภาพ: ร้านกาแฟเล็ก ๆ ใช้ laptop เครื่องเดียวเปิดเสียงเรียกคิวลูกค้าทีละคน · คลินิกใช้จอเดียวประกาศคิวและชื่อคนไทย · ทีมการตลาดทำเสียงพากย์ 20 เวอร์ชันก่อนเที่ยง — ไม่ต้องซื้อ GPU ไม่ต้องจ่ายรายเดือน</p>
-        <p class="use-foot reveal"><strong>ทุกประโยคตัวอย่างด้านบนมีเสียงจริงให้ลองในเดโมด้านล่าง</strong> — เลือกเสียงหญิง/ชายได้ 2 แบบ สร้างด้วย ONNX 0.99 MB ในเครื่อง</p>
-        <p class="use-foot reveal">ไอเดียเพิ่มเติม: ตู้ขายของ · ลิฟต์ · ป้ายรถเมล์ · พิพิธภัณฑ์ · ฟิตเนส · โรงงาน · ระบบเรียกคิวในแอป · หน้าสินค้าในเว็บ · ระบบตอบกลับในเกม · ป้ายบอกทางในรีสอร์ต</p>
-      </div>
-    </section>
-
-    <!-- SIZE & SPEED -->
-    <section class="section" id="benchmarks">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <p class="kicker">04 / ขนาดและความเร็ว</p>
-          <h2>เล็กกว่า OmniVoice ≈3,300× <span class="underline">เร็วกว่า ≈263×</span></h2>
-          <p class="section-lead">804,671 พารามิเตอร์ · 0.99 MB ONNX INT8_MIN · 205× real-time บน CPU (v0.2.4 benchmark) — ออกแบบเพื่อ CPU โดยเฉพาะ เบาพอสำหรับ laptop, มือถือ และบอร์ดเล็ก</p>
-        </div>
-
-        <div class="table-wrap reveal">
-          <table class="bench-table">
-            <caption>ตารางเปรียบเทียบขนาดและความเร็ว (ไม่เปรียบเทียบคุณภาพในตารางนี้) — โจทย์เดียวกัน วัดบน M4 CPU สำหรับ Capy และ M4 MPS สำหรับ OmniVoice</caption>
-            <thead>
-              <tr>
-                <th scope="col">โมเดล</th>
-                <th scope="col">พารามิเตอร์</th>
-                <th scope="col">ไฟล์โมเดล</th>
-                <th scope="col">RTF (มัธยฐาน) ↑</th>
-                <th scope="col">เทียบกับ Capy</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr class="row-capy">
-                <th scope="row">Capy Nano TTS <span class="row-flag">v0.2.5</span></th>
-                <td><strong>804,671</strong><br>per model</td>
-                <td>0.99 MB ONNX INT8_MIN<br><strong>INT8_MIN · chunk_init=36</strong></td>
-                <td><strong>205×</strong> CPU</td>
-                <td>1×</td>
-              </tr>
-              <tr>
-                <th scope="row">OmniVoice 0.6B <span class="row-flag soft">zero-shot model</span></th>
-                <td>600,000,000</td>
-                <td>3.27 GB</td>
-                <td>0.78× MPS</td>
-                <td>ช้ากว่า ≈263×</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="table-note reveal"><strong>v0.2.5 (INT8_MIN 0.992 MB, chunk_init=36)</strong> · small held-out 16 Pruksa CER: v0.2.4 base <strong>3.33%</strong> → B3 PyTorch <strong>1.73%</strong> → shipped INT8_MIN <strong>3.25%</strong>; long-3 <strong>28.16% → 27.04%</strong> · v0.2.4 full-benchmark baseline: v2-22 mean CER 15.90% / English WER 46.38% · hard-24 14.20% · code-switch-12 14.91% · Thai-10 8.81% · English-words-30 59.87% (ASR proxy; no full re-run for v0.2.5; no human MOS) — <a href="https://github.com/redeian/capy-nano-tts/blob/main/V025_B3_HF.md">V025_B3_HF.md</a>. ความเร็ว/contact/Thai-10: streaming ONNX INT8_MIN (chunk_init=36) บน M4 CPU 4 thread (v0.2.4 benchmark).</p>
-
-        <div class="verdict-grid">
-          <div class="verdict verdict-good reveal">
-            <p class="verdict-title">ทันที</p>
-            <ul>
-              <li><strong>205× contact median</strong> (หญิง) บน CPU 4 thread Apple M4</li>
-              <li><strong>238×</strong> Thai-10 median (หญิง) · <strong>182×</strong> (ชาย)</li>
-              <li>first chunk ≈ <strong>4 ms</strong> · ONNX INT8_MIN 0.99 MB</li>
-            </ul>
-          </div>
-          <div class="verdict verdict-tiny reveal">
-            <p class="verdict-title">จิ๋ว</p>
-            <ul>
-              <li><strong>804,671 พารามิเตอร์</strong> · <strong>0.99 MB</strong> ONNX INT8_MIN</li>
-              <li><strong>0.99 MB</strong> streaming INT8_MIN ONNX</li>
-              <li>ประมาณภาพถ่ายมือถือหนึ่งรูป · 2 voices</li>
-            </ul>
-          </div>
-          <div class="verdict verdict-win reveal">
-            <p class="verdict-title">รันบนอุปกรณ์ CPU</p>
-            <ul>
-              <li>ไม่ต้องใช้ GPU, API key หรือคลาวด์</li>
-              <li>สำหรับ laptop, คอมเล็ก และบอร์ด <strong>Raspberry Pi-class</strong></li>
-              <li>เดโมในเบราว์เซอร์รันด้วย WebAssembly</li>
-            </ul>
-          </div>
-        </div>
       </div>
     </section>
 
@@ -387,71 +359,53 @@
     <section class="section section-cream" id="get">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="kicker">05 / ดาวน์โหลด</p>
-          <h2>เอาโมเดลจิ๋วนี้ไป <span class="underline">รันที่ไหนก็ได้</span></h2>
-          <p class="section-lead">ดาวน์โหลด <strong>แพ็กเกจครบชุด v0.2.5</strong> — model 0.99 MB + voices + vocab + G2P + ONNX Runtime Web + offline demo + คู่มือ (ไม่ใช่แค่ model) หรือเลือกเฉพาะ ONNX 0.99 MB</p>
+          <p class="kicker">06 / ดาวน์โหลด</p>
+          <h2>นำไปใช้ <span class="underline">ในงานของคุณ</span></h2>
+          <p class="section-lead">ใช้ได้ในเบราว์เซอร์และ Node.js 18 ขึ้นไป ไม่ต้องติดตั้งไลบรารีอื่น</p>
         </div>
-
         <div class="download-grid">
-          <a class="download-card download-orange reveal" href="https://github.com/redeian/capy-nano-tts/releases/download/v0.2.5/capy-nano-tts-v0.2.5-0.99MB.zip" download>
-            <span class="download-kicker">v0.2.5 · COMPLETE OFFLINE PACKAGE</span>
-            <strong>capy-nano-tts-v0.2.5-0.99MB.zip</strong>
-            <span class="download-size">0.99 MB ONNX + dependencies + offline demo + คู่มือ · ~22 MB</span>
-            <span class="download-arrow" aria-hidden="true">↓</span>
-          </a>
-          <a class="download-card reveal" href="https://github.com/redeian/capy-nano-tts/raw/main/docs/model/capy_nano_tts_stream_int8_min_perrow.onnx" download>
-            <span class="download-kicker">STREAMING ONNX · INT8_MIN · model only</span>
-            <strong>capy_nano_tts_stream_int8_min_perrow.onnx</strong>
-            <span class="download-size">0.99 MB · 992,441 bytes</span>
-            <span class="download-arrow" aria-hidden="true">↓</span>
-          </a>
+          <a class="download-card download-orange reveal" href="listen/">
+            <span class="download-kicker">v0.3 อยู่ในช่วงทดสอบ</span><strong>ช่วยฟังก่อนเปิดให้ดาวน์โหลด</strong>
+            <span class="download-size">ใช้เวลาราว 3 นาที เมื่อทดสอบเสร็จจะเปิดให้ดาวน์โหลดทั้งชุด</span><span class="download-arrow" aria-hidden="true">→</span></a>
           <a class="download-card reveal" href="https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.5" target="_blank" rel="noopener">
-            <span class="download-kicker">RELEASE · RUNTIME CONFIG · DOCS</span>
-            <strong>GitHub Release v0.2.5</strong>
-            <span class="download-size">model card · vocab · runtime.json · guides</span>
-            <span class="download-arrow" aria-hidden="true">↗</span>
-          </a>
+            <span class="download-kicker">รุ่นก่อนหน้า</span><strong>v0.2.5</strong><span class="download-size">ดาวน์โหลดไปใช้ได้ตอนนี้</span><span class="download-arrow" aria-hidden="true">↗</span></a>
+          <a class="download-card reveal" href="https://github.com/redeian/capy-nano-tts/blob/main/docs/v0.3/MODEL_CARD.md" target="_blank" rel="noopener">
+            <span class="download-kicker">รายละเอียดโมเดล</span><strong>Model Card</strong><span class="download-size">ข้อมูลฝึก วิธีวัดผล และข้อจำกัด</span><span class="download-arrow" aria-hidden="true">↗</span></a>
         </div>
-        <p class="tiny-note reveal">สัญญาอนุญาต: <a href="https://github.com/redeian/capy-nano-tts/blob/main/LICENSE">Apache‑2.0</a> · 2 voices · v0.2.5 · <a href="https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.5">Release v0.2.5</a> · <a href="https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.3">v0.2.3 archive</a> · ต้องใช้ <code>chunk_init=36</code></p>
+        <p class="tiny-note reveal">สัญญาอนุญาต <a href="https://github.com/redeian/capy-nano-tts/blob/main/docs/v0.3/LICENSE">Apache-2.0</a> · เสียงที่ได้เป็นเสียงสังเคราะห์ โปรดแจ้งผู้ฟัง และห้ามใช้แอบอ้างเป็นบุคคลอื่น</p>
       </div>
     </section>
 
     <!-- REFERENCES / CITE -->
     <section class="section section-tinted" id="references">
       <div class="wrap">
-        <div class="section-head reveal">
-          <p class="kicker">06 / อ้างอิงและเครดิต</p>
-          <h2>สร้างโดย <span class="underline">Chatchai Wangwiwattana</span></h2>
-        </div>
+        <div class="section-head reveal"><p class="kicker">07 / อ้างอิง</p><h2>อ้างอิง <span class="underline">และเครดิต</span></h2></div>
         <div class="cite-grid">
           <div class="cite-block reveal">
-            <div class="cite-head">
-              <h3>BibTeX</h3>
-              <button type="button" class="copy-btn copy-dark" data-copy="bibtex">คัดลอก</button>
-            </div>
+            <div class="cite-head"><h3>BibTeX</h3><button type="button" class="copy-btn copy-dark" data-copy="bibtex">คัดลอก</button></div>
 <pre class="code cite-code" id="bibtex">@software{wangwiwattana_capy_nano_tts_2026,
   author  = {Wangwiwattana, Chatchai},
-  title   = {Capy Nano TTS: a 0.8M-parameter Thai-first text-to-speech model},
+  title   = {Capy Nano TTS: a small Thai and English text-to-speech model},
   year    = {2026},
-  version = {0.2},
+  version = {0.3.0},
   url     = {https://github.com/redeian/capy-nano-tts},
-  note    = {Apache-2.0}
+  license = {Apache-2.0}
 }</pre>
           </div>
           <div class="ref-list reveal">
-            <h3>เอกสารอ้างอิง</h3>
+            <h3>งานที่ใช้ต่อยอด</h3>
             <ol>
-              <li>KingNish (2026). <a href="https://github.com/KingNish24/chotu-tts">Chotu‑TTS v0.3</a> — Apache‑2.0 (base model).</li>
-              <li>PyThaiNLP / Wannaphong Phatthiyaphaibun (2026). <a href="https://huggingface.co/pythainlp/MakHamTTS">MakHamTTS</a> — Apache‑2.0 (teacher); <a href="https://huggingface.co/datasets/pythainlp/MakHamTTS-dataset">MakHamTTS-dataset</a> — CC‑BY‑4.0 (training texts, attribution required).</li>
-              <li><a href="https://huggingface.co/hexgrad/Kokoro-82M">Kokoro‑82M</a> — Apache‑2.0; <a href="https://github.com/wannaphong/MakHamTTS">MakHamTTS code</a> — Apache‑2.0.</li>
-              <li><a href="https://github.com/awslabs/FastThaiG2P">FastThaiG2P</a> — Apache‑2.0 (Thai G2P + normalization; JS port used in the browser).</li>
-              <li>Zhu, H. et al. (2026). <a href="https://arxiv.org/abs/2604.00688">OmniVoice: Towards Omnilingual Zero-Shot Text-to-Speech with Diffusion Language Models</a>. arXiv:2604.00688 — size/speed comparison only.</li>
-              <li>Radford, A. et al. (2023). <a href="https://arxiv.org/abs/2212.04356">Whisper: Robust Speech Recognition via Large-Scale Weak Supervision</a>. ICML · <a href="https://github.com/tarepan/SpeechMOS">SpeechMOS / UTMOS</a> · <a href="https://onnxruntime.ai/">ONNX Runtime Web</a> (MIT).</li>
+              <li><a href="https://huggingface.co/openbmb/VoxCPM2">VoxCPM2</a> (OpenBMB) เสียงต้นแบบสำหรับฝึก — Apache-2.0</li>
+              <li><a href="https://github.com/KingNish24/chotu-tts">Chotu-TTS v0.3</a> (KingNish) จุดเริ่มต้นของตัวทำนายเสียง — Apache-2.0</li>
+              <li><a href="https://huggingface.co/datasets/pythainlp/MakHamTTS-dataset">MakHamTTS-dataset</a> (PyThaiNLP) ข้อความฝึกภาษาไทย — CC-BY-4.0</li>
+              <li><a href="https://doi.org/10.5281/zenodo.10795907">ThaiNER 2.2</a> (PyThaiNLP) ข้อความฝึกภาษาไทย — CC-BY-3.0</li>
+              <li><a href="https://github.com/openai/grade-school-math">GSM8K</a> (OpenAI) ข้อความฝึกภาษาอังกฤษ — MIT</li>
+              <li><a href="https://github.com/wannaphong/MakHamTTS">MakHamTTS</a> และ <a href="https://github.com/awslabs/FastThaiG2P">FastThaiG2P</a> พจนานุกรมและกฎอ่านไทย — Apache-2.0</li>
+              <li><a href="https://github.com/hexgrad/misaki">misaki</a> และ <a href="https://github.com/CrealikaCom/misaki-js">misaki-js</a> พจนานุกรมและกฎอ่านอังกฤษ — Apache-2.0</li>
             </ol>
-            <p class="ref-more"><a href="https://github.com/redeian/capy-nano-tts/blob/main/REFERENCES.md">รายละเอียดอ้างอิงและเครดิตทั้งหมด →</a></p>
+            <p class="ref-more"><a href="https://github.com/redeian/capy-nano-tts/blob/main/docs/v0.3/NOTICE.md">เครดิตและสัญญาอนุญาตทั้งหมด →</a></p>
           </div>
         </div>
-        <p class="footnote reveal">เครดิต: Chotu‑TTS v0.3 โดย KingNish · MakHamTTS และ MakHamTTS-dataset โดย PyThaiNLP · Kokoro‑82M · FastThaiG2P · Whisper โดย Radford et al. · SpeechMOS/UTMOS · ONNX Runtime Web · ตัวอ่านไทยในเบราว์เซอร์: FastThaiG2P (Apache‑2.0)</p>
       </div>
     </section>
 
@@ -461,10 +415,10 @@
     <div class="wrap footer-inner">
       <div>
         <p class="footer-brand">Capy Nano <span>TTS</span></p>
-        <p class="footer-tag">เสียงไทยตัวจิ๋ว · เร็ว · ทดลองได้ทุกที่</p>
+        <p class="footer-tag">เสียงไทยและอังกฤษขนาดเล็ก ทำงานในเครื่อง</p>
         <p class="footer-md"><a href="https://markdigitalacademy.com"><img src="assets/markdigital-logo.png" alt="" width="30" height="30"> โครงการจาก Mark Digital Academy</a></p>
       </div>
-      <p class="footer-meta">สร้างโดย Chatchai Wangwiwattana · 2026<br><a href="https://github.com/redeian/capy-nano-tts">github.com/redeian/capy-nano-tts</a><br>สัญญาอนุญาต Apache‑2.0</p>
+      <p class="footer-meta">พัฒนาโดย <a href="about.html">ดร.ชัชชัย หวังวิวัฒนา</a> · 2026<br><a href="https://github.com/redeian/capy-nano-tts">github.com/redeian/capy-nano-tts</a><br>สัญญาอนุญาต Apache‑2.0</p>
     </div>
   </footer>
 </body>

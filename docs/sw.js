@@ -1,27 +1,33 @@
 /* Capy Nano TTS offline cache. Bump CACHE_NAME when shipped assets change. */
-const CACHE_NAME = "capy-nano-tts-v025-20261230-listen";
+const CACHE_NAME = "capy-nano-tts-0.3.0-3";
 const SCOPE = self.registration.scope;
 
 const PRECACHE = [
   "index.html",
-  "app.js",
-  "phrase-split.js",
-  "styles.css",
-  "favicon.svg",
-  "assets/hero-banner.jpg",
+  "about.html",
+  "app-v03.js",
+  "show.js",
+  "assets/hero-capy.jpg",
+  "audio/compare/v022_mix.mp3",
+  "audio/compare/v022_th.mp3",
+  "audio/compare/v022_en.mp3",
+  "audio/compare/v03_mix.mp3",
+  "audio/compare/v03_th.mp3",
+  "audio/compare/v03_en.mp3",
+  "prompts.json",
+  "styles-v03.css",
   "assets/markdigital-logo.png",
-  "model/capy_nano_tts_stream_int8_min_perrow.onnx",
-  "model/voices/clean_male.bin",
-  "model/voices/clean_female.bin",
-  "model/vocab.json",
-  "model/prompt_ids.json",
-  "vendor/onnxruntime-web/ort.min.js",
-  "vendor/onnxruntime-web/ort-wasm-simd-threaded.wasm",
-  "vendor/onnxruntime-web/ort-wasm-simd-threaded.mjs",
-  "vendor/makham-g2p/g2p.js",
-  "vendor/makham-g2p/normalizer.js",
-  "vendor/makham-g2p/tokenizer.js",
-  "vendor/makham-g2p/dict.json",
+  "capy/worker.js",
+  "capy/index.js",
+  "capy/engine.js",
+  "capy/lexicon.js",
+  "capy/normalize.js",
+  "capy/pauses.js",
+  "capy/thai.js",
+  "capy/english.js",
+  "capy/numbers-en.js",
+  "capy/model.bin",
+  "capy/text.bin.gz",
 ];
 
 const PRECACHE_URLS = PRECACHE.map((path) => new URL(path, SCOPE).href);
@@ -30,7 +36,7 @@ self.addEventListener("install", (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then((cache) => cache.addAll(PRECACHE_URLS.map((u) => new Request(u, { cache: "reload" }))))
       .then(() => self.skipWaiting())
   );
 });

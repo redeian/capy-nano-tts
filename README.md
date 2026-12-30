@@ -6,13 +6,15 @@
 
 **โครงการจาก [Mark Digital Academy](https://markdigitalacademy.com)**
 
+> **กำลังทดสอบ v0.3:** เว็บเดโมใช้ v0.3 แล้ว ตัวอย่างเสียงในหน้านี้จึงเป็น v0.3 ส่วนไฟล์ดาวน์โหลดและรายละเอียดด้านล่างยังเป็น v0.2.5 ([รายละเอียดโมเดล v0.3](docs/v0.3/MODEL_CARD.md) · [ช่วยฟังและประเมินเสียง](https://redeian.github.io/capy-nano-tts/listen/))
+
 **v0.2.5 · 0.99 MB ONNX INT8_MIN · clean license Apache‑2.0 · เสียงไทย 2 voices (ชายหนุ่มใส — ค่าเริ่มต้น / หญิงใส)**
 
 > **v0.2.5 — B3 female HF -8 dB vocoder fine-tune + INT8_MIN (2026-12-29):** default web demo and model use `docs/model/capy_nano_tts_stream_int8_min_perrow.onnx` (**992,441 bytes**, SHA-256 `4e7fd0e3…`, **804,671 params** in the 2-voice export). The predictor is frozen; only the vocoder was fine-tuned for clarity, with no Vocos/Mini-Vocos, no distillation and no new runtime dependency. The file is the standard exporter **INT8_MIN** hybrid; the `_perrow` filename is retained for v0.2.4 compatibility. The website default voice is **ชายหนุ่มใส (`clean_male`)**; หญิงใส remains selectable. The file needs **`chunk_init=36`** (then +8 per step; 8-phoneme lookahead) to preserve quality. **Download the complete package** [v0.2.5 release](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.5) — model + voices + vocab + dependencies + offline demo + guides. Details: [V025_B3_HF.md](V025_B3_HF.md). No full v0.2.4 benchmark re-run, no formal human MOS; v0.2.5 has a small 16-prompt held-out + 3-long prompt ASR proxy and informal owner listening.
 > **v0.2.4 history:** 0.99 MB per-row INT8 E13 MaFai warm-start step49000 model (993,217 bytes) — see [V024_INT8_PERROW.md](V024_INT8_PERROW.md).
 > **v0.2.3 history:** NVDA character echo + proper-name G2P (3.69 MB FP32) — see [V023_NVDA.md](V023_NVDA.md), [V023_NAME_G2P.md](V023_NAME_G2P.md); remains archived in [release v0.2.3](https://github.com/redeian/capy-nano-tts/releases/tag/v0.2.3).
 
-![Capy Nano TTS v0.2.5 — 0.99 MB ONNX INT8_MIN · 2 voices](docs/assets/hero-banner.jpg?v=20261229-v025)
+![Capy Nano TTS v0.2.5 — 0.99 MB ONNX INT8_MIN · 2 voices](docs/assets/hero-banner-v025.jpg)
 
 **804,671 พารามิเตอร์ · 0.99 MB ONNX INT8_MIN · 2 voices · Apache‑2.0**
 สร้างมาเพื่ออุปกรณ์ที่ใช้ CPU — laptop, คอมพิวเตอร์เล็ก ๆ, บอร์ด Raspberry Pi-class ไม่ต้องใช้ GPU ไม่ต้องใช้คลาวด์
