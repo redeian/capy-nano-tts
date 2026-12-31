@@ -27,10 +27,10 @@ ul{padding-left:1.2em;margin:.6em 0}.box{background:#fffaf0;border-radius:18px;p
 <body><main><a class="home" href="../">← หน้าหลัก</a><div class="bar" hidden><i></i></div><div id="v"></div></main>
 <script>
 "use strict";
-// Ethics certificate number. While it is empty the page is in trial mode: nothing leaves this browser.
+// Ethics certificate number. While it is empty the page runs as a pilot: scores are stored under another version name and are never paper results.
 const ETHICS = "";
-const ENDPOINT = ETHICS ? "https://script.google.com/macros/s/AKfycbxaW1wKRdiWf2WKM1mtRujNY58f1rwV8CB0upaBm8uspo4hvaMF76UlPniWYRwUyuSx/exec" : "";
-const VERSION = "paper-mos-1", $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], v = $("#v"), bar = $(".bar");
+let ENDPOINT = new URLSearchParams(location.search).has("test") ? "" : "https://script.google.com/macros/s/AKfycbxaW1wKRdiWf2WKM1mtRujNY58f1rwV8CB0upaBm8uspo4hvaMF76UlPniWYRwUyuSx/exec";   // ?test and "listen only" send nothing
+const VERSION = ETHICS ? "paper-mos-1" : "paper-pilot-2", DONE = "capy-" + VERSION, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], v = $("#v"), bar = $(".bar");
 const shuffle = (a) => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.floor(Math.random() * i--); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, x) => { try { localStorage.setItem(k, x); } catch {} } };
@@ -52,12 +52,12 @@ function wire(done) { const got = {}; $$("fieldset").forEach((f) => $$("button",
 function next() { if (audio) audio.pause(); bar.hidden = false; $("i", bar).style.width = 100 * at / steps.length + "%"; scrollTo(0, 0); const s = steps[at++]; s ? s() : finish(); }
 
 function intro() {
-  v.innerHTML = `<p class="k">งานวิจัยเสียงพูดสังเคราะห์ภาษาไทย</p><h1>ช่วยฟังและให้คะแนนเสียงพูด ประมาณ 3 นาที</h1>
+  v.innerHTML = `<p class="k">${ETHICS ? "งานวิจัยเสียงพูดสังเคราะห์ภาษาไทย" : "ทดสอบเสียงพูดสังเคราะห์ภาษาไทย · รอบนำร่อง"}</p><h1>ช่วยฟังและให้คะแนนเสียงพูด ประมาณ 3 นาที</h1>
   <p>มีเสียงจากโปรแกรมอ่านข้อความหลายตัว ฟังคลิปสั้น 10 คลิป แล้วกดให้คะแนน ไม่ต้องพิมพ์ เราจะไม่บอกว่าเสียงไหนมาจากโปรแกรมใด ตอบตามที่คุณได้ยินจริง ไม่มีคำตอบถูกหรือผิด</p><p>ใช้หูฟังในที่เงียบถ้าทำได้</p>
   ${forDownload ? `<p class="box"><b>ทำครบแล้วดาวน์โหลดเสียงของคุณได้เลย</b> เสียงที่สร้างไว้รออยู่ในแท็บเดิม</p>` : ""}
-  ${ENDPOINT ? `<div class="box s"><b>ก่อนเริ่ม</b><ul><li>เข้าร่วมด้วยความสมัครใจ ปิดหน้านี้เมื่อไรก็ได้ และเราจะไม่ได้รับคำตอบที่ยังทำไม่จบ</li><li>ไม่ถามชื่อ อีเมล หรือเบอร์โทร</li><li>เก็บเฉพาะคำตอบ เวลาที่ตอบ เวลาที่ใช้ จำนวนครั้งที่ฟัง อุปกรณ์ฟังที่คุณเลือก และขนาดจอ (เล็กหรือใหญ่)</li><li>ใช้เพื่อการวิจัย และรายงานเป็นผลรวมเท่านั้น</li><li>คำตอบเก็บใน Google Sheets ของผู้วิจัย เราไม่เก็บ IP แต่ผู้ให้บริการเว็บ (GitHub และ Google) อาจบันทึกตามนโยบายของตน</li><li>ส่งแล้วลบรายคนไม่ได้ เพราะไม่มีข้อมูลระบุตัวคุณ</li><li>เสียงทั้งหมดสร้างด้วยคอมพิวเตอร์</li>${ETHICS ? `<li>ผ่านการพิจารณาจริยธรรมการวิจัยในคน เลขที่ ${ETHICS}</li>` : ""}</ul></div>` : `<div class="box s"><b>ตอนนี้เป็นช่วงทดลองระบบ ยังไม่เก็บคะแนน</b><ul><li>ลองทำได้ครบทุกคลิป คำตอบอยู่ในเครื่องของคุณเท่านั้น ไม่ส่งไปไหน</li><li>เราจะเริ่มเก็บข้อมูลหลังได้รับการรับรองจริยธรรมการวิจัย</li><li>ปิดหน้านี้เมื่อไรก็ได้</li><li>เสียงทั้งหมดสร้างด้วยคอมพิวเตอร์</li></ul></div>`}
-  <button class="go">${ENDPOINT ? "ฉันอายุ 18 ปีขึ้นไป อ่านแล้วและยินดีเข้าร่วม" : "เริ่มลองฟัง"}</button>`;
-  $(".go").onclick = next;
+  ${ENDPOINT ? `<div class="box s"><b>ก่อนเริ่ม</b><ul><li>เข้าร่วมด้วยความสมัครใจ ปิดหน้านี้เมื่อไรก็ได้ และเราจะไม่ได้รับคำตอบที่ยังทำไม่จบ</li><li>ไม่ถามชื่อ อีเมล หรือเบอร์โทร</li><li>เก็บเฉพาะคำตอบ เวลาที่ตอบ เวลาที่ใช้ จำนวนครั้งที่ฟัง อุปกรณ์ฟังที่คุณเลือก และขนาดจอ (เล็กหรือใหญ่)</li>${ETHICS ? "<li>ใช้เพื่อการวิจัย และรายงานเป็นผลรวมเท่านั้น</li>" : "<li>รอบนี้เป็นรอบนำร่อง ใช้ปรับปรุงเสียงและแบบทดสอบ ยังไม่ผ่านการรับรองจริยธรรมการวิจัย จึงไม่นำคะแนนไปเป็นผลในบทความวิจัย</li>"}<li>คำตอบเก็บใน Google Sheets ของผู้วิจัย เราไม่เก็บ IP แต่ผู้ให้บริการเว็บ (GitHub และ Google) อาจบันทึกตามนโยบายของตน</li><li>ส่งแล้วลบรายคนไม่ได้ เพราะไม่มีข้อมูลระบุตัวคุณ</li><li>เสียงทั้งหมดสร้างด้วยคอมพิวเตอร์</li>${ETHICS ? `<li>ผ่านการพิจารณาจริยธรรมการวิจัยในคน เลขที่ ${ETHICS}</li>` : ""}</ul></div>` : `<div class="box s"><b>โหมดลองระบบ ไม่เก็บคะแนน</b><ul><li>ลองทำได้ครบทุกคลิป คำตอบอยู่ในเครื่องของคุณเท่านั้น ไม่ส่งไปไหน</li><li>ปิดหน้านี้เมื่อไรก็ได้</li><li>เสียงทั้งหมดสร้างด้วยคอมพิวเตอร์</li></ul></div>`}
+  <button class="go">${ENDPOINT ? "ฉันอายุ 18 ปีขึ้นไป อ่านแล้วและยินดีเข้าร่วม" : "เริ่มลองฟัง"}</button>${ENDPOINT ? `<p class="s"><button type="button" id="only" style="background:none;border:0;padding:10px 0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">ลองฟังอย่างเดียว ไม่ส่งคะแนน</button></p>` : ""}`;
+  $(".go").onclick = next; const only = $("#only"); if (only) only.onclick = () => { ENDPOINT = ""; next(); };
 }
 function profile() {
   v.innerHTML = `<h2>ขอถามสั้น ๆ 3 ข้อ</h2>` + choices("native", "ภาษาไทยเป็นภาษาแม่ของคุณไหม", [["yes", "ใช่"], ["no", "ไม่ใช่"]]) + choices("device", "ตอนนี้ฟังผ่านอะไร", [["headphones", "หูฟัง"], ["speaker", "ลำโพง"]]) + choices("hearing", "มีปัญหาการได้ยินไหม", [["no", "ไม่มี"], ["yes", "มี"], ["skip", "ไม่ขอตอบ"]]) + `<button class="go" disabled>ต่อไป</button>`;
@@ -87,15 +87,16 @@ async function send(record) {
   return "failed";
 }
 async function finish() {
-  const record = { version: query.has("test") ? "test" : VERSION, from: forDownload ? "download" : "open", session: crypto.randomUUID?.() || String(Math.random()).slice(2), repeat: store.get("capy-paper-mos-1") ? 1 : 0, pilot: store.get("capy-listen") ? 1 : 0, screen: innerWidth < 700 ? "small" : "large", ...answers };
+  const record = { version: query.has("test") ? "test" : VERSION, from: forDownload ? "download" : "open", session: crypto.randomUUID?.() || String(Math.random()).slice(2), repeat: store.get(DONE) ? 1 : 0, pilot: store.get("capy-listen") || (ETHICS && store.get("capy-paper-pilot-2")) ? 1 : 0, screen: innerWidth < 700 ? "small" : "large", ...answers };
+  if (!ETHICS) { record.check = record.trials.find((t) => t.task === "check"); record.trials = record.trials.filter((t) => t.task === "rate"); }   // 9 rated clips, the size the deployed collector accepts
   store.set("capy-listen-done", "1");   // opens the download on the main page, also when sending fails
-  v.innerHTML = `<h2>กำลังส่งคำตอบ…</h2>`; let state = await send(record); if (state !== "failed") store.set("capy-paper-mos-1", "1");
+  v.innerHTML = `<h2>กำลังส่งคำตอบ…</h2>`; let state = await send(record); if (state === "sent") store.set(DONE, "1");
   const show = () => {
     v.innerHTML = state === "failed" ? `<h2>ส่งไม่สำเร็จ</h2><p>คำตอบยังอยู่ในหน้านี้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้งครับ</p><button class="go">ส่งอีกครั้ง</button>`
-    : `<p class="k">เสร็จแล้ว</p><h1 id="end">ขอบคุณที่ช่วยฟังครับ</h1><p>${ENDPOINT ? "คะแนนของคุณจะใช้ประเมินเสียงพูดสังเคราะห์ภาษาไทยในบทความวิจัย เราไม่แสดงผลตอนนี้ เพื่อไม่ให้มีผลต่อคนที่ยังไม่ได้ทำ" : "ครั้งนี้เป็นการทดลองระบบ เราไม่ได้เก็บคะแนนของคุณ"}</p><p class="s"><a href="CREDITS.txt" target="_blank" rel="noopener" style="color:inherit">ที่มาของเสียง</a></p>${forDownload ? `<button class="go" id="back">กลับไปดาวน์โหลดเสียง</button><p class="s" id="hint" hidden>ปิดแท็บนี้แล้วกลับไปแท็บเดิมได้เลยครับ ถ้าปิดแท็บเดิมไปแล้ว <a class="home" href="../">เปิดหน้าหลักแล้วสร้างเสียงใหม่</a></p>` : ENDPOINT ? `<button class="go">คัดลอกลิงก์ให้เพื่อน</button>` : `<button class="go" id="main">กลับหน้าหลัก</button>`}${ENDPOINT || !query.has("test") ? "" : `<div class="box s"><b>โหมดทดลอง ยังไม่ได้ส่งข้อมูลออกไปไหน</b><p>ข้อมูลที่จะเก็บต่อ 1 คน</p><pre>${esc(JSON.stringify(record, null, 1))}</pre></div>`}`;
+    : `<p class="k">เสร็จแล้ว</p><h1 id="end">ขอบคุณที่ช่วยฟังครับ</h1><p>${ENDPOINT ? (ETHICS ? "คะแนนของคุณจะใช้ประเมินเสียงพูดสังเคราะห์ภาษาไทยในบทความวิจัย" : "ได้รับคะแนนของคุณแล้ว จะใช้ปรับปรุงเสียงและแบบทดสอบ") + " เราไม่แสดงผลตอนนี้ เพื่อไม่ให้มีผลต่อคนที่ยังไม่ได้ทำ" : "ครั้งนี้เราไม่ได้เก็บคะแนนของคุณ"}</p><p class="s"><a href="CREDITS.txt" target="_blank" rel="noopener" style="color:inherit">ที่มาของเสียง</a></p>${forDownload ? `<button class="go" id="back">กลับไปดาวน์โหลดเสียง</button><p class="s" id="hint" hidden>ปิดแท็บนี้แล้วกลับไปแท็บเดิมได้เลยครับ ถ้าปิดแท็บเดิมไปแล้ว <a class="home" href="../">เปิดหน้าหลักแล้วสร้างเสียงใหม่</a></p>` : ENDPOINT ? `<button class="go">คัดลอกลิงก์ให้เพื่อน</button>` : `<button class="go" id="main">กลับหน้าหลัก</button>`}${ENDPOINT || !query.has("test") ? "" : `<div class="box s"><b>โหมดทดลอง ยังไม่ได้ส่งข้อมูลออกไปไหน</b><p>ข้อมูลที่จะเก็บต่อ 1 คน</p><pre>${esc(JSON.stringify(record, null, 1))}</pre></div>`}`;
     const back = $("#back"); if (back) { back.onclick = () => { window.close(); $("#hint").hidden = false; }; return; }
     const home = $("#main"); if (home) { home.onclick = () => { location.href = "../"; }; return; }
-    $(".go").onclick = async (e) => { if (state === "failed") { e.target.disabled = true; state = await send(record); if (state === "sent") store.set("capy-paper-mos-1", "1"); show(); } else { try { await navigator.clipboard.writeText(location.href.split("?")[0]); e.target.textContent = "คัดลอกแล้ว ✓"; } catch { e.target.textContent = location.href.split("?")[0]; } } };
+    $(".go").onclick = async (e) => { if (state === "failed") { e.target.disabled = true; state = await send(record); if (state === "sent") store.set(DONE, "1"); show(); } else { try { await navigator.clipboard.writeText(location.href.split("?")[0]); e.target.textContent = "คัดลอกแล้ว ✓"; } catch { e.target.textContent = location.href.split("?")[0]; } } };
   };
   show();
 }
