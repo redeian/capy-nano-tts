@@ -1,0 +1,11 @@
+ที่มาของเสียงในแบบทดสอบ / Sources of the audio in this listening test
+
+ทุกคลิปเป็นเสียงสังเคราะห์ ใช้เพื่องานวิจัยที่ไม่ใช่เชิงพาณิชย์ ปรับความดังและความเงียบหัวท้ายให้เท่ากัน แล้วแปลงเป็น MP3
+All clips are synthetic speech, used for non-commercial research. Loudness and edge silence were made equal and the files converted to MP3.
+
+- Capy Nano TTS v0.3, Apache-2.0, https://github.com/redeian/capy-nano-tts
+- Wayu-Paxa-TTS-Edge by wayu-ai, CC BY-NC 4.0, https://huggingface.co/wayu-ai/wayu-paxa-tts-edge
+  https://creativecommons.org/licenses/by-nc/4.0/
+- VoxCPM2 by OpenBMB, Apache-2.0, https://huggingface.co/openbmb/VoxCPM2
+
+The Apache-2.0 licence of this repository does not cover the Wayu-Paxa-TTS-Edge clips.

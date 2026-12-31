@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
-<title>ช่วยฟังเสียงไทย 3 นาที | Capy Nano TTS</title>
+<title>ช่วยฟังและให้คะแนนเสียงพูดภาษาไทย 3 นาที</title>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -18,23 +18,25 @@ button,textarea{font:inherit;color:inherit}button{cursor:pointer}button:focus-vi
 .play b{display:block;font:800 44px/1.1 "Bricolage Grotesque"}.play.on{background:#ffcf40}.play.done::after{content:"ฟังแล้ว ✓";position:absolute;right:12px;top:8px;font-size:14px;color:#2d6a3f}
 .play u{position:absolute;left:0;bottom:0;height:6px;width:0;background:#ff6b35}
 fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:600;font-size:20px;padding:0;margin-bottom:8px}
-.c{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.c.n2{grid-template-columns:1fr 1fr}.c button{min-height:54px;border:2px solid #cdbd9f;background:#fffaf0;border-radius:14px;padding:8px 4px}.c button[aria-pressed=true]{background:#173f35;border-color:#173f35;color:#fff8e8}.c button:disabled{opacity:.45;cursor:default}
+.c{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.two.one{grid-template-columns:1fr}.c.n5{grid-template-columns:repeat(5,1fr)}.c.n5 button{font-weight:600;font-size:22px}.ends{display:flex;justify-content:space-between;font-size:15px;color:#3d5d54;margin-top:4px}.c.n2{grid-template-columns:1fr 1fr}.c button{min-height:54px;border:2px solid #cdbd9f;background:#fffaf0;border-radius:14px;padding:8px 4px}.c button[aria-pressed=true]{background:#173f35;border-color:#173f35;color:#fff8e8}.c button:disabled{opacity:.45;cursor:default}
 textarea{width:100%;min-height:96px;border:2px solid #cdbd9f;border-radius:16px;background:#fffaf0;padding:14px;resize:vertical}
 ul{padding-left:1.2em;margin:.6em 0}.box{background:#fffaf0;border-radius:18px;padding:16px 20px;margin-top:18px}
 .res{font:800 74px/1.1 "Bricolage Grotesque";color:#e5552a}pre{white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.45;max-height:260px;overflow:auto}
 </style>
 </head>
-<body><main><a class="home" href="../">← Capy Nano TTS</a><div class="bar" hidden><i></i></div><div id="v"></div></main>
+<body><main><a class="home" href="../">← หน้าหลัก</a><div class="bar" hidden><i></i></div><div id="v"></div></main>
 <script>
 "use strict";
-// Address of the owner's collector (collector.gs). Empty = trial mode: nothing leaves this browser.
-const ENDPOINT = "https://script.google.com/macros/s/AKfycbxaW1wKRdiWf2WKM1mtRujNY58f1rwV8CB0upaBm8uspo4hvaMF76UlPniWYRwUyuSx/exec";
-const VERSION = "pilot-1", $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], v = $("#v"), bar = $(".bar");
+// Ethics certificate number. While it is empty the page is in trial mode: nothing leaves this browser.
+const ETHICS = "";
+const ENDPOINT = ETHICS ? "https://script.google.com/macros/s/AKfycbxaW1wKRdiWf2WKM1mtRujNY58f1rwV8CB0upaBm8uspo4hvaMF76UlPniWYRwUyuSx/exec" : "";
+const VERSION = "paper-mos-1", $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)], v = $("#v"), bar = $(".bar");
 const shuffle = (a) => { a = [...a]; for (let i = a.length; i > 1;) { const j = Math.floor(Math.random() * i--); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 const esc = (s) => s.replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" })[c]);
 const store = { get: (k) => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, x) => { try { localStorage.setItem(k, x); } catch {} } };
 const query = new URLSearchParams(location.search), forDownload = query.get("from") === "download";   // opened by the download button of the main page
 $("main > .home").hidden = forDownload;   // the main page with the finished sound is in the other tab
+const SYSTEMS = { v03: 1, wayu: 1, vox2: 1 };
 let items, steps = [], at = 0, audio = null; const answers = { profile: {}, trials: [] };
 
 function sound(button, src, onEnd) {
@@ -50,37 +52,29 @@ function wire(done) { const got = {}; $$("fieldset").forEach((f) => $$("button",
 function next() { if (audio) audio.pause(); bar.hidden = false; $("i", bar).style.width = 100 * at / steps.length + "%"; scrollTo(0, 0); const s = steps[at++]; s ? s() : finish(); }
 
 function intro() {
-  v.innerHTML = `<p class="k">งานวิจัยเสียงพูดภาษาไทย</p><h1>ขอยืมหูคุณ 3 นาที<br>ช่วยให้คอมพูดไทยชัดขึ้น</h1>
-  <p>ฟังเสียงสั้น ๆ 9 ข้อ แล้วเลือกว่าอันไหนชัดกว่า ไม่มีคำตอบถูกหรือผิด ใช้หูฟังได้ยิ่งดี</p>
+  v.innerHTML = `<p class="k">งานวิจัยเสียงพูดสังเคราะห์ภาษาไทย</p><h1>ช่วยฟังและให้คะแนนเสียงพูด ประมาณ 3 นาที</h1>
+  <p>มีเสียงจากโปรแกรมอ่านข้อความหลายตัว ฟังคลิปสั้น 10 คลิป แล้วกดให้คะแนน ไม่ต้องพิมพ์ เราจะไม่บอกว่าเสียงไหนมาจากโปรแกรมใด ตอบตามที่คุณได้ยินจริง ไม่มีคำตอบถูกหรือผิด</p><p>ใช้หูฟังในที่เงียบถ้าทำได้</p>
   ${forDownload ? `<p class="box"><b>ทำครบแล้วดาวน์โหลดเสียงของคุณได้เลย</b> เสียงที่สร้างไว้รออยู่ในแท็บเดิม</p>` : ""}
-  <div class="box s"><b>ก่อนเริ่ม</b><ul><li>เข้าร่วมด้วยความสมัครใจ ปิดหน้านี้เมื่อไรก็ได้ และเราจะไม่ได้รับคำตอบที่ยังทำไม่จบ</li><li>ไม่ถามชื่อ อีเมล หรือเบอร์โทร</li><li>เก็บเฉพาะคำตอบ เวลาที่ใช้ จำนวนครั้งที่ฟัง และชนิดอุปกรณ์</li><li>ใช้เพื่อการวิจัยและอาจเผยแพร่เป็นผลรวมในบทความวิชาการ</li></ul></div>
-  ${ENDPOINT ? "" : `<p class="box"><b>หน้านี้ยังเป็นรุ่นทดลอง</b> ลองทำได้ครบทุกข้อ แต่ยังไม่มีการเก็บคำตอบ</p>`}
-  <button class="go">ฉันอายุ 18 ปีขึ้นไปและยินดีเข้าร่วม</button>`;
+  ${ENDPOINT ? `<div class="box s"><b>ก่อนเริ่ม</b><ul><li>เข้าร่วมด้วยความสมัครใจ ปิดหน้านี้เมื่อไรก็ได้ และเราจะไม่ได้รับคำตอบที่ยังทำไม่จบ</li><li>ไม่ถามชื่อ อีเมล หรือเบอร์โทร</li><li>เก็บเฉพาะคำตอบ เวลาที่ตอบ เวลาที่ใช้ จำนวนครั้งที่ฟัง อุปกรณ์ฟังที่คุณเลือก และขนาดจอ (เล็กหรือใหญ่)</li><li>ใช้เพื่อการวิจัย และรายงานเป็นผลรวมเท่านั้น</li><li>คำตอบเก็บใน Google Sheets ของผู้วิจัย เราไม่เก็บ IP แต่ผู้ให้บริการเว็บ (GitHub และ Google) อาจบันทึกตามนโยบายของตน</li><li>ส่งแล้วลบรายคนไม่ได้ เพราะไม่มีข้อมูลระบุตัวคุณ</li><li>เสียงทั้งหมดสร้างด้วยคอมพิวเตอร์</li>${ETHICS ? `<li>ผ่านการพิจารณาจริยธรรมการวิจัยในคน เลขที่ ${ETHICS}</li>` : ""}</ul></div>` : `<div class="box s"><b>ตอนนี้เป็นช่วงทดลองระบบ ยังไม่เก็บคะแนน</b><ul><li>ลองทำได้ครบทุกคลิป คำตอบอยู่ในเครื่องของคุณเท่านั้น ไม่ส่งไปไหน</li><li>เราจะเริ่มเก็บข้อมูลหลังได้รับการรับรองจริยธรรมการวิจัย</li><li>ปิดหน้านี้เมื่อไรก็ได้</li><li>เสียงทั้งหมดสร้างด้วยคอมพิวเตอร์</li></ul></div>`}
+  <button class="go">${ENDPOINT ? "ฉันอายุ 18 ปีขึ้นไป อ่านแล้วและยินดีเข้าร่วม" : "เริ่มลองฟัง"}</button>`;
   $(".go").onclick = next;
 }
 function profile() {
   v.innerHTML = `<h2>ขอถามสั้น ๆ 3 ข้อ</h2>` + choices("native", "ภาษาไทยเป็นภาษาแม่ของคุณไหม", [["yes", "ใช่"], ["no", "ไม่ใช่"]]) + choices("device", "ตอนนี้ฟังผ่านอะไร", [["headphones", "หูฟัง"], ["speaker", "ลำโพง"]]) + choices("hearing", "มีปัญหาการได้ยินไหม", [["no", "ไม่มี"], ["yes", "มี"], ["skip", "ไม่ขอตอบ"]]) + `<button class="go" disabled>ต่อไป</button>`;
   wire((g) => { answers.profile = g; $(".go").disabled = Object.keys(g).length < 3; }); $(".go").onclick = next;
 }
-const typing = (q, n) => () => {
-  const version = Math.random() < .5 ? "old" : "new", t0 = Date.now(); let plays = 0;
-  v.innerHTML = `<p class="k">ข้อ ${n} จาก 9</p><h2>ฟังแล้วพิมพ์ตามที่ได้ยิน</h2><p class="s">ฟังได้ไม่เกิน 2 ครั้ง ฟังไม่ออกตรงไหนข้ามได้ ไม่ต้องเดา</p><div class="two" style="grid-template-columns:1fr"><button class="play"><b>▶</b>กดฟัง<u></u></button></div><textarea aria-label="ข้อความที่ได้ยิน" placeholder="พิมพ์ที่นี่ คำอังกฤษจะพิมพ์ไทยหรืออังกฤษก็ได้" disabled></textarea><button class="go" disabled>ต่อไป</button>`;
-  const b = $(".play"), t = $("textarea"), go = $(".go");
-  b.onclick = () => { if (b.classList.contains("on") || plays >= 2) return; plays++; t.disabled = go.disabled = false; sound(b, q[version], () => { if (plays >= 2) b.disabled = true; }); };
-  go.onclick = () => { answers.trials.push({ n, task: "type", id: q.id, kind: q.kind, voice: q.voice, version, heard: t.value.trim().slice(0, 300), plays, ms: Date.now() - t0 }); next(); };
-};
-const pair = (q, n) => () => {
-  const a = Math.random() < .5 ? "old" : "new", side = { A: a, B: a === "old" ? "new" : "old" }, t0 = Date.now(), plays = { A: 0, B: 0 }, heard = {}; let got = {};
-  v.innerHTML = `<p class="k">ข้อ ${n} จาก 9</p><h2>“${esc(q.text)}”</h2><p class="s">ฟังให้จบทั้งสองเสียง แล้วเลือก</p><div class="two">${["A", "B"].map((s) => `<button class="play" data-s="${s}" aria-label="ฟังเสียง ${s}"><b>${s}</b>▶ กดฟัง<u></u></button>`).join("")}</div>`
-    + choices("clear", "เสียงไหนฟังออกชัดกว่า", [["A", "A"], ["same", "เท่ากัน"], ["B", "B"]]) + choices("natural", "เสียงไหนเหมือนคนพูดกว่า", [["A", "A"], ["same", "เท่ากัน"], ["B", "B"]]) + `<button class="go" disabled>ต่อไป</button>`;
+const five = (name, title, low, high) => `<fieldset data-q="${name}"><legend>${title}</legend><div class="c n5">${[1, 2, 3, 4, 5].map((k) => `<button type="button" data-a="${k}" aria-pressed="false" aria-label="${k} จาก 5">${k}</button>`).join("")}</div><div class="ends"><span>1 ${low}</span><span>5 ${high}</span></div></fieldset>`;
+const rate = (q, n) => () => {
+  const t0 = Date.now(); let plays = 0, got = {};
+  v.innerHTML = `<p class="k">คลิป ${n} จาก 10</p><h2>“${esc(q.text)}”</h2><div class="two one"><button class="play"><b>▶</b>กดฟัง<u></u></button></div>`
+    + five("natural", "เหมือนคนพูดแค่ไหน", "ไม่เหมือนเลย", "เหมือนคนจริง") + five("clear", "ฟังชัดแค่ไหน", "ฟังไม่ออก", "ชัดทุกคำ") + `<button class="go" disabled>ต่อไป</button>`;
   const lock = (x) => $$("fieldset button").forEach((b) => b.disabled = x); lock(true);
   wire((g) => { got = g; $(".go").disabled = !(g.clear && g.natural); });
-  $$(".play").forEach((b) => b.onclick = () => { const s = b.dataset.s; plays[s]++; sound(b, q[side[s]], () => { heard[s] = 1; if (heard.A && heard.B) lock(false); }); });
-  const real = (x) => side[x] || "same";
-  $(".go").onclick = () => { answers.trials.push({ n, task: q.kind === "check" ? "check" : "pair", id: q.id, kind: q.kind, voice: q.voice, left: a, clear: real(got.clear), natural: real(got.natural), plays, ms: Date.now() - t0 }); next(); };
+  const b = $(".play"); b.onclick = () => { plays++; sound(b, q.clips[q.voice][q.system], () => lock(false)); };
+  $(".go").onclick = () => { answers.trials.push({ n, task: q.kind === "check" ? "check" : "rate", id: q.id, kind: q.kind, voice: q.voice, system: q.system, natural: +got.natural, clear: +got.clear, plays, ms: Date.now() - t0 }); next(); };
 };
 function comment() {
-  v.innerHTML = `<h2>มีคำไหนที่ฟังแล้วแปลกหรือไม่ชัดไหม</h2><p class="s">ไม่ตอบก็ได้ และกรุณาอย่าใส่ชื่อหรือข้อมูลส่วนตัว</p><textarea aria-label="ความเห็น" maxlength="500"></textarea><button class="go">ส่งคำตอบ</button>`;
+  v.innerHTML = `<h2>มีคำไหนที่ฟังแล้วแปลกหรือไม่ชัดไหม</h2><p class="s">ไม่ตอบก็ได้ และกรุณาอย่าใส่ชื่อหรือข้อมูลส่วนตัว</p><textarea aria-label="ความเห็น" maxlength="500"></textarea><button class="go">${ENDPOINT ? "ส่งคำตอบ" : "เสร็จแล้ว"}</button>`;
   $(".go").onclick = () => { answers.comment = $("textarea").value.trim(); next(); };
 }
 async function send(record) {
@@ -93,22 +87,23 @@ async function send(record) {
   return "failed";
 }
 async function finish() {
-  const pairs = answers.trials.filter((t) => t.task === "pair"), wins = pairs.filter((t) => t.clear === "new").length;
-  const record = { version: query.has("test") ? "test" : VERSION, from: forDownload ? "download" : "open", session: crypto.randomUUID?.() || String(Math.random()).slice(2), repeat: store.get("capy-listen") ? 1 : 0, screen: innerWidth < 700 ? "small" : "large", ...answers };
+  const record = { version: query.has("test") ? "test" : VERSION, from: forDownload ? "download" : "open", session: crypto.randomUUID?.() || String(Math.random()).slice(2), repeat: store.get("capy-paper-mos-1") ? 1 : 0, pilot: store.get("capy-listen") ? 1 : 0, screen: innerWidth < 700 ? "small" : "large", ...answers };
   store.set("capy-listen-done", "1");   // opens the download on the main page, also when sending fails
-  v.innerHTML = `<h2>กำลังส่งคำตอบ…</h2>`; let state = await send(record); if (state !== "failed") store.set("capy-listen", "1");
+  v.innerHTML = `<h2>กำลังส่งคำตอบ…</h2>`; let state = await send(record); if (state !== "failed") store.set("capy-paper-mos-1", "1");
   const show = () => {
     v.innerHTML = state === "failed" ? `<h2>ส่งไม่สำเร็จ</h2><p>คำตอบยังอยู่ในหน้านี้ ตรวจอินเทอร์เน็ตแล้วลองอีกครั้งครับ</p><button class="go">ส่งอีกครั้ง</button>`
-    : `<p class="k">ขอบคุณมากครับ</p><h1>คุณเลือกรุ่นใหม่ว่าชัดกว่า</h1><p class="res">${wins} / ${pairs.length}</p><p>หูของคุณช่วยบอกเราว่าควรแก้เสียงตรงไหนต่อ ส่งให้เพื่อนช่วยฟังอีกคนได้นะครับ</p>${forDownload ? `<button class="go" id="back">กลับไปดาวน์โหลดเสียง</button><p class="s" id="hint" hidden>ปิดแท็บนี้แล้วกลับไปแท็บเดิมได้เลยครับ ถ้าปิดแท็บเดิมไปแล้ว <a class="home" href="../">เปิดหน้าหลักแล้วสร้างเสียงใหม่</a></p>` : `<button class="go">คัดลอกลิงก์ให้เพื่อน</button>`}${forDownload ? "" : `<p><a class="home" href="../">กลับไปหน้าหลัก Capy Nano TTS →</a></p>`}${ENDPOINT ? "" : `<div class="box s"><b>โหมดทดลอง ยังไม่ได้ส่งข้อมูลออกไปไหน</b><p>ข้อมูลที่จะเก็บต่อ 1 คน</p><pre>${esc(JSON.stringify(record, null, 1))}</pre></div>`}`;
+    : `<p class="k">เสร็จแล้ว</p><h1 id="end">ขอบคุณที่ช่วยฟังครับ</h1><p>${ENDPOINT ? "คะแนนของคุณจะใช้ประเมินเสียงพูดสังเคราะห์ภาษาไทยในบทความวิจัย เราไม่แสดงผลตอนนี้ เพื่อไม่ให้มีผลต่อคนที่ยังไม่ได้ทำ" : "ครั้งนี้เป็นการทดลองระบบ เราไม่ได้เก็บคะแนนของคุณ"}</p><p class="s"><a href="CREDITS.txt" target="_blank" rel="noopener" style="color:inherit">ที่มาของเสียง</a></p>${forDownload ? `<button class="go" id="back">กลับไปดาวน์โหลดเสียง</button><p class="s" id="hint" hidden>ปิดแท็บนี้แล้วกลับไปแท็บเดิมได้เลยครับ ถ้าปิดแท็บเดิมไปแล้ว <a class="home" href="../">เปิดหน้าหลักแล้วสร้างเสียงใหม่</a></p>` : ENDPOINT ? `<button class="go">คัดลอกลิงก์ให้เพื่อน</button>` : `<button class="go" id="main">กลับหน้าหลัก</button>`}${ENDPOINT || !query.has("test") ? "" : `<div class="box s"><b>โหมดทดลอง ยังไม่ได้ส่งข้อมูลออกไปไหน</b><p>ข้อมูลที่จะเก็บต่อ 1 คน</p><pre>${esc(JSON.stringify(record, null, 1))}</pre></div>`}`;
     const back = $("#back"); if (back) { back.onclick = () => { window.close(); $("#hint").hidden = false; }; return; }
-    $(".go").onclick = async (e) => { if (state === "failed") { e.target.disabled = true; state = await send(record); if (state === "sent") store.set("capy-listen", "1"); show(); } else { try { await navigator.clipboard.writeText(location.href.split("?")[0]); e.target.textContent = "คัดลอกแล้ว ✓"; } catch { e.target.textContent = location.href.split("?")[0]; } } };
+    const home = $("#main"); if (home) { home.onclick = () => { location.href = "../"; }; return; }
+    $(".go").onclick = async (e) => { if (state === "failed") { e.target.disabled = true; state = await send(record); if (state === "sent") store.set("capy-paper-mos-1", "1"); show(); } else { try { await navigator.clipboard.writeText(location.href.split("?")[0]); e.target.textContent = "คัดลอกแล้ว ✓"; } catch { e.target.textContent = location.href.split("?")[0]; } } };
   };
   show();
 }
-fetch(`items-${VERSION}.json`).then((r) => r.json()).then((x) => {
-  items = x; const pick = (a, k, n) => shuffle(a.filter((q) => q.kind === k)).slice(0, n);
-  const typed = shuffle([...pick(x.type, "th", 1), ...pick(x.type, "mix", 1)]), pairs = shuffle([...pick(x.pairs, "th", 2), ...pick(x.pairs, "mix", 2), ...pick(x.pairs, "en", 2)]);
-  pairs.splice(2 + Math.floor(Math.random() * 4), 0, x.check);   // attention check, never first or last
-  steps = [profile, ...typed.map((q, i) => typing(q, i + 1)), ...pairs.map((q, i) => pair(q, i + 3)), comment]; intro();
+fetch("items-paper-1.json").then((r) => r.json()).then((x) => {
+  items = x; const pick = (a, k, n) => shuffle(a.filter((q) => q.kind === k)).slice(0, n), coin = Math.random() < .5 ? 1 : 0, voices = shuffle([coin, 1 - coin, Math.random() < .5 ? 1 : 0]);
+  // Everyone: 9 clips on 9 different sentences. Each language is heard once from each system, in one voice, so every person hears the systems with the same voices and languages.
+  const clips = shuffle(["th", "mix", "en"].flatMap((k, i) => { const systems = shuffle(Object.keys(SYSTEMS)); return pick(x.pairs, k, 3).map((q, j) => ({ ...q, system: systems[j], voice: voices[i] })); }));
+  clips.splice(3 + Math.floor(Math.random() * 5), 0, { ...x.check, voice: 0, system: "noisy" });   // attention check, never among the first three or last
+  steps = [profile, ...clips.map((q, i) => rate(q, i + 1)), comment]; intro();
 }).catch(() => { v.innerHTML = "<h2>โหลดแบบทดสอบไม่ได้ ลองเปิดหน้านี้ใหม่ครับ</h2>"; });
 </script></body></html>

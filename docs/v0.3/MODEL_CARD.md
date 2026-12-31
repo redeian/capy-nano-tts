@@ -42,7 +42,7 @@ The model was trained for 40,000 steps at batch size 16 on one Tesla T4 GPU, wit
 
 ## Evaluation
 
-**Protocol.** 217 sentences (46 Thai, 95 mixed, 76 English), none of which is a training sentence of v0.3 (three two- to four-word English phrases occur inside longer ones), each spoken by both voices through each version's own published text front end. The audio is transcribed by a speech recogniser and compared with the input: character error rate (CER) with Pruksa-Stream for Thai and mixed text, word error rate (WER) with Whisper large-v3-turbo for English. Intervals are 95% paired bootstrap intervals over sentences.
+**Protocol.** 217 sentences (46 Thai, 95 mixed, 76 English), none of which is a training sentence of v0.3 (twelve short English items, seven single words and five longer phrases, occur inside training sentences; without them the English WER is 3.01%), each spoken by both voices through each version's own published text front end. The audio is transcribed by a speech recogniser and compared with the input: character error rate (CER) with Pruksa-Stream for Thai and mixed text, word error rate (WER) with Whisper large-v3-turbo for English. Intervals are 95% paired bootstrap intervals over sentences.
 
 | | v0.2.2 | v0.3 | Difference |
 |---|---|---|---|
