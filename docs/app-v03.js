@@ -290,6 +290,7 @@ function clearOutput(cancelRun = true) {
   resetMetrics();
   resetWaveUI();
   lastGeneratedText = "";
+  document.dispatchEvent(new CustomEvent("capy:sound", { detail: { text: "", voice: "" } }));
 }
 
 function selectPreset(key) {
@@ -558,6 +559,7 @@ async function generateSelected() {
     ui.time.textContent = result.ms.toFixed(0);
     ui.audioSec.textContent = audioSec.toFixed(2);
     ui.rtf.textContent = `${rtf.toFixed(0)}×`;
+    document.dispatchEvent(new CustomEvent("capy:sound", { detail: { text: lastGeneratedText, voice: voiceMeta(selectedVoice).name } }));  // feedback.js
     setStatus(`สร้างครบแล้ว ดาวน์โหลดได้ — เสียงยาว ${audioSec.toFixed(2)} วินาที ใช้เวลาสร้าง ${result.ms.toFixed(0)} ms (เร็วกว่าเวลาจริง ${rtf.toFixed(0)} เท่า)`);
   } catch (err) {
     if (!cancelled()) {

@@ -1,11 +1,12 @@
 /* Capy Nano TTS offline cache. Bump CACHE_NAME when shipped assets change. */
-const CACHE_NAME = "capy-nano-tts-0.3.0-6";
+const CACHE_NAME = "capy-nano-tts-0.3.0-7";
 const SCOPE = self.registration.scope;
 
 const PRECACHE = [
   "index.html",
   "about.html",
   "app-v03.js",
+  "feedback.js",
   "show.js",
   "assets/hero-capy.jpg",
   "audio/compare/v022_mix.mp3",

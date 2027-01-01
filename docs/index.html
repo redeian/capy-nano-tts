@@ -22,6 +22,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700;12..96,800&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles-v03.css?v=0.3.0">
+  <script src="feedback.js" defer></script>
   <script src="app-v03.js?v=0.3.0" defer></script>
   <script src="show.js?v=0.3.0" defer></script>
   <script type="application/ld+json">
@@ -178,7 +179,7 @@
         <div class="section-head reveal">
           <p class="kicker">04 / ลองพิมพ์เอง</p>
           <h2>พิมพ์อะไรก็ได้ <span class="underline">แล้วฟังเลย</span></h2>
-          <p class="section-lead">พิมพ์ข้อความไทย อังกฤษ หรือผสมกัน (ไม่เกิน <strong>2,000 ตัวอักษร</strong>) หรือเลือกตัวอย่าง แล้วกด <strong>สร้างเสียง</strong> โมเดลทำงานในแท็บนี้ ข้อความไม่ถูกส่งออกไปไหน</p>
+          <p class="section-lead">พิมพ์ข้อความไทย อังกฤษ หรือผสมกัน (ไม่เกิน <strong>2,000 ตัวอักษร</strong>) หรือเลือกตัวอย่าง แล้วกด <strong>สร้างเสียง</strong> โมเดลทำงานในแท็บนี้ ข้อความไม่ถูกส่งออกไปไหน เว้นแต่คุณเลือกส่งฟีดแบ็กเอง</p>
         </div>
 
         <div class="live-app reveal" id="live-app">
@@ -236,8 +237,31 @@
               <span><b id="live-rtf">—×</b> เรียลไทม์</span>
             </div>
             <div class="wave-trust" aria-label="ความเป็นส่วนตัวและค่าใช้จ่าย">
-              <span>ไม่ใช้คลาวด์</span><span>ไม่ส่งข้อมูลออก</span><span>ไม่มีค่าใช้จ่าย</span>
+              <span>ไม่ใช้คลาวด์</span><span>สร้างเสียงในเครื่อง</span><span>ไม่มีค่าใช้จ่าย</span>
             </div>
+            <details class="feedback" id="feedback">
+              <summary>คำไหนอ่านผิดหรือยังไม่ดี บอกเราได้</summary>
+              <form id="fb-form">
+                <div id="fb-words-part" hidden>
+                  <p class="fb-label" id="fb-words-label">แตะคำที่มีปัญหา (เลือกได้หลายคำ)</p>
+                  <div class="fb-chips fb-words" id="fb-words" role="group" aria-labelledby="fb-words-label" lang="th"></div>
+                </div>
+                <p class="fb-label" id="fb-problems-label">เป็นอย่างไร</p>
+                <div class="fb-chips" id="fb-problems" role="group" aria-labelledby="fb-problems-label">
+                  <button type="button" class="fb-chip" aria-pressed="false">อ่านผิด</button>
+                  <button type="button" class="fb-chip" aria-pressed="false">ไม่ชัด</button>
+                  <button type="button" class="fb-chip" aria-pressed="false">วรรณยุกต์เพี้ยน</button>
+                  <button type="button" class="fb-chip" aria-pressed="false">จังหวะแปลก</button>
+                  <button type="button" class="fb-chip" aria-pressed="false">สำเนียงอังกฤษแปลก</button>
+                </div>
+                <label class="fb-label" for="fb-note">ควรอ่านว่าอย่างไร หรืออยากให้ปรับอะไร</label>
+                <textarea id="fb-note" rows="3" maxlength="500" placeholder="เช่น คำนี้ควรอ่านว่า… หรือพูดเร็วไป"></textarea>
+                <label class="fb-check" id="fb-whole-part" hidden><input type="checkbox" id="fb-whole"> แนบข้อความทั้งหมดที่พิมพ์ไปด้วย ช่วยให้หาสาเหตุได้ง่ายขึ้น</label>
+                <p class="fb-privacy">เมื่อกดส่ง เราจะเก็บคำที่แตะ สิ่งที่คุณเขียน เสียงที่เลือก และขนาดจอ (เล็กหรือใหญ่) ไว้ใน Google Sheets ของผู้พัฒนาเพื่อปรับปรุงเสียง ไม่ถามชื่อหรืออีเมล กรุณาอย่าใส่ข้อมูลส่วนตัว</p>
+                <button type="submit" class="live-download" id="fb-send" disabled>ส่งฟีดแบ็ก</button>
+                <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
+              </form>
+            </details>
           </div>
         </div>
 

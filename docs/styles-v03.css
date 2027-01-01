@@ -603,6 +603,23 @@ audio { width: 100%; height: 42px; accent-color: var(--orange); }
 .live-download:disabled { opacity: .42; cursor: not-allowed; box-shadow: none; transform: none; }
 .listen-invite { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.5; }
 .listen-invite a { color: var(--ink); font-weight: 600; }
+.feedback { border-top: 1px solid var(--line); padding-top: 12px; color: var(--ink); }
+.feedback summary { padding: 6px 0; font-size: 14px; font-weight: 600; cursor: pointer; }
+.feedback form { display: grid; gap: 10px; padding-top: 6px; }
+.feedback p { margin: 0; }
+.fb-label { display: block; font-size: 13.5px; font-weight: 600; }
+.fb-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+.fb-words { max-height: 210px; margin-top: 8px; overflow-y: auto; }
+.fb-chip { min-height: 36px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--ink); font: 500 14px/1.5 var(--body); cursor: pointer; }
+.fb-chip:hover { border-color: var(--orange); }
+.fb-chip[aria-pressed="true"] { border-color: var(--orange); background: var(--orange); color: #102c25; font-weight: 600; }
+.feedback textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: #fff; color: var(--ink); font: 400 16px/1.6 var(--body); resize: vertical; }
+.fb-check { display: flex; align-items: flex-start; gap: 8px; font-size: 13.5px; line-height: 1.5; cursor: pointer; }
+.fb-check[hidden] { display: none; }
+.fb-check input { flex: 0 0 auto; width: 18px; height: 18px; margin: 1px 0 0; accent-color: var(--orange-deep); }
+.fb-privacy { color: var(--ink-2); font-size: 12.5px; line-height: 1.6; }
+.feedback form .live-download { justify-self: start; }
+.fb-status { min-height: 1.5em; font-size: 13.5px; font-weight: 600; }
 .wave-body { flex: 1; min-width: 0; }
 .wave-bars { display: flex; align-items: center; gap: 3px; height: 58px; padding: 3px 0; }
 .wave-bars span { display: block; flex: 1; min-width: 2px; max-width: 6px; height: 20%; border-radius: 999px; background: linear-gradient(180deg, var(--orange) 0%, var(--sun) 100%); transition: height .09s linear; opacity: .9; }
