@@ -229,18 +229,8 @@
             </div>
             <button type="button" class="live-download" id="live-download" disabled title="สร้างเสียงก่อนเพื่อดาวน์โหลด">
               <span aria-hidden="true">↓</span> ดาวน์โหลดเสียง WAV</button>
-            <p class="listen-invite" id="listen-invite" hidden>ถ้ามีเวลา <a href="listen/?from=download" target="_blank" rel="noopener">ช่วยประเมินเสียง 3 นาที</a> (ไม่บังคับ)</p>
-            <blockquote id="live-text" class="transcript" lang="th">คิวที่ 42 กรุณามาที่ช่อง 3 ครับ</blockquote>
-            <div class="live-metrics" id="live-metrics" aria-live="polite">
-              <span><b id="live-time">—</b> ms</span>
-              <span><b id="live-audio-sec">—</b> วิ เสียง</span>
-              <span><b id="live-rtf">—×</b> เรียลไทม์</span>
-            </div>
-            <div class="wave-trust" aria-label="ความเป็นส่วนตัวและค่าใช้จ่าย">
-              <span>ไม่ใช้คลาวด์</span><span>สร้างเสียงในเครื่อง</span><span>ไม่มีค่าใช้จ่าย</span>
-            </div>
             <details class="feedback" id="feedback">
-              <summary>คำไหนอ่านผิดหรือยังไม่ดี บอกเราได้</summary>
+              <summary><span class="fb-ask"><b>คำไหนอ่านผิดหรือยังไม่ดี บอกเราได้</b><small>แตะคำที่ผิดแล้วกดส่ง ช่วยให้ Capy พูดดีขึ้น</small></span><span class="fb-arrow" aria-hidden="true">↓</span></summary>
               <form id="fb-form">
                 <div id="fb-words-part" hidden>
                   <p class="fb-label" id="fb-words-label">แตะคำที่มีปัญหา (เลือกได้หลายคำ)</p>
@@ -262,6 +252,16 @@
                 <p class="fb-status" id="fb-status" role="status" aria-live="polite"></p>
               </form>
             </details>
+            <p class="listen-invite" id="listen-invite" hidden>ถ้ามีเวลา <a href="listen/?from=download" target="_blank" rel="noopener">ช่วยประเมินเสียง 3 นาที</a> (ไม่บังคับ)</p>
+            <blockquote id="live-text" class="transcript" lang="th">คิวที่ 42 กรุณามาที่ช่อง 3 ครับ</blockquote>
+            <div class="live-metrics" id="live-metrics" aria-live="polite">
+              <span><b id="live-time">—</b> ms</span>
+              <span><b id="live-audio-sec">—</b> วิ เสียง</span>
+              <span><b id="live-rtf">—×</b> เรียลไทม์</span>
+            </div>
+            <div class="wave-trust" aria-label="ความเป็นส่วนตัวและค่าใช้จ่าย">
+              <span>ไม่ใช้คลาวด์</span><span>สร้างเสียงในเครื่อง</span><span>ไม่มีค่าใช้จ่าย</span>
+            </div>
           </div>
         </div>
 

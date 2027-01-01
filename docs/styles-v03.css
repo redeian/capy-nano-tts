@@ -603,9 +603,17 @@ audio { width: 100%; height: 42px; accent-color: var(--orange); }
 .live-download:disabled { opacity: .42; cursor: not-allowed; box-shadow: none; transform: none; }
 .listen-invite { margin: 0; color: var(--ink-2); font-size: 13px; line-height: 1.5; }
 .listen-invite a { color: var(--ink); font-weight: 600; }
-.feedback { border-top: 1px solid var(--line); padding-top: 12px; color: var(--ink); }
-.feedback summary { padding: 6px 0; font-size: 14px; font-weight: 600; cursor: pointer; }
-.feedback form { display: grid; gap: 10px; padding-top: 6px; }
+.feedback { border: 1.5px solid var(--ink); border-radius: 18px; background: #fff; color: var(--ink); box-shadow: 4px 4px 0 var(--ink); }
+.feedback summary { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 16px; border-radius: 16px; background: var(--sun); cursor: pointer; list-style: none; }
+.feedback summary::-webkit-details-marker { display: none; }
+.feedback summary:hover { background: #ffd95f; }
+.feedback summary:focus-visible { outline: 3px solid var(--orange); outline-offset: 2px; }
+.feedback[open] summary { border-radius: 16px 16px 0 0; }
+.fb-ask b { display: block; font-size: 17px; line-height: 1.45; }
+.fb-ask small { display: block; font-size: 13.5px; line-height: 1.5; }
+.fb-arrow { flex: 0 0 auto; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: var(--card); font-weight: 700; transition: transform .2s ease; }
+.feedback[open] .fb-arrow { transform: rotate(180deg); }
+.feedback form { display: grid; gap: 10px; padding: 14px 16px 16px; }
 .feedback p { margin: 0; }
 .fb-label { display: block; font-size: 13.5px; font-weight: 600; }
 .fb-chips { display: flex; flex-wrap: wrap; gap: 7px; }
