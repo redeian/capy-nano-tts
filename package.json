@@ -1,0 +1,31 @@
+{
+  "name": "capy-nano-tts",
+  "version": "0.3.0",
+  "description": "Small Thai and English text-to-speech in plain JavaScript",
+  "type": "module",
+  "main": "capy/index.js",
+  "exports": {
+    ".": "./capy/index.js",
+    "./worker": "./capy/worker.js"
+  },
+  "bin": {
+    "capy-tts": "capy/cli.js"
+  },
+  "files": [
+    "capy",
+    "MODEL_CARD.md",
+    "NOTICE.md",
+    "THIRD_PARTY_LICENSES"
+  ],
+  "scripts": {
+    "test": "node --test test/capy.test.js",
+    "site": "rsync -a --delete capy/ docs/capy/",
+    "demo": "python3 docs/serve.py",
+    "zip": "sh tools/make_zip.sh"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "Apache-2.0",
+  "repository": "github:redeian/capy-nano-tts"
+}

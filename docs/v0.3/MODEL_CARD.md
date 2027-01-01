@@ -4,7 +4,7 @@
 
 - **Task:** Thai and English text-to-speech, including sentences that mix both
 - **Developer:** Asst. Prof. Chatchai Wangwiwattana, Ph.D. (ผศ. ดร.ชัชชัย หวังวิวัฒนา), University of the Thai Chamber of Commerce and Mark Digital Academy
-- **Version and date:** 0.3.0, 30 December 2026
+- **Version and date:** 0.3.0; first published 30 December 2026, release package 1 January 2027
 - **Size:** 646,997 parameters; 724,360 bytes in int8 (one scale per matrix row)
 - **Output:** 24 kHz mono, two voices (`female`, `male`)
 - **License:** Apache-2.0

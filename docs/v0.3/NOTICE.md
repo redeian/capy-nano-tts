@@ -2,6 +2,7 @@
 
 Capy Nano TTS v0.3 — Copyright 2026 Chatchai Wangwiwattana / Mark Digital Academy.
 Released under the Apache License 2.0 (see [LICENSE](LICENSE)). The components below keep their own licenses.
+For the v0.2 files kept in the source repository, see [NOTICE-v0.2.md](https://github.com/redeian/capy-nano-tts/blob/main/NOTICE-v0.2.md).
 
 ## Included in the package, in modified form
 
