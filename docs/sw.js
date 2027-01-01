@@ -1,5 +1,5 @@
 /* Capy Nano TTS offline cache. Bump CACHE_NAME when shipped assets change. */
-const CACHE_NAME = "capy-nano-tts-0.3.0-9";
+const CACHE_NAME = "capy-nano-tts-0.3.0-10";
 const SCOPE = self.registration.scope;
 
 const PRECACHE = [
