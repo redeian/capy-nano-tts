@@ -21,6 +21,7 @@ fieldset{border:0;padding:0;margin:22px 0 0}legend{font-weight:600;font-size:20p
 .c{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}.two.one{grid-template-columns:1fr}.c.n5{grid-template-columns:repeat(5,1fr)}.c.n5 button{font-weight:600;font-size:22px}.ends{display:flex;justify-content:space-between;font-size:15px;color:#3d5d54;margin-top:4px}.c.n2{grid-template-columns:1fr 1fr}.c button{min-height:54px;border:2px solid #cdbd9f;background:#fffaf0;border-radius:14px;padding:8px 4px}.c button[aria-pressed=true]{background:#173f35;border-color:#173f35;color:#fff8e8}.c button:disabled{opacity:.45;cursor:default}
 textarea{width:100%;min-height:96px;border:2px solid #cdbd9f;border-radius:16px;background:#fffaf0;padding:14px;resize:vertical}
 ul{padding-left:1.2em;margin:.6em 0}.box{background:#fffaf0;border-radius:18px;padding:16px 20px;margin-top:18px}
+.sheet h2{font-size:21px;color:#173f35}.sheet h3{font-size:17px;color:#173f35;margin:16px 0 0}.sheet p{margin:.3em 0}.sheet a{color:inherit}.note{background:#ffe7a8;color:#173f35;border-radius:12px;padding:10px 14px}
 .res{font:800 74px/1.1 "Bricolage Grotesque";color:#e5552a}pre{white-space:pre-wrap;word-break:break-word;font-size:12px;line-height:1.45;max-height:260px;overflow:auto}
 </style>
 </head>
@@ -51,11 +52,29 @@ const choices = (name, title, list) => `<fieldset data-q="${name}"><legend>${tit
 function wire(done) { const got = {}; $$("fieldset").forEach((f) => $$("button", f).forEach((b) => b.onclick = () => { $$("button", f).forEach((x) => x.setAttribute("aria-pressed", x === b)); got[f.dataset.q] = b.dataset.a; done(got); })); return got; }
 function next() { if (audio) audio.pause(); bar.hidden = false; $("i", bar).style.width = 100 * at / steps.length + "%"; scrollTo(0, 0); const s = steps[at++]; s ? s() : finish(); }
 
+// Information sheet and consent, worded as in the ethics documents (EC05 and EC10). The pilot round shows the same facts but says plainly that it is not approved yet.
+const sheet = () => `<section class="box s sheet" aria-label="เอกสารชี้แจงผู้เข้าร่วม"><h2>เอกสารชี้แจงผู้เข้าร่วม</h2>
+  <p><b>โครงการ</b> การเปรียบเทียบการรับรู้ของผู้ฟังต่อเสียงพูดสังเคราะห์ภาษาไทยจากแบบจำลองขนาดเล็ก ด้วยแบบทดสอบออนไลน์แบบไม่ระบุตัวตน</p>
+  <p><b>ผู้วิจัย</b> ชัชชัย หวังวิวัฒนา อาจารย์ประจำ มหาวิทยาลัยหอการค้าไทย</p>
+  ${ETHICS ? `<p><b>การรับรองจริยธรรมการวิจัยในคน</b> เลขที่ ${ETHICS}</p>` : `<p class="note"><b>ตอนนี้เป็นรอบนำร่อง</b> ยังไม่ผ่านการรับรองจริยธรรมการวิจัย คะแนนใช้ปรับปรุงเสียงและแบบทดสอบ ไม่นำไปเป็นผลในบทความวิจัย</p>`}
+  <h3>วัตถุประสงค์</h3><p>เปรียบเทียบว่าผู้ฟังรู้สึกว่าเสียงจากโปรแกรมอ่านข้อความภาษาไทยแต่ละตัวชัดและเหมือนคนพูดเพียงใด หนึ่งในโปรแกรมเหล่านี้พัฒนาโดยผู้วิจัย</p>
+  <h3>ใครเข้าร่วมได้</h3><p>ผู้ที่อายุ 18 ปีบริบูรณ์ขึ้นไปและฟังภาษาไทยได้ ถ้าคุณมีส่วนพัฒนาระบบเหล่านี้ โปรดเลือก “ลองฟังอย่างเดียว”</p>
+  <h3>สิ่งที่ต้องทำ</h3><p>ตอบคำถามสั้น 3 ข้อเรื่องภาษาแม่ อุปกรณ์ฟัง และการได้ยิน แล้วฟัง 10 คลิปและให้คะแนน 1–5 คลิปละสองข้อ มี 1 คลิปที่ใส่เสียงรบกวนไว้ตรวจความตั้งใจ เสียงทั้งหมดสร้างด้วยคอมพิวเตอร์</p>
+  <h3>ความเสี่ยงและประโยชน์</h3><p>ความเสี่ยงน้อยมาก อาจรำคาญหรือล้าหูเล็กน้อย พักหรือหยุดได้ทุกเมื่อ คุณไม่ได้รับประโยชน์โดยตรง ไม่มีค่าตอบแทนและไม่มีค่าใช้จ่ายในการเข้าร่วม</p>
+  <h3>ความสมัครใจ</h3><p>ปฏิเสธหรือหยุดได้โดยไม่ต้องบอกเหตุผลและไม่มีผลกระทบใด ๆ ถ้าปิดหน้าก่อนกดส่ง เราจะไม่ได้รับคำตอบ หลังส่งแล้วลบเป็นรายคนไม่ได้ เพราะไม่มีข้อมูลที่บอกได้ว่าเป็นคำตอบของใคร</p>
+  <h3>ข้อมูลที่เก็บ</h3><p>คำตอบของคำถาม 3 ข้อ (เรื่องการได้ยินเลือกไม่ตอบได้) คะแนน จำนวนครั้งที่ฟัง เวลาที่ใช้ เวลาที่ส่ง ขนาดจอ (เล็กหรือใหญ่) รหัสสุ่ม เคยทำแบบทดสอบนี้หรือรุ่นนำร่องบนเครื่องนี้หรือไม่ เปิดมาจากหน้าดาวน์โหลดเสียงหรือไม่ และความเห็นที่คุณเลือกเขียนเอง</p>
+  <p>เราไม่ถามชื่อ อีเมล หรือเบอร์โทร คำตอบเก็บใน Google Sheets ของผู้วิจัย ผู้วิจัยไม่เก็บและไม่เห็น IP address แต่ผู้ให้บริการเว็บ (GitHub และ Google) อาจบันทึกข้อมูลการเชื่อมต่อตามนโยบายของตน</p>
+  ${ETHICS ? `<p>ผู้ที่เข้าถึงข้อมูลได้มีเพียงผู้วิจัย และคณะกรรมการจริยธรรมตามที่จำเป็น รายงานผลเป็นภาพรวมเท่านั้น เก็บข้อมูลไว้ 5 ปีหลังเผยแพร่ผลแล้วลบ</p>` : ""}
+  <h3>ติดต่อ</h3><p>ผู้วิจัย <a href="mailto:chatchai_wan@utcc.ac.th">chatchai_wan@utcc.ac.th</a></p>
+  ${ETHICS ? `<p>หากผู้วิจัยไม่ปฏิบัติตามที่ชี้แจง แจ้งสำนักงานคณะกรรมการจริยธรรมการวิจัยในคน มหาวิทยาลัยหอการค้าไทย อาคาร 10 ชั้น 5 โทร 02-697-6866</p>` : ""}
+</section>
+<section class="box s sheet" aria-label="ความยินยอม"><h2>ความยินยอม</h2><p>เมื่อกดปุ่มด้านล่าง คุณยืนยันว่า</p><ul><li>อายุ 18 ปีบริบูรณ์ขึ้นไปและฟังภาษาไทยได้</li><li>อ่านและเข้าใจเอกสารชี้แจงแล้ว</li><li>เข้าร่วมด้วยความสมัครใจ และรู้ว่าหยุดได้ทุกเมื่อ</li><li>รู้ว่าไม่มีค่าตอบแทน และคำตอบจะส่งเมื่อกดส่งท้ายแบบทดสอบเท่านั้น</li></ul><p>หากไม่ยินยอม ปิดหน้านี้ได้ทันทีโดยไม่มีการส่งข้อมูล</p></section>`;
+
 function intro() {
   v.innerHTML = `<p class="k">${ETHICS ? "งานวิจัยเสียงพูดสังเคราะห์ภาษาไทย" : "ทดสอบเสียงพูดสังเคราะห์ภาษาไทย · รอบนำร่อง"}</p><h1>ช่วยฟังและให้คะแนนเสียงพูด ประมาณ 3 นาที</h1>
   <p>มีเสียงจากโปรแกรมอ่านข้อความหลายตัว ฟังคลิปสั้น 10 คลิป แล้วกดให้คะแนน ไม่ต้องพิมพ์ เราจะไม่บอกว่าเสียงไหนมาจากโปรแกรมใด ตอบตามที่คุณได้ยินจริง ไม่มีคำตอบถูกหรือผิด</p><p>ใช้หูฟังในที่เงียบถ้าทำได้</p>
   ${forDownload ? `<p class="box"><b>แบบทดสอบนี้ไม่บังคับ</b> เสียงที่สร้างไว้ดาวน์โหลดได้ในแท็บเดิมเสมอ</p>` : ""}
-  ${ENDPOINT ? `<div class="box s"><b>ก่อนเริ่ม</b><ul><li>เข้าร่วมด้วยความสมัครใจ ปิดหน้านี้เมื่อไรก็ได้ และเราจะไม่ได้รับคำตอบที่ยังทำไม่จบ</li><li>ไม่ถามชื่อ อีเมล หรือเบอร์โทร</li><li>เก็บเฉพาะคำตอบ เวลาที่ตอบ เวลาที่ใช้ จำนวนครั้งที่ฟัง อุปกรณ์ฟังที่คุณเลือก และขนาดจอ (เล็กหรือใหญ่)</li>${ETHICS ? "<li>ใช้เพื่อการวิจัย และรายงานเป็นผลรวมเท่านั้น</li>" : "<li>รอบนี้เป็นรอบนำร่อง ใช้ปรับปรุงเสียงและแบบทดสอบ ยังไม่ผ่านการรับรองจริยธรรมการวิจัย จึงไม่นำคะแนนไปเป็นผลในบทความวิจัย</li>"}<li>คำตอบเก็บใน Google Sheets ของผู้วิจัย เราไม่เก็บ IP แต่ผู้ให้บริการเว็บ (GitHub และ Google) อาจบันทึกตามนโยบายของตน</li><li>ส่งแล้วลบรายคนไม่ได้ เพราะไม่มีข้อมูลระบุตัวคุณ</li><li>เสียงทั้งหมดสร้างด้วยคอมพิวเตอร์</li>${ETHICS ? `<li>ผ่านการพิจารณาจริยธรรมการวิจัยในคน เลขที่ ${ETHICS}</li>` : ""}</ul></div>` : `<div class="box s"><b>โหมดลองระบบ ไม่เก็บคะแนน</b><ul><li>ลองทำได้ครบทุกคลิป คำตอบอยู่ในเครื่องของคุณเท่านั้น ไม่ส่งไปไหน</li><li>ปิดหน้านี้เมื่อไรก็ได้</li><li>เสียงทั้งหมดสร้างด้วยคอมพิวเตอร์</li></ul></div>`}
+  ${ENDPOINT ? sheet() : `<div class="box s"><b>โหมดลองระบบ ไม่เก็บคะแนน</b><ul><li>ลองทำได้ครบทุกคลิป คำตอบอยู่ในเครื่องของคุณเท่านั้น ไม่ส่งไปไหน</li><li>ปิดหน้านี้เมื่อไรก็ได้</li><li>เสียงทั้งหมดสร้างด้วยคอมพิวเตอร์</li></ul></div>`}
   <button class="go">${ENDPOINT ? "ฉันอายุ 18 ปีขึ้นไป อ่านแล้วและยินดีเข้าร่วม" : "เริ่มลองฟัง"}</button>${ENDPOINT ? `<p class="s"><button type="button" id="only" style="background:none;border:0;padding:10px 0;font:inherit;color:inherit;text-decoration:underline;cursor:pointer">ลองฟังอย่างเดียว ไม่ส่งคะแนน</button></p>` : ""}`;
   $(".go").onclick = next; const only = $("#only"); if (only) only.onclick = () => { ENDPOINT = ""; next(); };
 }
